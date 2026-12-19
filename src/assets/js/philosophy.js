@@ -88,21 +88,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================================================
 
   const clampObserver = new ResizeObserver((entries) => {
-    for (const entry of entries) {
-      const excerpt = entry.target.querySelector(".book-excerpt");
-      if (!excerpt) continue;
-
-      // Estica só o instante da medição para saber o espaço físico real.
+    const excerpts = entries.map(({ target }) => target.querySelector(".book-excerpt")).filter(Boolean);
+    for (const excerpt of excerpts) {
       excerpt.style.webkitLineClamp = "unset";
       excerpt.style.flexGrow = "1";
-      const availableHeight = excerpt.clientHeight;
-      excerpt.style.flexGrow = "0";
-
-      const lineHeight = parseFloat(window.getComputedStyle(excerpt).lineHeight);
-      if (lineHeight > 0) {
-        excerpt.style.webkitLineClamp = Math.max(1, Math.floor(availableHeight / lineHeight));
-      }
     }
+    // Mede todos os livros antes de alterar o layout novamente.
+    const lines = excerpts.map((excerpt) => {
+      const lineHeight = parseFloat(getComputedStyle(excerpt).lineHeight);
+      return lineHeight > 0 ? Math.max(1, Math.floor(excerpt.clientHeight / lineHeight)) : "unset";
+    });
+    excerpts.forEach((excerpt, index) => {
+      excerpt.style.flexGrow = "0";
+      excerpt.style.webkitLineClamp = lines[index];
+    });
   });
 
   // Alvo é o contêiner PAI (.book-content) para não entrar em loop com o clamp.
@@ -133,24 +132,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="book-spine-main">${randomBook.title}</span>
           ${randomBook.subtitle ? `<span class="book-spine-sub">${randomBook.subtitle}</span>` : ""}
         </span>
-      </div>
-      <div class="book-content">
-        ${
-          randomBook.type
-            ? `
-        <div class="book-meta">
-          <span class="small-caps">${randomBook.type}</span>
-          ${randomBook.publication ? `<span class="book-meta-divider">&bull;</span><span class="book-publication">${randomBook.publication}</span>` : ""}
-        </div>`
-            : ""
-        }
-        <h2 class="book-title-expanded">
-          ${randomBook.title}
-          ${randomBook.subtitle ? `<span class="book-subtitle-expanded">${randomBook.subtitle}</span>` : ""}
-        </h2>
-        ${randomBook.coauthors ? `<p class="book-coauthors">Com ${randomBook.coauthors}</p>` : ""}
-        ${randomBook.excerpt ? `<p class="book-excerpt">${randomBook.excerpt}</p>` : ""}
-        ${randomBook.link ? `<a href="${randomBook.link}" target="_blank" rel="noopener noreferrer" class="book-btn">Ler publicação &rarr;</a>` : ""}
       </div>
     `;
 

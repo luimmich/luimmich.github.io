@@ -2,6 +2,8 @@
    1. VARIÁVEIS E TIPOGRAFIA FLUIDA
    ========================================================================== */
 :root {
+  --ink: #000;
+  --paper: #fff;
   /* clamp(mínimo, ideal, máximo) */
   --fs-0: clamp(0.8rem, 1.5vw, 1rem);
   --fs-1: clamp(1rem, 2vw, 1.125rem);
@@ -20,7 +22,7 @@
   font-variant-ligatures: normal;
   font-feature-settings: "ss01" on;
   font-weight: 300;
-  color: #000;
+  color: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -31,7 +33,7 @@ html {
 }
 
 body {
-  background-color: #ffffff;
+  background-color: var(--paper);
   overflow-x: clip;
   font-size: var(--fs-1);
   display: flex;
@@ -46,7 +48,6 @@ body {
 
 body.modal-open {
   overflow: hidden !important;
-  touch-action: none !important;
 }
 .sr-only {
   position: absolute;
@@ -99,11 +100,11 @@ b {
 
 a {
   text-decoration: none;
-  color: #000000;
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid #000;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -164,7 +165,7 @@ a img {
 
 .made-with-love:focus-visible,
 .mobile-overlay:has(:focus-visible) .mobile-overlay-title {
-  color: #000;
+  color: var(--ink);
 }
 
 ul {
@@ -191,7 +192,7 @@ ul li {
 }
 
 a:has(.border-img) {
-  border: 1px solid #000;
+  border: 1px solid var(--ink);
   display: block;
 }
 
@@ -248,7 +249,6 @@ section:last-of-type {
 }
 
 .nav--scrolled {
-  background-color: #fff;
   background-color: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -266,12 +266,23 @@ section:last-of-type {
   font-size: var(--fs-1);
 }
 
-@media (max-width: 1024px) {
-  .nav div a {
-    padding: 0.3rem;
+@media (max-width: 1024px), (pointer: coarse) {
+  .nav a,
+  .mobile-menu-btn,
+  .mobile-close-btn {
+    min-height: 44px;
+    min-width: 44px;
   }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1024px) {
   .nav--scrolled {
-    background-color: #fff;
+    background-color: var(--paper);
   }
 }
 
@@ -282,7 +293,7 @@ footer {
 }
 
 footer a {
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .footer-license {
@@ -597,7 +608,7 @@ footer a {
   column-gap: 2.5vw;
   align-content: space-between;
   justify-content: space-between;
-  border: 1px solid #000;
+  border: 1px solid var(--ink);
   padding: 2.5vw;
 }
 
@@ -635,13 +646,26 @@ footer a {
 }
 
 .project-description > *:nth-child(n + 2) {
-  border-left: 1px solid #000;
+  border-left: 1px solid var(--ink);
   padding-left: 2.5vw;
 }
 
 .project-links-wrapper {
   display: flex;
   flex-direction: column;
+}
+
+.project-in-use {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  min-height: 24px;
+}
+
+@media (pointer: coarse) {
+  .project-in-use {
+    min-height: 44px;
+  }
 }
 
 /* ==========================================================================
@@ -714,12 +738,12 @@ footer a {
   grid-row: 2;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid #000;
+  border-top: 1px solid var(--ink);
   width: 100%;
 }
 
 .accordion-item {
-  border-bottom: 1px solid #000;
+  border-bottom: 1px solid var(--ink);
 }
 
 .accordion-header {
@@ -794,6 +818,12 @@ footer a {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 0.1s; /* Revela o texto depois que a caixa abre */
+}
+.accordion-header:focus-visible {
+  outline: none;
+}
+.accordion-header:focus-visible .accordion-title {
+  text-decoration: line-through;
 }
 @media (hover: hover) and (pointer: fine) {
   button.accordion-header:hover {
@@ -940,7 +970,7 @@ footer a {
   height: 7rem;
   margin-bottom: 3.5rem;
   margin-left: 1rem;
-  border-left: 2px solid #000000;
+  border-left: 2px solid var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: end;
@@ -967,7 +997,7 @@ footer a {
     margin: 0;
     border: none;
     padding: 1rem 0 0 0;
-    border-top: 2px solid black;
+    border-top: 2px solid var(--ink);
     height: auto;
     width: 100%;
   }
@@ -1000,7 +1030,7 @@ footer a {
   left: 0;
   width: 100vw;
   height: 100svh;
-  background-color: #fff;
+  background-color: var(--paper);
   z-index: var(--z-overlay);
   display: flex;
   flex-direction: column;
@@ -1041,7 +1071,7 @@ footer a {
 
 .mobile-overlay-title {
   font-weight: 400;
-  color: #fff;
+  color: var(--paper);
   font-size: var(--fs-1);
 }
 
@@ -1056,7 +1086,7 @@ footer a {
   padding: var(--fs-2) 0;
   font-size: var(--fs-1);
   font-weight: 400;
-  color: #000;
+  color: var(--ink);
   transition: opacity 0.3s ease;
 }
 
@@ -1117,8 +1147,7 @@ footer a {
     scroll-behavior: auto !important;
   }
 
-  .reveal-element,
-  .fade-on-scroll {
+  .reveal-element {
     opacity: 1 !important;
     transform: none !important;
   }

@@ -20,7 +20,7 @@ custom_css: "about.css"
     <div class="cv-intro-text reveal-element">{{ about[locale].intro | safe }}</div>
   </div>
 
-  <div class="cv-content reveal-element fade-on-scroll">
+  <div class="cv-content reveal-element">
     <div class="philosophy-groups-content">
       <p class="philosophy-groups-title">{{ locales.aboutPage.learnMore[locale] }}</p>
     </div>
@@ -45,7 +45,7 @@ custom_css: "about.css"
               <div class="cv-chart-list">
                 {% for chartItem in item.items %}
                 <div class="cv-chart-item">
-                  <span class="cv-chart-label">{{ chartItem.name }}</span>
+                  <span class="cv-chart-label">{{ chartItem.name }}<span class="sr-only">: {{ chartItem.level }}%</span></span>
                   <div class="cv-chart-track">
                     <div class="cv-chart-fill" style="width: {{ chartItem.level }}%;"></div>
                   </div>

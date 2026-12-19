@@ -13,17 +13,15 @@ function ajustarHeroDinamicamente() {
   const config = {
     mobileBreakpoint: 1024,
     maxMobileItens: 5,
-    margemMinimaDesktop: 120,
-    margemMinimaMobile: 120,
+    margemMinima: 120,
   };
 
   const isMobile = window.innerWidth <= config.mobileBreakpoint;
-  const margemExigida = isMobile ? config.margemMinimaMobile : config.margemMinimaDesktop;
 
   // 1. ÁREA LIVRE
   const viewportHeight = window.innerHeight;
   const navHeight = nav.offsetHeight;
-  const alturaMaximaHero = viewportHeight - navHeight - margemExigida * 2;
+  const alturaMaximaHero = viewportHeight - navHeight - config.margemMinima * 2;
 
   // 2. MATEMÁTICA DA GRID (Usamos apenas o item 0, que sempre está visível, evitando o Layout Thrashing)
   const itemHeight = items[0].offsetHeight;

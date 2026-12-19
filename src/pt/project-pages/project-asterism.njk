@@ -21,33 +21,33 @@ description_html: |
   {% image "project-files/asterismo/asterismo-03.webp", "Cronômetro", "project-img" %}
 
   <div class="constellation-panel-container">
-    <h3>Vamos?</h3>
+    <h2>Vamos?</h2>
     <div class="canvas-wrapper">
       <canvas id="skyCanvas"></canvas>
     </div>  
     <div class="constellation-panel-description">
         <!-- Rota de download corrigida -->
         <a href="/project-files/asterismo/asterismo-instrucoes.pdf" download>Instruções</a>
-        <a id="btn-open-timer">Cronômetro</a>
+        <button type="button" id="btn-open-timer" aria-haspopup="dialog">Cronômetro</button>
         <button type="button" id="btn-download">Baixe o tabuleiro</button>
-        <a id="btn-generate">Embaralhar o tabuleiro</a>
+        <button type="button" id="btn-generate">Embaralhar o tabuleiro</button>
     </div>
   </div>
 </section>
 
 <!-- O Modal do Timer -->
-<div id="timer-modal" class="modal-overlay hidden">
+<dialog id="timer-modal" class="modal-overlay" aria-labelledby="btn-open-timer">
   <div class="modal-content">
-    <button id="btn-close-timer" class="btn-close">&times;</button>
+    <button id="btn-close-timer" class="btn-close" aria-label="Fechar cronômetro">&times;</button>
     <div id="dot-grid" class="dot-grid"></div>
     <div class="timer-controls">
-      <button id="btn-time-minus" class="time-adjust">-</button>
-      <span id="time-display">02:00</span>
-      <button id="btn-time-plus" class="time-adjust">+</button>
+      <button id="btn-time-minus" class="time-adjust" aria-label="Diminuir 30 segundos">-</button>
+      <span id="time-display" role="timer" data-finished="Fim do tempo">02:00</span>
+      <button id="btn-time-plus" class="time-adjust" aria-label="Adicionar 30 segundos">+</button>
     </div>
-    <button id="btn-start-timer" class="btn-start">COMEÇAR</button>
+    <button id="btn-start-timer" class="btn-start" autofocus data-pause="PAUSAR" data-resume="RETOMAR" data-reset="RESETAR">COMEÇAR</button>
   </div>
-</div>
+</dialog>
 
 <!-- Page-Specific Scripts -->
 <script src="/js/asterism.js" defer></script>

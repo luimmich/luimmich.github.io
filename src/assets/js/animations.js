@@ -2,11 +2,15 @@
 // RESTAURAÇÃO DE SCROLL DO IDIOMA (DEVE RODAR ANTES DE TUDO)
 // ==========================================================================
 (function restoreLanguageScroll() {
-  const savedScroll = sessionStorage.getItem("langSwitchScroll");
+  let savedScroll;
+  try {
+    savedScroll = sessionStorage.getItem("langSwitchScroll");
+    sessionStorage.removeItem("langSwitchScroll");
+  } catch {
+    return;
+  }
 
   if (savedScroll !== null) {
-    sessionStorage.removeItem("langSwitchScroll");
-
     // 1. Avisa o sistema e salva a coordenada alvo globalmente
     window.isLanguageSwitchJump = true;
     window.targetLangScroll = parseInt(savedScroll, 10);
@@ -67,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const emailLink = e.target.closest('a[href^="mailto:"]');
     if (emailLink) {
       const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      if (isDesktop) {
+      if (isDesktop && navigator.clipboard?.writeText) {
         e.preventDefault();
         const email = emailLink
           .getAttribute("href")
@@ -78,7 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
         navigator.clipboard
           .writeText(email)
           .then(() => {
-            emailLink.textContent = "E-mail copiado :)";
+            emailLink.textContent = document.documentElement.lang.startsWith("pt")
+              ? "E-mail copiado :)"
+              : "Email copied :)";
             setTimeout(() => {
               emailLink.textContent = originalText;
             }, 2000);
@@ -95,29 +101,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const accordionHeaders = document.querySelectorAll(".accordion-header");
   document.querySelectorAll(".accordion-list").forEach((list) => list.classList.add("interactive"));
   accordionHeaders.forEach((header) => {
+    header.nextElementSibling.inert = true;
     header.addEventListener("click", function () {
       const item = this.parentElement;
       const isActive = item.classList.contains("is-active");
 
-      document.querySelectorAll(".accordion-item").forEach((accItem) => {
-        accItem.classList.remove("is-active");
-        accItem.querySelector(".accordion-header").setAttribute("aria-expanded", "false");
+      accordionHeaders.forEach((button) => {
+        const open = button === this && !isActive;
+        button.parentElement.classList.toggle("is-active", open);
+        button.setAttribute("aria-expanded", open);
+        button.nextElementSibling.inert = !open;
       });
 
-      if (!isActive) {
-        item.classList.add("is-active");
-        this.setAttribute("aria-expanded", "true");
-        if (window.innerWidth <= 1024) {
-          setTimeout(() => {
-            item.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
-          }, 300);
-        }
+      if (!isActive && window.innerWidth <= 1024) {
+        setTimeout(() => {
+          item.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+        }, 300);
       }
     });
   });
 
   // ==========================================================================
-  // 5. MOTOR UNIFICADO (PARALLAX, FADE E SMART NAV)
+  // 5. MOTOR UNIFICADO (PARALLAX E SMART NAV)
   // ==========================================================================
 
   // Otimização Sênior: Mapeia as imagens UMA vez antes do scroll iniciar
@@ -128,18 +133,15 @@ document.addEventListener("DOMContentLoaded", () => {
     img: wrapper.querySelector("img"),
   }));
 
-  const fadeElements = document.querySelectorAll(".fade-on-scroll");
   const nav = document.querySelector(".nav");
 
   let isScrolling = false;
   let lastScrollY =
     window.targetLangScroll !== undefined ? window.targetLangScroll : window.scrollY;
   let cachedViewportHeight = window.innerHeight;
-  let cachedViewportWidth = window.innerWidth;
 
   window.addEventListener("resize", () => {
     cachedViewportHeight = window.innerHeight;
-    cachedViewportWidth = window.innerWidth;
   });
 
   window.addEventListener(
@@ -195,27 +197,6 @@ document.addEventListener("DOMContentLoaded", () => {
             parallaxUpdates.forEach(({ img, yOffset }) => {
               if (img) img.style.setProperty("--parallax-y", `${yOffset}px`);
             });
-          }
-
-          // FADE BLINDADO (Usa a largura no cache)
-          if (fadeElements.length > 0 && !reduceMotion) {
-            if (cachedViewportWidth <= 1024) {
-              const scrollBottom = window.scrollY + viewportHeight;
-              const docHeight = document.documentElement.scrollHeight;
-              const distanceToBottom = docHeight - scrollBottom;
-
-              const fadeStart = viewportHeight * 0.3;
-              const fadeEnd = viewportHeight * 0.15;
-
-              let groupOpacity = 1;
-              if (distanceToBottom < fadeStart) {
-                groupOpacity = (distanceToBottom - fadeEnd) / (fadeStart - fadeEnd);
-                groupOpacity = Math.max(0, Math.min(1, groupOpacity));
-              }
-              fadeElements.forEach((el) => (el.style.opacity = groupOpacity));
-            } else {
-              fadeElements.forEach((el) => (el.style.opacity = 1));
-            }
           }
 
           isScrolling = false;

@@ -22,7 +22,7 @@ section:last-of-type {
   -moz-osx-font-smoothing: grayscale;
   width: 80vw;
   padding-bottom: 3rem;
-  border: 1px solid black;
+  border: 1px solid var(--ink);
   -webkit-transform: perspective(40vw) rotateX(5deg) scale(0.97);
   transform: perspective(40vw) rotateX(5deg) scale(0.97);
 }
@@ -38,8 +38,8 @@ section:last-of-type {
 .archive-front-top {
   height: 1rem;
   width: 80vw;
-  background-color: #ffffff;
-  border: 1px solid black;
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
   border-bottom: none;
   -webkit-transform: perspective(40vw) rotateX(15deg) scale(0.997);
   transform: perspective(40vw) rotateX(15deg) scale(0.997);
@@ -48,9 +48,9 @@ section:last-of-type {
 .archive-front {
   height: 10svh;
   width: 80vw;
-  background-color: white;
+  background-color: var(--paper);
   z-index: 99;
-  border: 1px solid black;
+  border: 1px solid var(--ink);
   border-bottom: 0;
 }
 
@@ -101,7 +101,7 @@ button.archive-tag-container {
 }
 
 .archive-tag-container:focus-visible {
-  outline: 2px solid #000;
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
 
@@ -113,7 +113,7 @@ button.archive-tag-container {
 
 .archive-tag-small {
   position: absolute;
-  background: white;
+  background: var(--paper);
   width: auto;
   height: auto;
   top: 2px;
@@ -144,7 +144,7 @@ button.archive-tag-container {
 
 .line {
   height: 2px;
-  background: black;
+  background: var(--ink);
 }
 
 /* ==========================================================================
@@ -177,13 +177,23 @@ button.archive-tag-container {
 }
 
 .archive-sheet {
-  height: 0;
-  opacity: 0;
-  visibility: hidden;
-  overflow: hidden;
-  pointer-events: none;
-  margin-top: 0;
+  margin: 10svh 0;
   transition: opacity 0.5s ease;
+}
+
+main.interactive .archive-sheet:not(.is-open) {
+  display: none;
+}
+
+.archive-sheet[inert] {
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+
+@starting-style {
+  .archive-sheet.is-open {
+    opacity: 0;
+  }
 }
 
 main:not(.interactive) .archive-hero {
@@ -195,22 +205,12 @@ main:not(.interactive) .archive-sheets-container {
   gap: 10svh;
 }
 
-main:not(.interactive) .archive-sheet,
-.archive-sheet.is-open {
-  height: auto;
-  opacity: 1;
-  visibility: visible;
-  overflow: visible;
-  pointer-events: auto;
-  margin: 10svh 0;
-}
-
 /* ==========================================================================
    5. MASONRY GRID E IMAGENS
    ========================================================================== */
 .archive-item-container {
-  border: 1px solid black;
-  border-top: 3px solid black;
+  border: 1px solid var(--ink);
+  border-top: 3px solid var(--ink);
   width: 80vw !important;
   column-count: 4;
   column-gap: 0;
@@ -260,7 +260,7 @@ main:not(.interactive) .archive-sheet,
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(0, 0, 0, 0.05);
-  color: #000;
+  color: var(--ink);
   padding: 1rem 1.5rem;
   font-size: var(--fs-0);
   text-transform: uppercase;
@@ -288,8 +288,6 @@ main:not(.interactive) .archive-sheet,
 @media (hover: hover) and (pointer: fine) {
   .close-folder-btn:hover {
     background-color: rgba(255, 255, 255, 0.95);
-    color: #000;
-
     text-decoration: line-through;
   }
 }

@@ -21,32 +21,32 @@ description_html: |
   {% image "project-files/asterismo/asterismo-03.webp", "Timer", "project-img" %}
 
   <div class="constellation-panel-container">
-    <h3>Shall we?</h3>
+    <h2>Shall we?</h2>
     <div class="canvas-wrapper">
       <canvas id="skyCanvas"></canvas>
     </div>  
     <div class="constellation-panel-description">
         <a href="/project-files/asterismo/asterismo-instrucoes.pdf" download>Instructions</a>
-        <a id="btn-open-timer">Timer</a>
+        <button type="button" id="btn-open-timer" aria-haspopup="dialog">Timer</button>
         <button type="button" id="btn-download">Download board</button>
-        <a id="btn-generate">Shuffle board</a>
+        <button type="button" id="btn-generate">Shuffle board</button>
     </div>
   </div>
 </section>
 
 <!-- O Modal do Timer -->
-<div id="timer-modal" class="modal-overlay hidden">
+<dialog id="timer-modal" class="modal-overlay" aria-labelledby="btn-open-timer">
   <div class="modal-content">
-    <button id="btn-close-timer" class="btn-close">&times;</button>
+    <button id="btn-close-timer" class="btn-close" aria-label="Close timer">&times;</button>
     <div id="dot-grid" class="dot-grid"></div>
     <div class="timer-controls">
-      <button id="btn-time-minus" class="time-adjust">-</button>
-      <span id="time-display">02:00</span>
-      <button id="btn-time-plus" class="time-adjust">+</button>
+      <button id="btn-time-minus" class="time-adjust" aria-label="Subtract 30 seconds">-</button>
+      <span id="time-display" role="timer" data-finished="Time’s up">02:00</span>
+      <button id="btn-time-plus" class="time-adjust" aria-label="Add 30 seconds">+</button>
     </div>
-    <button id="btn-start-timer" class="btn-start">START</button>
+    <button id="btn-start-timer" class="btn-start" autofocus data-pause="PAUSE" data-resume="RESUME" data-reset="RESET">START</button>
   </div>
-</div>
+</dialog>
 
 <!-- Page-Specific Scripts -->
 <script src="/js/asterism.js" defer></script>

@@ -58,7 +58,7 @@ module.exports = function (eleventyConfig) {
           name = name.replace(/[^a-zA-Z0-9]/g, "-");
           name = name.replace(/-+/g, "-").toLowerCase();
 
-          return `${name}-${width}w.${format}`;
+          return `${name}-${id}-${width}w.${format}`;
         },
       });
 

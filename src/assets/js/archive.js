@@ -1,10 +1,13 @@
+// Oculta as pastas antes que o navegador encontre as imagens.
+document.currentScript.closest("main").classList.add("interactive");
+
 document.addEventListener("DOMContentLoaded", () => {
   const tabs = document.querySelectorAll("button.archive-tag-container[data-target]");
   const closeBtn = document.getElementById("close-folder-btn");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const motionDelay = (ms) => (reduceMotion ? 0 : ms);
   let activeTargetId = null;
-  closeBtn.closest("main").classList.add("interactive");
+  let pendingAction;
 
   // 1. O NOSSO CADEADO DE SEGURANÇA
   let isAutoScrolling = false;
@@ -21,10 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       activeTargetId = targetId;
+      isAutoScrolling = true;
       tab.classList.add("is-pulled");
       tab.setAttribute("aria-expanded", "true");
 
-      setTimeout(() => {
+      pendingAction = setTimeout(() => {
+        if (activeTargetId !== targetId) return;
         const targetSheet = document.getElementById(`archive-sheet-${targetId}`);
 
         if (targetSheet) {
@@ -33,9 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
           const offsetViewport = window.innerHeight * 0.2;
           const elementPosition = targetSheet.getBoundingClientRect().top;
           const finalScrollPosition = elementPosition + window.pageYOffset - offsetViewport;
-
-          // 2. TRANCA O CADEADO ANTES DE VIAJAR
-          isAutoScrolling = true;
 
           window.scrollTo({
             top: finalScrollPosition,
@@ -46,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
           closeBtn.inert = false;
 
           // 3. DESTRANCA O CADEADO DEPOIS QUE A ROLAGEM TERMINA (800ms)
-          setTimeout(() => {
+          pendingAction = setTimeout(() => {
             isAutoScrolling = false;
           }, 800);
         }
@@ -55,16 +57,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   closeBtn.addEventListener("click", () => {
+    clearTimeout(pendingAction);
     // Tranca o cadeado aqui também para não dar conflito na subida
     isAutoScrolling = true;
 
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    document.getElementById(`archive-sheet-${activeTargetId}`).inert = true;
+    closeBtn.inert = true;
     closeBtn.classList.remove("is-visible");
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 
-    setTimeout(() => {
-      closeCurrentFolder();
-      isAutoScrolling = false; // Destranca após guardar
-    }, motionDelay(600));
+    pendingAction = setTimeout(closeCurrentFolder, motionDelay(600));
   });
 
   // ==========================================================================
@@ -83,6 +85,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function closeCurrentFolder() {
     if (!activeTargetId) return;
+    clearTimeout(pendingAction);
+    isAutoScrolling = false;
 
     const activeTab = document.querySelector(`button[data-target="${activeTargetId}"]`);
     const activeSheet = document.getElementById(`archive-sheet-${activeTargetId}`);
@@ -94,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (activeSheet) {
       activeSheet.classList.remove("is-open");
+      activeSheet.inert = false;
     }
 
     closeBtn.classList.remove("is-visible");

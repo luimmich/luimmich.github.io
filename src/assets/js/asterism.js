@@ -11,42 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ============================================================================
-  // SISTEMA ANTI-ZOOM FORÇADO (Ativado via body.modal-open)
-  // ============================================================================
-  document.addEventListener(
-    "touchmove",
-    (event) => {
-      if (document.body.classList.contains("modal-open") && event.touches.length > 1) {
-        event.preventDefault();
-      }
-    },
-    { passive: false },
-  );
-
-  let lastTouchEnd = 0;
-  document.addEventListener(
-    "touchend",
-    (event) => {
-      if (document.body.classList.contains("modal-open")) {
-        const now = new Date().getTime();
-        if (now - lastTouchEnd <= 300) {
-          event.preventDefault();
-        }
-        lastTouchEnd = now;
-      }
-    },
-    { passive: false },
-  );
-
-  // ============================================================================
   // 2. SETUP DO CANVAS E CONTEXTO
   // ============================================================================
   const canvas = document.getElementById("skyCanvas");
   if (!canvas) return; // Failsafe if script loads on wrong page
 
   const ctx = canvas.getContext("2d");
-  canvas.width = 3508;
-  canvas.height = 4960;
+  const boardWidth = 3508;
+  const boardHeight = 4960;
   let stars = [];
 
   function getDistance(p1, p2) {
@@ -60,19 +32,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function generateSky() {
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
     stars = [];
-    ctx.fillStyle = "#000000";
 
     while (stars.length < CONFIG.totalStars) {
       let attempt = 0;
       let starPlaced = false;
 
       while (attempt < CONFIG.maxAttempts && !starPlaced) {
-        const randomX = CONFIG.margin + Math.random() * (canvas.width - CONFIG.margin * 2);
-        const randomY = CONFIG.margin + Math.random() * (canvas.height - CONFIG.margin * 2);
+        const randomX = CONFIG.margin + Math.random() * (boardWidth - CONFIG.margin * 2);
+        const randomY = CONFIG.margin + Math.random() * (boardHeight - CONFIG.margin * 2);
         const newStar = { x: randomX, y: randomY };
 
         if (isValidPosition(newStar)) {
@@ -85,12 +53,27 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!starPlaced) break;
     }
 
+    drawPreview();
+  }
+
+  function drawPreview() {
+    ctx.clearRect(0, 0, boardWidth, boardHeight);
     stars.forEach((star) => {
       ctx.beginPath();
       ctx.arc(star.x, star.y, CONFIG.starRadius, 0, Math.PI * 2);
       ctx.fill();
     });
   }
+
+  new ResizeObserver(([entry]) => {
+    const width = Math.min(boardWidth, Math.round(entry.contentRect.width * devicePixelRatio));
+    const height = Math.round(width * boardHeight / boardWidth);
+    if (!width || (width === canvas.width && height === canvas.height)) return;
+    canvas.width = width;
+    canvas.height = height;
+    ctx.scale(width / boardWidth, height / boardHeight);
+    drawPreview();
+  }).observe(canvas);
 
   // ============================================================================
   // 3. EXPORTAÇÃO EDITORIAL (PDF Vetorizado)
@@ -116,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  async function downloadPDF() {
+  async function downloadPDF(board) {
     if (!window.jspdf) await import("/js/jspdf.umd.min.js");
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a3" });
@@ -127,11 +110,11 @@ document.addEventListener("DOMContentLoaded", () => {
     doc.setFillColor(255, 255, 255);
     doc.rect(0, 0, pdfWidth, pdfHeight, "F");
 
-    const scaleX = pdfWidth / canvas.width;
-    const scaleY = pdfHeight / canvas.height;
+    const scaleX = pdfWidth / boardWidth;
+    const scaleY = pdfHeight / boardHeight;
 
     doc.setFillColor(0, 0, 0);
-    stars.forEach((star) => {
+    board.forEach((star) => {
       doc.circle(star.x * scaleX, star.y * scaleY, 1.2, "F");
     });
 
@@ -164,7 +147,9 @@ document.addEventListener("DOMContentLoaded", () => {
     doc.text(textRight, bgRightX + padding, bgRightY + padding, { baseline: "top" });
 
     doc.save("asterismo-ceu-noturno.pdf");
-    setTimeout(generateSky, 600);
+    setTimeout(() => {
+      if (stars === board) generateSky();
+    }, 600);
   }
 
   // ============================================================================
@@ -178,36 +163,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnMinus = document.getElementById("btn-time-minus");
   const btnPlus = document.getElementById("btn-time-plus");
   const btnStart = document.getElementById("btn-start-timer");
+  const startLabel = btnStart.textContent;
 
   // FIX: Root relative path for audio
   const alarmSound = new Audio("/project-files/asterismo/alarm.mp3");
 
   const TOTAL_DOTS = 60;
   let defaultTimeSeconds = 120;
-  let remainingSeconds = defaultTimeSeconds;
-  let timerInterval = null;
+  let remainingMs = defaultTimeSeconds * 1000;
+  let deadline;
+  let timerTimeout;
   let isRunning = false;
   let wakeLock = null;
 
-  function createGrid() {
-    dotGrid.innerHTML = "";
-    for (let i = 0; i < TOTAL_DOTS; i++) {
-      const dot = document.createElement("div");
-      dot.className = "dot";
-      dotGrid.appendChild(dot);
-    }
+  for (let i = 0; i < TOTAL_DOTS; i++) {
+    const dot = document.createElement("div");
+    dot.className = "dot";
+    dotGrid.appendChild(dot);
   }
+  const dots = dotGrid.querySelectorAll(".dot");
 
   function updateDisplay() {
+    const remainingSeconds = Math.ceil(remainingMs / 1000);
     const minutes = Math.floor(remainingSeconds / 60);
     const seconds = remainingSeconds % 60;
     timeDisplay.textContent = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
-  }
-
-  function updateGrid() {
-    const dots = document.querySelectorAll(".dot");
-    const percentSpent = 1 - remainingSeconds / defaultTimeSeconds;
-    const dotsToHide = Math.floor(percentSpent * TOTAL_DOTS);
+    const dotsToHide = Math.floor((defaultTimeSeconds - remainingSeconds) * TOTAL_DOTS / defaultTimeSeconds);
 
     dots.forEach((dot, index) => {
       dot.classList.toggle("spent", index < dotsToHide);
@@ -216,32 +197,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function requestWakeLock() {
     try {
-      if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
+      if (!("wakeLock" in navigator)) return;
+      const lock = await navigator.wakeLock.request("screen");
+      if (isRunning && (!wakeLock || wakeLock.released)) wakeLock = lock;
+      else await lock.release();
     } catch (err) {
       console.warn("Wake Lock indisponível.");
     }
   }
 
   function releaseWakeLock() {
-    if (wakeLock !== null) {
-      wakeLock.release().then(() => (wakeLock = null));
-    }
+    wakeLock?.release();
+    wakeLock = null;
   }
 
   function setAdjustEnabled(enabled) {
     [btnMinus, btnPlus].forEach((btn) => {
-      btn.style.opacity = enabled ? "1" : "0";
-      btn.style.pointerEvents = enabled ? "auto" : "none";
+      btn.disabled = !enabled;
     });
   }
 
   // EVENT LISTENERS
+  document.addEventListener("visibilitychange", () => {
+    if (isRunning && !document.hidden && (!wakeLock || wakeLock.released)) requestWakeLock();
+  });
+
   document.getElementById("btn-generate").addEventListener("click", generateSky);
   const download = document.getElementById("btn-download");
+  const downloadLabel = download.textContent;
   download.addEventListener("click", async () => {
     download.disabled = true;
     try {
-      await downloadPDF();
+      await downloadPDF(stars);
+      download.textContent = downloadLabel;
     } catch (error) {
       console.error(error);
       download.textContent = document.documentElement.lang.startsWith("pt")
@@ -252,70 +240,71 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  btnOpen.addEventListener("click", () => {
-    modal.classList.remove("hidden");
-    document.body.classList.add("modal-open"); // FIX: Added body class
-    createGrid();
-    remainingSeconds = defaultTimeSeconds;
+  function resetTimer() {
+    remainingMs = defaultTimeSeconds * 1000;
+    btnStart.textContent = startLabel;
     updateDisplay();
-    updateGrid();
-  });
+  }
 
-  btnClose.addEventListener("click", () => {
-    modal.classList.add("hidden");
-    document.body.classList.remove("modal-open"); // FIX: Removed body class
-    clearInterval(timerInterval);
+  function stopTimer(label) {
+    clearTimeout(timerTimeout);
     isRunning = false;
-    btnStart.textContent = "COMEÇAR";
+    btnStart.textContent = label;
     releaseWakeLock();
     setAdjustEnabled(true);
+  }
+
+  function tick(pause = false) {
+    remainingMs = Math.max(0, deadline - Date.now());
+    updateDisplay();
+    if (remainingMs === 0) {
+      stopTimer(btnStart.dataset.reset);
+      alarmSound.play().catch(() => {
+        if (!remainingMs) timeDisplay.textContent = timeDisplay.dataset.finished;
+      });
+    } else if (pause) {
+      stopTimer(btnStart.dataset.resume);
+    } else {
+      timerTimeout = setTimeout(tick, remainingMs % 1000 || 1000);
+    }
+  }
+
+  btnOpen.addEventListener("click", () => {
+    modal.showModal();
+    document.body.classList.add("modal-open");
+    resetTimer();
+  });
+
+  btnClose.addEventListener("click", () => modal.close());
+  modal.addEventListener("close", () => {
+    document.body.classList.remove("modal-open");
+    stopTimer(startLabel);
   });
 
   btnPlus.addEventListener("click", () => {
     if (isRunning) return;
     defaultTimeSeconds += 30;
-    remainingSeconds = defaultTimeSeconds;
-    updateDisplay();
+    resetTimer();
   });
 
   btnMinus.addEventListener("click", () => {
     if (isRunning || defaultTimeSeconds <= 30) return;
     defaultTimeSeconds -= 30;
-    remainingSeconds = defaultTimeSeconds;
-    updateDisplay();
+    resetTimer();
   });
 
-  btnStart.addEventListener("click", async () => {
+  btnStart.addEventListener("click", () => {
     if (isRunning) {
-      clearInterval(timerInterval);
-      isRunning = false;
-      btnStart.textContent = "RETOMAR";
-      releaseWakeLock();
-      setAdjustEnabled(true);
+      tick(true);
     } else {
-      if (remainingSeconds === 0) {
-        remainingSeconds = defaultTimeSeconds;
-        updateGrid();
-      }
-      await requestWakeLock();
+      if (!remainingMs) return resetTimer();
+      deadline = Date.now() + remainingMs;
       isRunning = true;
-      btnStart.textContent = "PAUSAR";
+      requestWakeLock();
+      btnStart.textContent = btnStart.dataset.pause;
       setAdjustEnabled(false);
 
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        updateDisplay();
-        updateGrid();
-
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          isRunning = false;
-          btnStart.textContent = "RESETAR";
-          releaseWakeLock();
-          alarmSound.play();
-          setAdjustEnabled(true);
-        }
-      }, 1000);
+      tick();
     }
   });
 

@@ -240,7 +240,7 @@
     <div class="language-switcher-wrapper">
       
       <a href="{{ switchUrl }}" 
-         onclick="localStorage.setItem('userPreferredLang', '{{ 'pt' if locale == 'en' else 'en' }}'); sessionStorage.setItem('langSwitchScroll', window.scrollY);"
+         onclick="try { localStorage.setItem('userPreferredLang', '{{ 'pt' if locale == 'en' else 'en' }}'); sessionStorage.setItem('langSwitchScroll', window.scrollY); } catch {}"
          class="small-caps language-switcher" 
          aria-label="{{ 'PT — Change language' if locale == 'en' else 'EN — Mudar idioma' }}">
         {{ 'PT' if locale == 'en' else 'EN' }}
