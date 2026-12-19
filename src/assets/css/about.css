@@ -44,19 +44,10 @@
   --zoom: 1.1;
   transform: translateY(var(--parallax-y)) scale(var(--zoom));
   transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: transform;
-}
-
-.contact-anchor {
-  display: block;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
 }
 
 .cv-contact {
+  scroll-margin-top: max(15svh, 5rem);
   grid-column: 7 / 10;
   grid-row: 2;
   display: flex;
@@ -75,7 +66,7 @@
   align-self: end;
 }
 
-@media (max-width: 1280px) and (min-width: 1000px) {
+@media (max-width: 1280px) and (min-width: 1025px) {
   .cv-intro-text {
     hyphens: auto;
   }
@@ -143,7 +134,7 @@
 /* ==========================================================================
    CONTROLE DE VISIBILIDADE (DESKTOP)
    ========================================================================== */
-@media (min-width: 1001px) {
+@media (min-width: 1025px) {
   .hidden-desktop {
     display: none !important;
   }
@@ -152,7 +143,7 @@
 /* ==========================================================================
    RESPONSIVIDADE (MOBILE BLINDADO COM FLEXBOX)
    ========================================================================== */
-@media (max-width: 1000px) {
+@media (max-width: 1024px) {
   .about-cv {
     display: flex;
     flex-direction: column;
@@ -174,9 +165,7 @@
     order: 1;
     text-align: start;
     text-wrap: pretty;
-    margin: 10svh 0 8svh 0;
     max-width: 100%;
-    min-height: 60vh;
     align-content: center;
   }
 
@@ -194,14 +183,6 @@
     align-self: flex-start;
   }
 
-  .contact-anchor {
-    position: static;
-    order: 5;
-    height: 0;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
   /* 4º - A Foto no Final (Corte 16:10 para celular) */
   .cv-img-header {
     order: 4;
@@ -210,7 +191,7 @@
     height: auto;
     max-height: none;
     margin-top: 0;
-    margin-bottom: -10svh;
+    margin-bottom: 0;
   }
 
   .cv-img-header picture img,
@@ -219,22 +200,6 @@
     --zoom: 1;
     --parallax-y: 0px !important;
     transform: none;
-  }
-
-  /* ==========================================================================
-   ANIMAÇÕES EDITORIAIS (MOBILE)
-   ========================================================================== */
-  .reveal-element {
-    opacity: 0;
-    transform: translateY(60px);
-    transition:
-      opacity 0.8s ease-out,
-      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .reveal-element.is-visible {
-    opacity: 1;
-    transform: translateY(0);
   }
 
   /* Congela o movimento de Y no celular para componentes largos como a sanfona */

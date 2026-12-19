@@ -94,7 +94,7 @@ The site is a quiet room where a philosophical body of work and a design practic
 
 What makes the room feel lived-in is the small set of objects allowed to be physical. The design archive is a folder drawer seen in perspective, with dark tabs and a white front you could pull. Publications stand as a shelf of pastel book spines whose widths, heights, and colors come from the works themselves; the last book leans. Photographs sit inside the page like plates, a little larger than their frame and settling only on hover. Color and depth live there, never in the chrome around them.
 
-The system is also annotative. Home entries carry a bracket, labels are set in small caps, and hover strikes a line through the word — a proofreader's mark rather than a button state. Motion is quiet and editorial: content rises into place, images settle, accordions unfold like paper. The page never announces itself with a new palette or a rounded widget. Two contained tool worlds sit outside this shell and do not leak back in: the Simple Scale PWA (black ground, Departure Mono, lowercase) and the Asterismo timer overlay (black modal, monospace numerals, white controls).
+The system is also annotative. Home entries carry a bracket, labels are set in small caps, and hover strikes a line through the word — a proofreader's mark rather than a button state. Motion is quiet and editorial: content rises into place, images settle, accordions unfold like paper. The page never announces itself with a new palette or a rounded widget. The Asterismo timer overlay keeps its black modal, monospace numerals and white controls isolated from the portfolio.
 
 **Key Characteristics:**
 - One ink (#000000) on one paper (#ffffff); hierarchy through opacity, not hue.
@@ -134,7 +134,7 @@ A two-value palette — paper and ink — interrupted only by the colors of phys
 
 ## Typography
 
-**Display / Body / Label Fonts:** Jost Variable (weights 100–900, with Futura and sans-serif fallbacks). It is geometric, low-contrast, and slightly narrow; set light, it reads like a printed program rather than a product interface. Stylistic set `ss01` is on globally. Departure Mono belongs only to the Simple Scale app; DotoRounded appears only in generated Asterismo PDFs.
+**Display / Body / Label Fonts:** Jost Variable (weights 100–900, with Futura and sans-serif fallbacks). It is geometric, low-contrast, and slightly narrow; set light, it reads like a printed program rather than a product interface. Stylistic set `ss01` is on globally. DotoRounded appears only in generated Asterismo PDFs.
 
 ### Hierarchy
 
@@ -158,8 +158,7 @@ The page is a 12-column grid on an 80vw centered field with 2vw gutters. Navigat
 
 Observed breakpoints:
 - **1368px:** project description narrows to nine columns; below 1440px wide or 800px tall, the book-spine subtitle is hidden.
-- **1024px:** the primary switch to mobile — hero image hidden, home funnel stacked in a single column, nav permanently solid, project title at 15vw, project description removed in favor of team and year.
-- **1000px:** about, philosophy, and archive reflow — the CV reorders through `display: contents`, the bookshelf becomes a stacked accordion (closed rows 12svh, open 65svh), the archive drawer shrinks to 75vw and a two-column masonry.
+- **1024px:** the primary switch to mobile — hero image hidden, home funnel stacked in a single column, nav permanently solid, project title at 15vw, project description removed in favor of team and year. About, philosophy, and archive reflow — the CV reorders through `display: contents`, the bookshelf becomes a stacked accordion (closed rows 12svh, open 65svh), the archive drawer shrinks to 75vw and a two-column masonry.
 - **600px:** archive masonry falls to one column.
 - **2000px:** type scale floors rise; the bookshelf caps its row at 1400px × 700px and opens books at 550px.
 - **2500px:** archive masonry reaches five columns.
@@ -219,7 +218,7 @@ Object forms carry the rest of the identity: book spines are vertical bars about
 
 **Book button.** A hairline rectangle: 1px ink border, 0.5rem × 1.5rem padding, square corners. Hover fills it with 15% ink and keeps the text black. It is the only bordered button inside reading content.
 
-**Bookshelf.** Rows 65svh tall, books 5vw wide with data-driven color and height, each with a 1px ink border. The open book takes 35vw over 0.7s; closed spines set the title vertically bottom-to-top, with a 1px notch at 15%. The last item tilts and is non-interactive. Below 1000px each shelf becomes a stack of 12svh rows that open to 65svh.
+**Bookshelf.** Rows 65svh tall, books 5vw wide with data-driven color and height, each with a 1px ink border. The open book takes 35vw over 0.7s; closed spines set the title vertically bottom-to-top, with a 1px notch at 15%. The last item tilts and is non-interactive. Below 1024px each shelf becomes a stack of 12svh rows that open to 65svh.
 
 **Archive drawer.** Four dark tabs (Folder Black) with a white inset face and a 1.1rem year, each offset by a data-provided amount; hover lifts tab, face, year, and rule together by 2rem over 0.5s. Opening a tab reveals a bordered sheet of project images in four columns, each set at full column width. The close button floats bottom-right as a 70% paper pane, uppercase at label size, with a 1px hairline and a soft 0.05 shadow.
 
@@ -257,8 +256,8 @@ Object forms carry the rest of the identity: book spines are vertical bars about
 - **Don't** exceed 70ch measure for running text.
 - **Don't** import an icon set; brackets, numbers, `+`, and the license SVGs are the vocabulary.
 - **Don't** use white-on-white hiding on anything except the footer credit and menu title.
-- **Don't** let the Simple Scale or Asterismo dark tool styling bleed into the portfolio shell.
+- **Don't** let the Asterismo dark tool styling bleed into the portfolio shell.
 
 ### Focus
 
-- **Focus ring:** every interactive element shows a 2px ink outline at 3px offset (`:focus-visible`); archive tabs use a 4px offset. Simple Scale's dark slider uses its white accent.
+- **Focus ring:** every interactive element shows a 2px ink outline at 3px offset (`:focus-visible`); archive tabs use a 4px offset.

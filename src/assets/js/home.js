@@ -11,7 +11,7 @@ function ajustarHeroDinamicamente() {
 
   // PAINEL DE CONTROLE
   const config = {
-    mobileBreakpoint: 1000,
+    mobileBreakpoint: 1024,
     maxMobileItens: 5,
     margemMinimaDesktop: 120,
     margemMinimaMobile: 120,
@@ -21,7 +21,7 @@ function ajustarHeroDinamicamente() {
   const margemExigida = isMobile ? config.margemMinimaMobile : config.margemMinimaDesktop;
 
   // 1. ÁREA LIVRE
-  const viewportHeight = document.documentElement.clientHeight;
+  const viewportHeight = window.innerHeight;
   const navHeight = nav.offsetHeight;
   const alturaMaximaHero = viewportHeight - navHeight - margemExigida * 2;
 
@@ -38,41 +38,23 @@ function ajustarHeroDinamicamente() {
     quantidadePermitida = config.maxMobileItens;
   }
 
-  // 4. APLICA O CORTE SILENCIOSAMENTE
-  items.forEach((item, index) => {
-    // Busca a imagem associada verificando o irmão direto
-    const picture =
-      item.nextElementSibling && item.nextElementSibling.classList.contains("hero-picture-wrapper")
-        ? item.nextElementSibling
-        : null;
-
-    // Se estiver fora do limite, esconde. Se estiver dentro, garante que está visível.
-    if (index >= quantidadePermitida) {
-      item.classList.add("vh-hidden");
-      if (picture) picture.classList.add("vh-hidden");
-    } else {
-      item.classList.remove("vh-hidden");
-      if (picture) picture.classList.remove("vh-hidden");
-    }
-  });
-
-  // 5. REVELA A TELA
-  ul.classList.add("grid-calculado");
+  items.forEach((item, index) => item.classList.toggle("vh-hidden", index >= quantidadePermitida));
 }
 
-window.addEventListener("DOMContentLoaded", ajustarHeroDinamicamente);
+// Sorteio ponderado sem reposição, mantendo a lista original sem JavaScript.
+const lista = document.getElementById("hero-list");
+const projetos = [...lista.children];
+while (projetos.length) {
+  let sorteio = Math.random() * projetos.reduce((total, item) => total + Number(item.dataset.weight), 0);
+  const index = projetos.findIndex((item) => (sorteio -= Number(item.dataset.weight)) <= 0);
+  lista.append(projetos.splice(index, 1)[0]);
+}
+ajustarHeroDinamicamente();
 window.addEventListener("load", ajustarHeroDinamicamente);
 
-// ==========================================================================
-// A BLINDAGEM MOBILE (Ignora a barra do navegador)
-// ==========================================================================
-let larguraAnterior = window.innerWidth;
 let resizeFrame = 0;
 
 window.addEventListener("resize", () => {
-  if (window.innerWidth === larguraAnterior) return;
-  larguraAnterior = window.innerWidth;
-
   cancelAnimationFrame(resizeFrame);
   resizeFrame = requestAnimationFrame(ajustarHeroDinamicamente);
 });

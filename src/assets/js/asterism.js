@@ -117,6 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function downloadPDF() {
+    if (!window.jspdf) await import("/js/jspdf.umd.min.js");
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a3" });
     const hasDoto = await loadDotoFont(doc);
@@ -179,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnStart = document.getElementById("btn-start-timer");
 
   // FIX: Root relative path for audio
-  const alarmSound = new Audio("/sound/alarm.mp3");
+  const alarmSound = new Audio("/project-files/asterismo/alarm.mp3");
 
   const TOTAL_DOTS = 60;
   let defaultTimeSeconds = 120;
@@ -236,9 +237,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // EVENT LISTENERS
   document.getElementById("btn-generate").addEventListener("click", generateSky);
-  document.getElementById("btn-download").addEventListener("click", (e) => {
-    e.preventDefault(); // Impede o link de tentar navegar
-    downloadPDF();
+  const download = document.getElementById("btn-download");
+  download.addEventListener("click", async () => {
+    download.disabled = true;
+    try {
+      await downloadPDF();
+    } catch (error) {
+      console.error(error);
+      download.textContent = document.documentElement.lang.startsWith("pt")
+        ? "Falha no PDF. Tentar novamente"
+        : "PDF failed. Try again";
+    } finally {
+      download.disabled = false;
+    }
   });
 
   btnOpen.addEventListener("click", () => {

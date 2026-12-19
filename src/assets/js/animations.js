@@ -42,36 +42,25 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- 1. REVEAL SLIDE-UP ---
   const revealElements = document.querySelectorAll(".reveal-element");
 
-  if (reduceMotion) {
-    revealElements.forEach((el) => el.classList.add("is-visible"));
-  } else {
+  if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            entry.target.classList.remove("reveal-pending");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+      { rootMargin: "0px 0px -50px 0px" },
     );
-    revealElements.forEach((el) => observer.observe(el));
-  }
-
-  // --- 2. ANCORAGEM SUAVE DO RODAPÉ ---
-  const contactLinks = document.querySelectorAll('a[href*="#contact"]');
-  contactLinks.forEach((link) => {
-    link.addEventListener("click", function (e) {
-      const path = window.location.pathname;
-      // Valida ambas as rotas
-      if (path.includes("/sobre") || path.includes("/about")) {
-        e.preventDefault();
-        const contactSection = document.getElementById("contact");
-        if (contactSection) contactSection.scrollIntoView({ behavior: scrollBehavior() });
+    revealElements.forEach((el) => {
+      if (el.getBoundingClientRect().top >= window.innerHeight) {
+        el.classList.add("reveal-pending");
+        observer.observe(el);
       }
     });
-  });
+  }
 
   // --- 3. CÓPIA DE E-MAIL GLOBAL (DELEGAÇÃO DE EVENTOS) ---
   document.body.addEventListener("click", (e) => {
@@ -104,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 4. MENU SANFONA GLOBAL ---
   const accordionHeaders = document.querySelectorAll(".accordion-header");
+  document.querySelectorAll(".accordion-list").forEach((list) => list.classList.add("interactive"));
   accordionHeaders.forEach((header) => {
     header.addEventListener("click", function () {
       const item = this.parentElement;
@@ -117,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!isActive) {
         item.classList.add("is-active");
         this.setAttribute("aria-expanded", "true");
-        if (window.innerWidth <= 1000) {
+        if (window.innerWidth <= 1024) {
           setTimeout(() => {
             item.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
           }, 300);
@@ -148,10 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let cachedViewportWidth = window.innerWidth;
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth !== cachedViewportWidth) {
-      cachedViewportHeight = window.innerHeight;
-      cachedViewportWidth = window.innerWidth;
-    }
+    cachedViewportHeight = window.innerHeight;
+    cachedViewportWidth = window.innerWidth;
   });
 
   window.addEventListener(
@@ -211,7 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           // FADE BLINDADO (Usa a largura no cache)
           if (fadeElements.length > 0 && !reduceMotion) {
-            if (cachedViewportWidth <= 1000) {
+            if (cachedViewportWidth <= 1024) {
               const scrollBottom = window.scrollY + viewportHeight;
               const docHeight = document.documentElement.scrollHeight;
               const distanceToBottom = docHeight - scrollBottom;
@@ -237,36 +225,4 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { passive: true },
   );
-});
-
-// ==========================================================================
-// LIMPEZA DA URL E SCROLL CROSS-PAGE GLOBAL
-// ==========================================================================
-window.addEventListener("load", () => {
-  const hash = window.location.hash;
-
-  if (hash) {
-    try {
-      // 1. Busca dinamicamente QUALQUER elemento que possua o ID da URL
-      const targetSection = document.querySelector(hash);
-
-      if (targetSection) {
-        // 2. Mantém o fallback de scroll exclusivo para o #contact
-        if (hash === "#contact") {
-          setTimeout(() => {
-            targetSection.scrollIntoView({ behavior: scrollBehavior() });
-          }, 100);
-        }
-
-        // 3. Limpeza universal: remove o hash da URL preservando os parâmetros de busca
-        // O delay de 600ms garante que animações externas (como a sanfona de filosofia) terminem
-        setTimeout(() => {
-          history.replaceState(null, null, window.location.pathname + window.location.search);
-        }, 600);
-      }
-    } catch (e) {
-      // 4. Blindagem: impede que hashes externos malformados (ex: tracking "#!/token") quebrem o script
-      console.warn("Hash ignorado pelo roteador:", hash);
-    }
-  }
 });

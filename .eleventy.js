@@ -18,16 +18,14 @@ module.exports = function (eleventyConfig) {
     "src/assets/js": "js",
     "src/assets/fonts": "fonts",
     "src/assets/icons": "icons",
-    "src/assets/imgs": "imgs",
+    "src/assets/og": "og",
     "src/assets/project-files": "project-files",
-    "src/simple-scale/manifest.json": "simple-scale/manifest.json",
-    "src/simple-scale/sw.js": "simple-scale/sw.js",
   });
 
   // --- SHORTCODE DE IMAGEM OTIMIZADA ---
   eleventyConfig.addAsyncShortcode(
     "image",
-    async function (src, alt, className = "", sizes = "100vw") {
+    async function (src, alt, className = "", sizes = "80vw", priority = false) {
       if (!alt) {
         throw new Error(`Acessibilidade comprometida: faltando atributo 'alt' na imagem ${src}`);
       }
@@ -47,7 +45,7 @@ module.exports = function (eleventyConfig) {
 
       // Motor de processamento (Gera AVIF e WEBP com fallback para JPEG)
       let metadata = await Image(imageSrc, {
-        widths: [400, 800, 1280],
+        widths: [400, 800, 1280, 1600, 1920],
         formats: ["avif", "webp", "jpeg"],
         outputDir: "./_site/img/opt/",
         urlPath: "/img/opt/",
@@ -68,7 +66,8 @@ module.exports = function (eleventyConfig) {
         alt,
         class: className,
         sizes,
-        loading: "lazy",
+        loading: priority ? "eager" : "lazy",
+        ...(priority && { fetchpriority: "high" }),
         decoding: "async",
       };
 

@@ -8,15 +8,21 @@
 {% endif %}
 {% set seoTitle %}{% if page.url == '/' or page.url == '/en/' %}{{ site[locale].name }} | {{ site[locale].description }}{% elif title %}{{ site[locale].name }} | {{ title | replace('<br>', ' ') | striptags }}{% else %}{{ site[locale].name }}{% endif %}{% endset %}
 {% set ogTitle %}{% if page.url == '/' or page.url == '/en/' %}{{ site[locale].name }} | {{ site[locale].description }}{% elif title %}{{ title | replace('<br>', ' ') | striptags }} | {{ site[locale].name }}{% else %}{{ site[locale].name }}{% endif %}{% endset %}
-{% set seoDesc %}{{ description | default(site[locale].description) }}{% endset %}
+{% set seoDesc = description or site[locale].description %}
+{% if page.url == '/' or page.url == '/en/' %}
+  {% set seoDesc = locales.homePage.description[locale] %}
+{% elif page.url == '/sobre/' or page.url == '/en/about/' %}
+  {% set seoDesc = locales.seo.aboutDescription[locale] %}
+{% endif %}
+{% set preview = site[locale].url ~ (image or '/og/lu-immich.jpg') %}
 <!DOCTYPE html>
 <html lang="{{ 'en-US' if locale == 'en' else 'pt-BR' }}">
 <head>
   <meta charset="UTF-8">
 
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cloud.umami.is;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://*.umami.dev; object-src 'none'; base-uri 'self'">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="google-site-verification" content="o2YMMty1BEuB8c6x55yYYqjvDjgNujVhYwkxwE9V5Gg" />
 
 <!-- SEO BÁSICO -->
@@ -39,13 +45,13 @@
   <meta property="og:url" content="{{ site[locale].url }}{{ page.url }}">
   <meta property="og:title" content="{{ ogTitle }}">
   <meta property="og:description" content="{{ seoDesc }}">
-  <meta property="og:image" content="{{ site[locale].url }}{{ image | default('/icons/favicon/android-chrome-512x512.png') }}">
+  <meta property="og:image" content="{{ preview }}">
   
   <!-- TWITTER CARDS -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ ogTitle }}">
   <meta name="twitter:description" content="{{ seoDesc }}">
-  <meta name="twitter:image" content="{{ site[locale].url }}{{ image | default('/icons/favicon/android-chrome-512x512.png') }}">
+  <meta name="twitter:image" content="{{ preview }}">
 
   <!-- JSON-LD GLOBAL -->
   {% if page.url != '/sobre/' and page.url != '/en/about/' and page.url != '/filosofia/' and page.url != '/en/philosophy/' %}
@@ -53,8 +59,8 @@
   {
     "@context": "https://schema.org",
     "@type": "{% if isProject %}CreativeWork{% else %}Person{% endif %}",
-    "name": "{% if title %}{{ title | replace('<br>', ' ') | striptags }}{% else %}{{ site[locale].name }}{% endif %}",
-    "description": "{{ description | default(site[locale].description) }}",
+    "name": "{% if isProject %}{{ title | replace('<br>', ' ') | striptags }}{% else %}{{ site[locale].name }}{% endif %}",
+    "description": {{ seoDesc | dump | safe }},
     "url": "{{ site[locale].url }}{{ page.url }}",
     {% if not isProject %}
     "jobTitle": "{{ locales.seo.jobTitleGlobal[locale] }}",
@@ -116,7 +122,7 @@
       "Web Development"
     ],
     "sameAs": [
-      "https://lattes.cnpq.br/6938481194529175",
+      "{{ site[locale].academicProfile.url }}",
       "https://github.com/luimmich",
       "https://www.instagram.com/luimmich",
       "https://philpeople.org/profiles/lu-immich",
@@ -190,13 +196,13 @@
       {% for book in philosophy[locale] %}
       {
         "@type": "ScholarlyArticle",
-        "headline": "{{ book.title | safe }}{% if book.subtitle %}: {{ book.subtitle | safe }}{% endif %}",
+        "headline": {{ (book.title ~ (": " ~ book.subtitle if book.subtitle else "")) | dump | safe }},
         "author": { "@id": "{{ site[locale].url }}/#person" },
         "publisher": {
           "@type": "Organization",
-          "name": "{{ book.publication | safe }}"
+          "name": {{ book.publication | dump | safe }}
         },
-        "abstract": "{{ book.excerpt | replace('\n', ' ') | replace('\"', '\\\"') | safe }}"{% if book.link %},
+        "abstract": {{ book.excerpt | dump | safe }}{% if book.link %},
         "url": "{{ book.link | safe }}"{% endif %}
       }{% if not loop.last %},{% endif %}
       {% endfor %}
@@ -236,14 +242,19 @@
       <a href="{{ switchUrl }}" 
          onclick="localStorage.setItem('userPreferredLang', '{{ 'pt' if locale == 'en' else 'en' }}'); sessionStorage.setItem('langSwitchScroll', window.scrollY);"
          class="small-caps language-switcher" 
-         aria-label="{{ 'Change language' if locale == 'en' else 'Mudar idioma' }}">
+         aria-label="{{ 'PT — Change language' if locale == 'en' else 'EN — Mudar idioma' }}">
         {{ 'PT' if locale == 'en' else 'EN' }}
       </a>
       
-      <button class="mobile-menu-btn small-caps" aria-label="{{ locales.nav.menu[locale] }}" aria-expanded="false">
+      <button hidden class="mobile-menu-btn small-caps" aria-label="{{ locales.nav.menu[locale] }}" aria-expanded="false">
         {{ locales.nav.menu[locale] }}
       </button>
     </div>
+  </nav>
+  <nav class="fallback-nav">
+    {% for item in [locales.nav.philosophy, locales.nav.design, locales.nav.about] %}
+      <a href="{{ item.url[locale] }}">{{ item[locale] }}</a>
+    {% endfor %}
   </nav>
 
   <!-- Menu Overlay -->

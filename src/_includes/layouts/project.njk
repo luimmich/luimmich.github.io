@@ -1,7 +1,8 @@
 ---
 layout: base.njk
 ---
-<main class="project">
+<main>
+<header class="project">
   <div class="project-container">
     <h1 class="project-title">{{ title | safe }}</h1>
     <p class="project-team">{{ team | safe }}</p>
@@ -35,7 +36,8 @@ layout: base.njk
       {% endif %}
     </div>
   </div>
-</main>
+</header>
 
 <!-- O corpo do arquivo (imagens, modals do Asterismo e scripts) será renderizado aqui -->
 {{ content | safe }}
+</main>

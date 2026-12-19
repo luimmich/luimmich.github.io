@@ -3,21 +3,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollBehavior = () => (reduceMotion ? "auto" : "smooth");
 
-  books.forEach((book) => {
-    book.addEventListener("click", function () {
-      if (this.classList.contains("is-open")) return;
+  function openBook(target) {
+    books.forEach((book) => {
+      const open = book === target;
+      book.classList.toggle("is-open", open);
+      book.querySelector(".book-spine").setAttribute("aria-expanded", open);
+      book.querySelector(".book-content").inert = !open;
+    });
+  }
 
-      books.forEach((b) => b.classList.remove("is-open"));
-      this.classList.add("is-open");
+  books.forEach((book) => {
+    book.querySelector(".book-spine").addEventListener("click", () => {
+      if (book.classList.contains("is-open")) return;
+      openBook(book);
 
       // O JS espelha a regra exata do CSS para saber se o layout vertical está ativo
       const isVerticalLayout = window.matchMedia(
-        "(max-width: 1000px), (max-width: 1368px) and (pointer: coarse), (max-aspect-ratio: 4/3)",
+        "(max-width: 1024px), (max-width: 1368px) and (pointer: coarse), (max-aspect-ratio: 4/3)",
       ).matches;
 
       if (isVerticalLayout) {
         setTimeout(() => {
-          this.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+          book.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
         }, reduceMotion ? 0 : 400);
       }
     });
@@ -27,23 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1.5 SISTEMA DE DEEP LINK (ABRE O LIVRO VINDO DA HOME)
   // ==========================================================================
   const openBookFromHash = () => {
-    const releaseScreen = () => {
-      document.documentElement.classList.remove("hash-loading");
-      document.documentElement.classList.add("hash-loading-done");
-    };
-
-    const hash = window.location.hash;
-    let targetBook = null;
-    try {
-      targetBook = hash ? document.querySelector(hash) : null;
-    } catch (e) {
-      targetBook = null;
-    }
-
-    if (!targetBook || !targetBook.classList.contains("book-item")) {
-      releaseScreen();
-      return;
-    }
+    const targetBook = document.getElementById(location.hash.slice(1));
+    if (!targetBook?.classList.contains("book-item")) return;
 
     // Congela transições/animações só durante o salto para o livro não
     // "escorregar" enquanto o layout assenta. Removido no próximo frame.
@@ -52,8 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "*, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }";
     document.head.appendChild(freezeStyle);
 
-    books.forEach((b) => b.classList.remove("is-open"));
-    targetBook.classList.add("is-open");
+    openBook(targetBook);
     void targetBook.offsetHeight;
     window.isLanguageSwitchJump = true;
     targetBook.scrollIntoView({ behavior: "auto", block: "center" });
@@ -66,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     requestAnimationFrame(() => {
       freezeStyle.remove();
-      releaseScreen();
       if (!reduceMotion) {
         targetBook.animate(
           [
@@ -88,24 +78,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // Roda no load, com fallback para não deixar a tela presa em hash-loading.
-  let hashFired = false;
-  const runHashLink = () => {
-    if (hashFired) return;
-    hashFired = true;
-    openBookFromHash();
-  };
-  const hashFallback = setTimeout(runHashLink, 800);
-  if (document.readyState === "complete") runHashLink();
-  else
-    window.addEventListener(
-      "load",
-      () => {
-        clearTimeout(hashFallback);
-        runHashLink();
-      },
-      { once: true },
-    );
+  openBook(books[0]);
+  document.querySelector(".bookshelf-wrapper").classList.add("interactive");
+  openBookFromHash();
+  window.addEventListener("hashchange", openBookFromHash);
 
   // ==========================================================================
   // 2. MOTOR MATEMÁTICO DE CORTE DE TEXTO (MANTÉM A CLASSE PAI COMO ALVO)
@@ -146,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const randomBook = tiltedBooksPool[Math.floor(Math.random() * tiltedBooksPool.length)];
 
     const tiltedLi = document.createElement("li");
+    tiltedLi.inert = true;
     tiltedLi.className = "book-item tilted-book";
     tiltedLi.style.setProperty("--book-color", randomBook.color);
     tiltedLi.style.setProperty("--book-height", randomBook.height);

@@ -5,7 +5,8 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  height: 85svh;
+  min-height: 85svh;
+  padding-top: 3rem;
   justify-content: end;
   align-content: center;
   user-select: none;
@@ -69,7 +70,7 @@ section:last-of-type {
 /* A BASE DA TAG (Serve tanto para o botão em cima quanto para a div estática embaixo) */
 .archive-tag-container {
   position: relative;
-  width: fit-content;
+  width: 11.25rem;
   max-height: 2rem;
   justify-self: start;
   margin-left: 2vw; /* Devolve a margem lateral da pasta aberta para ela não grudar na borda */
@@ -89,7 +90,8 @@ button.archive-tag-container {
   cursor: pointer;
   text-align: left;
   display: block;
-  width: 100%;
+  width: 14.375rem;
+  max-height: 2.8rem;
   opacity: 1 !important;
   outline: none;
   box-shadow: none;
@@ -101,13 +103,6 @@ button.archive-tag-container {
 .archive-tag-container:focus-visible {
   outline: 2px solid #000;
   outline-offset: 4px;
-}
-
-.archive-tag-container,
-.archive-tag-small,
-.archive-tag {
-  min-width: 180px;
-  max-width: 15%;
 }
 
 .archive-tag {
@@ -132,6 +127,8 @@ button.archive-tag-container {
 
 .archive-tag-year {
   position: absolute;
+  white-space: nowrap;
+  font-size: 1rem;
   left: 1.5rem;
   top: 0.5rem;
   font-weight: 400;
@@ -148,11 +145,6 @@ button.archive-tag-container {
 .line {
   height: 2px;
   background: black;
-}
-
-#archive-link-empty {
-  margin-left: 14vw;
-  z-index: 5;
 }
 
 /* ==========================================================================
@@ -181,8 +173,7 @@ button.archive-tag-container {
   display: flex;
   flex-direction: column;
   position: relative;
-  margin-top: 0;
-  gap: 10svh;
+  margin-bottom: 5svh;
 }
 
 .archive-sheet {
@@ -195,6 +186,16 @@ button.archive-tag-container {
   transition: opacity 0.5s ease;
 }
 
+main:not(.interactive) .archive-hero {
+  display: none;
+}
+
+main:not(.interactive) .archive-sheets-container {
+  margin-top: 5svh;
+  gap: 10svh;
+}
+
+main:not(.interactive) .archive-sheet,
 .archive-sheet.is-open {
   height: auto;
   opacity: 1;
@@ -252,8 +253,8 @@ button.archive-tag-container {
    ========================================================================== */
 .close-folder-btn {
   position: fixed;
-  bottom: 8svh;
-  right: 10vw;
+  bottom: max(8svh, env(safe-area-inset-bottom));
+  right: max(10vw, env(safe-area-inset-right));
 
   background-color: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px);
@@ -296,17 +297,6 @@ button.archive-tag-container {
 /* ==========================================================================
    COMPENSAÇÃO DE PERSPECTIVA 3D (BOTÕES MAIORES E MAIS NÍTIDOS)
    ========================================================================== */
-button.archive-tag-container {
-  max-height: 2.8rem; /* Aumenta o limite de altura da aba */
-}
-
-button.archive-tag-container,
-button.archive-tag-container .archive-tag-small,
-button.archive-tag-container .archive-tag {
-  min-width: 230px; /* Alarga para caber textos grandes como Identidade Visual */
-  max-width: 35%; /* Libera o limite que estava apertando a tag */
-}
-
 button.archive-tag-container .archive-tag {
   height: 2.8rem; /* Aumenta a altura física antes da redução do 3D */
 }
@@ -321,24 +311,19 @@ button.archive-tag-container .archive-tag-year {
 /* ==========================================================================
    7. RESPONSIVIDADE (MOBILE OVERRIDES)
    ========================================================================== */
-@media (max-width: 1000px) {
+@media (max-width: 1024px) {
   .archive-sheets-container {
     margin-top: -12svh;
-    gap: 10svh;
-  }
-  #archive-link-empty {
-    margin-left: 26vw;
+    margin-bottom: 0;
   }
 
-  /* Variável Dinâmica de Espaçamento para o Botão */
-  button.archive-tag-container,
-  button.archive-tag-container .archive-tag-small,
-  button.archive-tag-container .archive-tag,
-  .archive-tag-container,
-  .archive-tag-small,
-  .archive-tag {
-    min-width: 120px;
-    max-width: 35%;
+  .archive-tag-container {
+    width: 10rem;
+  }
+
+  button.archive-tag-container {
+    width: clamp(8rem, 18vw, 10rem);
+    margin-left: var(--tab-offset-mobile);
   }
 
   /* Devolve a altura normal no celular */
@@ -346,29 +331,22 @@ button.archive-tag-container .archive-tag-year {
     height: 2rem;
   }
 
-  button.archive-tag-container .archive-tag-year,
-  .archive-tag-year {
-    left: 0.8rem; /* Alinhamento à esquerda com respiro para telas finas */
-    right: auto;
-    top: 0.5rem;
-    font-size: var(--fs-0);
+  .archive-sheet .archive-tag-year {
+    left: 1rem;
+    top: 0.375rem;
   }
 
-  button.archive-tag-container {
-    margin-left: var(--tab-offset-mobile);
+  button.archive-tag-container .archive-tag-year {
+    left: 0.8rem;
+    top: 0.5rem;
+    font-size: var(--fs-0);
   }
 
   .archive-hero {
     padding-bottom: 12svh;
   }
-  .archive-sheet.is-open {
-    margin-top: 10svh;
-  }
   .archive-item {
     padding: 1rem;
-  }
-  .archive-item a div {
-    display: none;
   }
   .archive-links-container {
     width: 75vw;
@@ -385,18 +363,6 @@ button.archive-tag-container .archive-tag-year {
   .archive-front-top {
     -webkit-transform: perspective(40vw) rotateX(15deg) scale(0.991);
     transform: perspective(40vw) rotateX(15deg) scale(0.991);
-  }
-
-  .archive-tag-container,
-  .archive-tag-small,
-  .archive-tag {
-    min-width: 120px;
-    max-width: 30%;
-  }
-
-  .archive-tag-year {
-    right: 0.6rem;
-    font-size: var(--fs-0);
   }
 
   .archive-item-container {

@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const motionDelay = (ms) => (reduceMotion ? 0 : ms);
   let activeTargetId = null;
+  closeBtn.closest("main").classList.add("interactive");
 
   // 1. O NOSSO CADEADO DE SEGURANÇA
   let isAutoScrolling = false;

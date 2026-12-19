@@ -77,7 +77,6 @@
     "breakpoints": [
       { "name": "short", "value": "800px" },
       { "name": "mobile", "value": "600px" },
-      { "name": "tablet-narrow", "value": "1000px" },
       { "name": "tablet", "value": "1024px" },
       { "name": "desktop", "value": "1368px" },
       { "name": "wide", "value": "2000px" },
@@ -165,7 +164,7 @@
   ],
   "narrative": {
     "northStar": "The Annotated Reading Room",
-    "overview": "The site is a quiet room where a philosophical body of work and a design practice are laid out on the same desk. The ground is paper white; everything written or drawn sits in one ink black. There is no interface color, no card shadow, no decorative serif: hierarchy comes from the size and weight of a single typeface, from an opacity ladder of that ink, and from hairlines that behave like printed rules.\n\nWhat makes the room feel lived-in is the small set of objects allowed to be physical. The design archive is a folder drawer seen in perspective, with dark tabs and a white front you could pull. Publications stand as a shelf of pastel book spines whose widths, heights, and colors come from the works themselves; the last book leans. Photographs sit inside the page like plates, a little larger than their frame and settling only on hover. Color and depth live there, never in the chrome around them.\n\nThe system is also annotative. Home entries carry a bracket, labels are set in small caps, and hover strikes a line through the word — a proofreader's mark rather than a button state. Motion is quiet and editorial: content rises into place, images settle, accordions unfold like paper. The page never announces itself with a new palette or a rounded widget. Two contained tool worlds sit outside this shell and do not leak back in: the Simple Scale PWA (black ground, Departure Mono, lowercase) and the Asterismo timer overlay (black modal, monospace numerals, white controls).",
+    "overview": "The site is a quiet room where a philosophical body of work and a design practice are laid out on the same desk. The ground is paper white; everything written or drawn sits in one ink black. There is no interface color, no card shadow, no decorative serif: hierarchy comes from the size and weight of a single typeface, from an opacity ladder of that ink, and from hairlines that behave like printed rules.\n\nWhat makes the room feel lived-in is the small set of objects allowed to be physical. The design archive is a folder drawer seen in perspective, with dark tabs and a white front you could pull. Publications stand as a shelf of pastel book spines whose widths, heights, and colors come from the works themselves; the last book leans. Photographs sit inside the page like plates, a little larger than their frame and settling only on hover. Color and depth live there, never in the chrome around them.\n\nThe system is also annotative. Home entries carry a bracket, labels are set in small caps, and hover strikes a line through the word — a proofreader's mark rather than a button state. Motion is quiet and editorial: content rises into place, images settle, accordions unfold like paper. The page never announces itself with a new palette or a rounded widget. The Asterismo timer overlay keeps its black modal, monospace numerals and white controls isolated from the portfolio.",
     "keyCharacteristics": [
       "One ink (#000000) on one paper (#ffffff); hierarchy through opacity, not hue.",
       "Jost Variable throughout: body at 300, headings at 500, never heavier.",
@@ -205,7 +204,7 @@
       "Don't exceed 70ch measure for running text.",
       "Don't import an icon set; brackets, numbers, `+`, and the license SVGs are the vocabulary.",
       "Don't set text to paper white on the paper ground; the footer link and menu overlay title currently disappear that way.",
-      "Don't let the Simple Scale or Asterismo dark tool styling bleed into the portfolio shell."
+      "Don't let the Asterismo dark tool styling bleed into the portfolio shell."
     ]
   }
 }

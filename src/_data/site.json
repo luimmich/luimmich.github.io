@@ -1,11 +1,13 @@
 {
   "pt": {
+    "academicProfile": { "label": "Lattes", "url": "https://lattes.cnpq.br/6938481194529175" },
     "name": "Lu Immich",
     "description": "Portfólio de Filosofia e Design",
     "url": "https://luimmich.github.io",
     "author": "Lu Immich"
   },
   "en": {
+    "academicProfile": { "label": "Orcid", "url": "https://orcid.org/0009-0002-3735-362X" },
     "name": "Lu Immich",
     "description": "Philosophy and Design Portfolio",
     "url": "https://luimmich.github.io",

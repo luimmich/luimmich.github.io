@@ -43,6 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (menuBtn && closeBtn && overlay) {
     menuBtn.addEventListener("click", toggleMenu);
     closeBtn.addEventListener("click", toggleMenu);
+    menuBtn.hidden = false;
+    document.querySelector(".fallback-nav").remove();
   }
 
   // Âncora na mesma página fecha o menu; troca de página deixa a cortina

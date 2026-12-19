@@ -5,7 +5,7 @@ permalink: "/asterismo/"
 translatedUrl: "/en/asterism/"
 isProject: true
 description: "Asterismo é uma ferramenta conceitual e performance participativa para criar sentido coletivamente através de um céu estrelado."
-image: "/project-files/asterismo/asterismo-06.webp"
+image: "/og/asterismo-06.jpg"
 custom_css: "asterismo.css"
 priority: 0.6
 year: "2026"
@@ -29,7 +29,7 @@ description_html: |
         <!-- Rota de download corrigida -->
         <a href="/project-files/asterismo/asterismo-instrucoes.pdf" download>Instruções</a>
         <a id="btn-open-timer">Cronômetro</a>
-        <a id="btn-download">Baixe o tabuleiro</a>
+        <button type="button" id="btn-download">Baixe o tabuleiro</button>
         <a id="btn-generate">Embaralhar o tabuleiro</a>
     </div>
   </div>
@@ -50,5 +50,4 @@ description_html: |
 </div>
 
 <!-- Page-Specific Scripts -->
-<script src="/js/jspdf.umd.min.js"></script>
-<script src="/js/asterism.js"></script>
+<script src="/js/asterism.js" defer></script>

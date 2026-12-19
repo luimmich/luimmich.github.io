@@ -46,7 +46,6 @@
   --parallax-y: 0px;
   translate: 0 var(--parallax-y);
   scale: 1.15;
-  will-change: translate;
 }
 .philosophy-area {
   display: none;
@@ -107,6 +106,9 @@
    LOMBADA (ESTADO FECHADO)
    ========================================================================== */
 .book-spine {
+  border: 0;
+  background: transparent;
+  text-align: left;
   position: absolute;
   bottom: 0;
   left: 0;
@@ -119,7 +121,34 @@
   transition: opacity 0.3s ease;
 }
 
+.book-spine:hover {
+  text-decoration: none;
+}
+
+.book-item:has(.book-spine:focus-visible) {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+.book-spine:focus-visible {
+  outline: none;
+}
+
+.bookshelf-wrapper:not(.interactive) .bookshelf-row {
+  display: grid;
+  height: auto;
+}
+
+.bookshelf-wrapper:not(.interactive) .book-item {
+  height: auto;
+}
+
+.bookshelf-wrapper:not(.interactive) .book-spine {
+  display: none;
+}
+
 .book-title-vertical {
+  max-height: calc(85% - 1rem);
   writing-mode: vertical-rl;
   text-orientation: mixed;
   transform: rotate(180deg);
@@ -135,7 +164,7 @@
 /* ==========================================================================
    DETALHE EDITORIAL (MARCADOR DA LOMBADA)
    ========================================================================== */
-@media (min-width: 1000px) {
+@media (min-width: 1025px) {
   /* Desenha o traço de 1px a exatos 20% do topo da lombada */
   .book-spine::after {
     content: "";
@@ -155,6 +184,8 @@
 .book-spine-main,
 .book-spine-sub {
   display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -185,6 +216,7 @@
   overflow-x: hidden;
 }
 
+.bookshelf-wrapper:not(.interactive) .book-content,
 .book-item.is-open .book-content {
   opacity: 1;
   pointer-events: auto;
@@ -300,7 +332,7 @@
 /* ==========================================================================
    OVERRIDES MOBILE E TABLETS 
    ========================================================================== */
-@media (max-width: 1000px), (max-width: 1368px) and (pointer: coarse), (max-aspect-ratio: 4/3) {
+@media (max-width: 1024px), (max-width: 1368px) and (pointer: coarse), (max-aspect-ratio: 4/3) {
   .philosophy-page {
     margin-top: 0svh;
   }
@@ -330,7 +362,6 @@
     --zoom: 1.15;
     translate: 0 var(--parallax-y);
     scale: var(--zoom);
-    will-change: translate;
   }
   .philosophy-intro {
     flex-direction: column;
@@ -382,18 +413,13 @@
     display: none;
   }
   .book-title-vertical {
+    max-height: none;
     writing-mode: horizontal-tb; /* Devolve a leitura normal */
     transform: none;
     display: flex;
     gap: 0.2rem;
     width: 100%;
     min-width: 0;
-  }
-  .book-spine-main {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    display: block;
   }
   .book-spine-sub,
   .book-subtitle-expanded {

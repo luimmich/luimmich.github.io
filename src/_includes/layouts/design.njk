@@ -5,6 +5,7 @@ priority: 0.8
 ---
 
 <main>
+  <h1 class="sr-only">{{ title }}</h1>
   <section class="archive-hero">
     <div class="archive-links-container">
       
@@ -23,17 +24,6 @@ priority: 0.8
         <div class="line"></div>
       </div>
       {% endfor %}
-      
-      <!-- Tag Vazia do Fundo -->
-      <div class="archive-link">
-        <button class="archive-tag-container" id="archive-link-empty" style="cursor: default;">
-          <div class="archive-tag"></div>
-          <div class="archive-tag-small"></div>
-          <p class="archive-tag-year"></p>
-        </button>
-        <div class="line"></div>
-      </div>
-
     </div>
     
     <div class="archive-front-container">
@@ -57,10 +47,11 @@ priority: 0.8
       <div class="archive-item-container">
         {% for item in sheet.items %}
         <div class="archive-item">
-          <a {% if item.url %}href="{{ item.url }}"{% endif %}>
+          {% set linked = item.url and item.url != '#' %}
+          {% if linked %}<a href="{{ item.url }}">{% endif %}
             {% set imgClass = "archive-img border-img" if item.border else "archive-img" %}
-            {% image item.image, item.alt, imgClass, "(max-width: 768px) 50vw, 400px" %}
-          </a>
+            {% image item.image, item.alt, imgClass, "(max-width: 600px) 80vw, (max-width: 1024px) 40vw, 20vw" %}
+          {% if linked %}</a>{% endif %}
         </div>
         {% endfor %}
       </div>

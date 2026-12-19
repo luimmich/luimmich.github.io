@@ -29,7 +29,6 @@ Academic setting: PhD candidate in Philosophy at UFSM, where she also completed 
 - Philosophy section lists publications with titles, venues, abstracts, and external links (Revista de Filosofia Paranaense, ANPOF, Controvérsia, UFPel chapter).
 - Design archive and project pages for the K01 and K02 keyboards, DESAN identity, Leituras Queer, and Asterismo.
 - About/CV page with bio, areas of expertise, languages, peer-review availability, and contact links (email, Lattes, GitHub, Instagram, PhilPeople, Google Scholar).
-- Simple Scale, a standalone coffee-scale PWA, is served under `/simple-scale/` and is separate from the portfolio content.
 - Contact happens by email and external profiles; there is no on-site messaging.
 - The root `/` auto-routes English-browser visitors to `/en/`; explicit `/en/` URLs always stay English.
 
