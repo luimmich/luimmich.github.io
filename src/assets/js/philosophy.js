@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const books = document.querySelectorAll(".book-item");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollBehavior = () => (reduceMotion ? "auto" : "smooth");
 
   books.forEach((book) => {
     book.addEventListener("click", function () {
@@ -15,8 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (isVerticalLayout) {
         setTimeout(() => {
-          this.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 400);
+          this.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+        }, reduceMotion ? 0 : 400);
       }
     });
   });
@@ -65,19 +67,24 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(() => {
       freezeStyle.remove();
       releaseScreen();
-      targetBook.animate(
-        [
-          { opacity: 0.3, transform: "translateY(0px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 700, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" },
+      if (!reduceMotion) {
+        targetBook.animate(
+          [
+            { opacity: 0.3, transform: "translateY(0px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 700, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" },
+        );
+      }
+      setTimeout(
+        () => {
+          targetBook.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+          setTimeout(() => {
+            window.isLanguageSwitchJump = false;
+          }, 600);
+        },
+        reduceMotion ? 0 : 400,
       );
-      setTimeout(() => {
-        targetBook.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => {
-          window.isLanguageSwitchJump = false;
-        }, 600);
-      }, 400);
     });
   };
 

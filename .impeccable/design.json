@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T12:00:00Z",
+  "title": "Design System: Lu Immich",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink Black",
+        "canonical": "#000000",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#626262", "#838383", "#a6a6a6", "#cacaca", "#eeeeee"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#626262", "#838383", "#a6a6a6", "#cacaca", "#eeeeee"]
+      },
+      "folder-black": {
+        "role": "secondary",
+        "displayName": "Folder Black",
+        "canonical": "#181818",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#626262", "#838383", "#a6a6a6", "#cacaca", "#eeeeee"]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(0, 0, 0, 0.05)"
+      },
+      "spine-powder": {
+        "role": "tertiary",
+        "displayName": "Spine Powder Blue",
+        "canonical": "#C4D0FF",
+        "tonalRamp": ["#070a19", "#1f2439", "#3a405d", "#575f85", "#7781a8", "#9ca5c6", "#c2c9e5", "#e7eeff"]
+      },
+      "spine-peach": {
+        "role": "tertiary",
+        "displayName": "Spine Peach",
+        "canonical": "#FFCE99",
+        "tonalRamp": ["#160700", "#352004", "#593b16", "#80592a", "#a37a4c", "#c29f79", "#e1c5a7", "#ffead0"]
+      },
+      "spine-sage": {
+        "role": "tertiary",
+        "displayName": "Spine Sage",
+        "canonical": "#AED09B",
+        "tonalRamp": ["#050f01", "#1b2a11", "#344a27", "#506b3f", "#708d60", "#96af89", "#bed2b3", "#e4f5da"]
+      },
+      "spine-lilac": {
+        "role": "tertiary",
+        "displayName": "Spine Lilac",
+        "canonical": "#d7b8ff",
+        "tonalRamp": ["#10051c", "#2c1d3d", "#4c3764", "#6e538d", "#9075b1", "#b19ace", "#d3c1eb", "#f6e7ff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The single page h1." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2/h3 and the accordion icon." },
+      "title": { "displayName": "Title", "purpose": "Project-page title, 8vw across two columns." },
+      "body": { "displayName": "Body", "purpose": "Running text and all default copy." },
+      "label": { "displayName": "Label", "purpose": "Small-caps labels, metadata, and utility controls." }
+    },
+    "shadows": [
+      { "name": "canvas-offset", "value": "5px 5px 0 rgba(0, 0, 0, 1)", "purpose": "Asterismo constellation canvas only; hard printed shadow." },
+      { "name": "floating-control", "value": "0 10px 30px 0 rgba(0, 0, 0, 0.05)", "purpose": "The archive close button while a folder is open." },
+      { "name": "glass-edge", "value": "1px solid rgba(0, 0, 0, 0.05)", "purpose": "Borders the 70% paper glass of the scrolled nav and close button." }
+    ],
+    "motion": [
+      { "name": "ease-editorial", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Content reveals, nav hide/show, accordion grid rows, parallax image." },
+      { "name": "ease-print", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Image scale, archive tabs, accordion icon rotation." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.85, 0, 0.15, 1)", "purpose": "Menu overlay entry and CV chart fill." },
+      { "name": "ease-shelf", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Book opening and shelf reflow." },
+      { "name": "duration-micro", "value": "0.3s", "purpose": "Hover and focus text states." },
+      { "name": "duration-base", "value": "0.4s", "purpose": "Accordion, overlay fade, reveal fade." },
+      { "name": "duration-shelf", "value": "0.7s", "purpose": "Book opening." },
+      { "name": "duration-slow", "value": "0.8s", "purpose": "Image scale, nav background, reveal rise." }
+    ],
+    "breakpoints": [
+      { "name": "short", "value": "800px" },
+      { "name": "mobile", "value": "600px" },
+      { "name": "tablet-narrow", "value": "1000px" },
+      { "name": "tablet", "value": "1024px" },
+      { "name": "desktop", "value": "1368px" },
+      { "name": "wide", "value": "2000px" },
+      { "name": "ultra", "value": "2500px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Fixed name, language switch, and menu; transparent over the hero, 70% paper glass once scrolled.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-title\" href=\"#\">Lu Immich</a><div class=\"ds-nav-actions\"><a class=\"ds-nav-link ds-caps\" href=\"#\">EN</a><button class=\"ds-nav-btn ds-caps\" type=\"button\">MENU</button></div></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;font-family:\"Jost Variable\",Futura,sans-serif;font-weight:300;color:#000;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.05)}.ds-nav-title{font-weight:400;font-size:16px;color:#000;text-decoration:none;transition:opacity .5s ease}.ds-nav-actions{display:flex;align-items:center;gap:16px}.ds-caps{font-variant:all-small-caps;letter-spacing:1px}.ds-nav-link,.ds-nav-btn{font:inherit;font-size:16px;color:#000;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}@media (hover:hover) and (pointer:fine){.ds-nav a:hover,.ds-nav-btn:hover{text-decoration:line-through}}.ds-nav a:focus-visible,.ds-nav-btn:focus-visible{text-decoration:line-through}"
+    },
+    {
+      "name": "Index Row",
+      "kind": "custom",
+      "refersTo": "index-row",
+      "description": "Home project entry: bracket marker at left, title and metadata at right; hover strikes through and reveals a photo.",
+      "html": "<a class=\"ds-index-row\" href=\"#\"><span class=\"ds-bracket\">[&nbsp;&nbsp;]</span><span class=\"ds-index-body\"><span class=\"ds-index-title\">DESAN</span><span class=\"ds-index-meta\">Identidade<br>2025</span></span></a>",
+      "css": ".ds-index-row{display:grid;grid-template-columns:1fr 3fr;gap:32px;align-items:start;padding:12px 0;color:#000;text-decoration:none;font-family:\"Jost Variable\",Futura,sans-serif;font-weight:300;font-size:18px;line-height:1.4}.ds-bracket{font-size:16px}.ds-index-body{display:flex;flex-direction:column;gap:0}.ds-index-title{font-weight:400}.ds-index-meta{opacity:.7}@media (hover:hover) and (pointer:fine){.ds-index-row:hover{text-decoration:line-through}}.ds-index-row:focus-visible{text-decoration:line-through}"
+    },
+    {
+      "name": "Funnel Card",
+      "kind": "card",
+      "description": "Large 9:5 project plate on the home funnel; caption in small caps, right-aligned.",
+      "html": "<a class=\"ds-funnel-card\" href=\"#\"><div class=\"ds-funnel-img\" role=\"img\" aria-label=\"Project image\"></div><p class=\"ds-funnel-meta ds-caps\">DESIGN</p></a>",
+      "css": ".ds-funnel-card{display:flex;flex-direction:column;gap:8px;width:280px;color:#000;text-decoration:none;font-family:\"Jost Variable\",Futura,sans-serif}.ds-funnel-img{aspect-ratio:9/5;background:#efefef;overflow:hidden;position:relative;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.ds-funnel-card:hover .ds-funnel-img{transform:scale(1.03)}.ds-funnel-meta{margin:0;font-size:14px;font-variant:all-small-caps;letter-spacing:1px;text-align:right}.ds-caps{font-variant:all-small-caps;letter-spacing:1px}@media (hover:hover) and (pointer:fine){.ds-funnel-card:hover{text-decoration:none}}.ds-funnel-card:focus-visible{text-decoration:none}"
+    },
+    {
+      "name": "Accordion",
+      "kind": "custom",
+      "refersTo": "accordion-header",
+      "description": "Hairline-ruled accordion for philosophy groups and CV sections; the plus rotates into a close mark.",
+      "html": "<div class=\"ds-accordion is-open\"><button class=\"ds-acc-head\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-acc-title\">Grupo de Leituras Queer</span><span class=\"ds-acc-icon\">+</span></button><div class=\"ds-acc-content\"><div class=\"ds-acc-inner\"><p>Sou fundadora e coordenadora deste grupo de leitura e debate, que aborda a interseção entre ontologia social e gênero.</p></div></div></div>",
+      "css": ".ds-accordion{border-top:1px solid #000;border-bottom:1px solid #000;font-family:\"Jost Variable\",Futura,sans-serif;color:#000}.ds-acc-head{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:1.5rem 0;background:transparent;border:0;font:inherit;font-size:18px;color:inherit;text-align:left;cursor:pointer}.ds-acc-title{font-weight:400}.ds-acc-icon{font-size:36px;font-weight:300;line-height:1;transition:transform .4s cubic-bezier(.4,0,.2,1)}.ds-acc-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}.ds-acc-inner{overflow:hidden;min-height:0}.ds-acc-inner p{max-width:70ch;margin:0;padding-bottom:1.5rem;line-height:1.4;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}.ds-accordion.is-open .ds-acc-content{grid-template-rows:1fr}.ds-accordion.is-open .ds-acc-icon{transform:rotate(45deg)}.ds-accordion.is-open .ds-acc-inner p{opacity:1;transform:translateY(0);transition-delay:.1s}@media (hover:hover) and (pointer:fine){.ds-acc-head:hover .ds-acc-title{text-decoration:line-through}}.ds-acc-head:focus-visible .ds-acc-title{text-decoration:line-through}"
+    },
+    {
+      "name": "Book Button",
+      "kind": "button",
+      "refersTo": "book-button",
+      "description": "The site's only bordered button: a hairline rectangle under a book excerpt.",
+      "html": "<a class=\"ds-book-btn\" href=\"#\">Ler publicação &rarr;</a>",
+      "css": ".ds-book-btn{display:inline-block;width:fit-content;border:1px solid #000;padding:.5rem 1.5rem;color:#000;text-decoration:none;font-family:\"Jost Variable\",Futura,sans-serif;font-size:18px;font-weight:300;background:transparent;transition:background-color .3s ease,color .3s ease}.ds-book-btn:hover{background-color:rgba(0,0,0,.15);color:#000;text-decoration:none}.ds-book-btn:focus-visible{background-color:rgba(0,0,0,.15);color:#000;text-decoration:none}"
+    },
+    {
+      "name": "Archive Tab",
+      "kind": "custom",
+      "refersTo": "archive-tab",
+      "description": "Card-stock drawer tab for the design archive; white inset face on near-black, chamfered corners, lifts 2rem on hover.",
+      "html": "<button class=\"ds-archive-tab\" type=\"button\"><span class=\"ds-archive-face\">Gráfico</span></button>",
+      "css": ".ds-archive-tab{position:relative;display:block;width:230px;height:2.8rem;padding:0;border:0;background:#181818;clip-path:polygon(0 100%,0 30%,7% 0,93% 0,100% 30%,100% 100%);cursor:pointer;font-family:\"Jost Variable\",Futura,sans-serif;transition:transform .5s cubic-bezier(.4,0,.2,1)}.ds-archive-tab::before{content:\"\";position:absolute;top:2px;right:2px;bottom:-5px;left:2px;background:#fff;clip-path:polygon(0 100%,0 30%,7% 1%,93% 1%,100% 30%,100% 100%)}.ds-archive-face{position:absolute;left:1.5rem;top:.75rem;z-index:2;color:#000;font-size:1.1rem;font-weight:400}.ds-archive-tab:hover{transform:translateY(-2rem)}.ds-archive-tab:focus-visible{transform:translateY(-2rem)}.ds-archive-tab:active{transform:translateY(-2rem)}"
+    },
+    {
+      "name": "Archive Close Button",
+      "kind": "button",
+      "refersTo": "close-folder-button",
+      "description": "Floating glass control that stores an open archive folder; 70% paper, hairline edge, soft shadow.",
+      "html": "<button class=\"ds-close-btn\" type=\"button\">Guardar Pasta</button>",
+      "css": ".ds-close-btn{background-color:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,.05);color:#000;padding:1rem 1.5rem;font-family:\"Jost Variable\",Futura,sans-serif;font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:1px;cursor:pointer;box-shadow:0 10px 30px 0 rgba(0,0,0,.05);transition:opacity .4s ease,transform .4s ease,background-color .2s ease,backdrop-filter .2s ease}.ds-close-btn:hover{background-color:rgba(255,255,255,.95);text-decoration:line-through}.ds-close-btn:focus-visible{background-color:rgba(255,255,255,.95);text-decoration:line-through}.ds-close-btn:active{background-color:rgba(255,255,255,.95)}"
+    },
+    {
+      "name": "Project Header",
+      "kind": "custom",
+      "refersTo": "project-header",
+      "description": "Bordered 12-column frame at the top of each project page: display title at left, year, links, and credits at right.",
+      "html": "<div class=\"ds-project\"><h2 class=\"ds-project-title\">Asterismo</h2><div class=\"ds-project-meta\"><p><b>2026</b></p><a href=\"#\">Ver projeto</a><p>Performance participativa</p></div></div>",
+      "css": ".ds-project{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.5vw;border:1px solid #000;padding:2.5vw;font-family:\"Jost Variable\",Futura,sans-serif;color:#000;min-height:240px;align-content:space-between}.ds-project-title{grid-column:1/3;margin:0;font-size:8vw;font-weight:500;line-height:1}.ds-project-meta{grid-column:9/span 4;display:flex;flex-direction:column;gap:.5rem;align-self:end;text-align:right;font-size:16px;font-weight:300}.ds-project-meta p{margin:0}.ds-project-meta a{color:#000;text-decoration:none}.ds-project-meta a:hover{text-decoration:line-through}.ds-project-meta a:focus-visible{text-decoration:line-through}.ds-project-meta b{font-weight:400}"
+    },
+    {
+      "name": "Mobile Menu Row",
+      "kind": "nav",
+      "description": "Full-screen paper menu row with a bracket number; body-size link at 400 with generous vertical padding.",
+      "html": "<a class=\"ds-menu-row\" href=\"#\"><span class=\"ds-menu-num\">[&nbsp;&nbsp;]</span><span>Filosofia</span></a>",
+      "css": ".ds-menu-row{display:flex;align-items:center;padding:36px 0;color:#000;text-decoration:none;font-family:\"Jost Variable\",Futura,sans-serif;font-size:18px;font-weight:400;transition:opacity .3s ease}.ds-menu-num{margin-right:72px;opacity:.7;font-weight:300}@media (hover:hover) and (pointer:fine){.ds-menu-row:hover{text-decoration:line-through}}.ds-menu-row:focus-visible{text-decoration:line-through}"
+    },
+    {
+      "name": "CV Chart",
+      "kind": "custom",
+      "description": "Language and skill bars inside the CV accordion: 3px track of 30% ink, solid ink fill.",
+      "html": "<div class=\"ds-chart\"><div class=\"ds-chart-item\"><span class=\"ds-chart-label\">INGLÊS</span><div class=\"ds-chart-track\"><div class=\"ds-chart-fill\" style=\"width:80%\"></div></div></div><div class=\"ds-chart-item\"><span class=\"ds-chart-label\">PORTUGUÊS</span><div class=\"ds-chart-track\"><div class=\"ds-chart-fill\" style=\"width:100%\"></div></div></div><div class=\"ds-chart-item\"><span class=\"ds-chart-label\">ESPANHOL</span><div class=\"ds-chart-track\"><div class=\"ds-chart-fill\" style=\"width:40%\"></div></div></div></div>",
+      "css": ".ds-chart{display:flex;flex-direction:column;gap:24px;font-family:\"Jost Variable\",Futura,sans-serif;color:#000;max-width:320px}.ds-chart-item{display:flex;flex-direction:column;gap:8px}.ds-chart-label{font-size:14px;text-transform:uppercase;letter-spacing:.5px}.ds-chart-track{width:100%;height:3px;background-color:rgba(0,0,0,.3)}.ds-chart-fill{height:100%;background-color:#000;transition:width 1s cubic-bezier(.85,0,.15,1)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Reading Room",
+    "overview": "The site is a quiet room where a philosophical body of work and a design practice are laid out on the same desk. The ground is paper white; everything written or drawn sits in one ink black. There is no interface color, no card shadow, no decorative serif: hierarchy comes from the size and weight of a single typeface, from an opacity ladder of that ink, and from hairlines that behave like printed rules.\n\nWhat makes the room feel lived-in is the small set of objects allowed to be physical. The design archive is a folder drawer seen in perspective, with dark tabs and a white front you could pull. Publications stand as a shelf of pastel book spines whose widths, heights, and colors come from the works themselves; the last book leans. Photographs sit inside the page like plates, a little larger than their frame and settling only on hover. Color and depth live there, never in the chrome around them.\n\nThe system is also annotative. Home entries carry a bracket, labels are set in small caps, and hover strikes a line through the word — a proofreader's mark rather than a button state. Motion is quiet and editorial: content rises into place, images settle, accordions unfold like paper. The page never announces itself with a new palette or a rounded widget. Two contained tool worlds sit outside this shell and do not leak back in: the Simple Scale PWA (black ground, Departure Mono, lowercase) and the Asterismo timer overlay (black modal, monospace numerals, white controls).",
+    "keyCharacteristics": [
+      "One ink (#000000) on one paper (#ffffff); hierarchy through opacity, not hue.",
+      "Jost Variable throughout: body at 300, headings at 500, never heavier.",
+      "Hairline geometry: 1px rules, square corners, 12-column grids on an 80vw field.",
+      "Tactile exceptions: a 3D folder drawer, pastel book spines, one hard offset shadow.",
+      "Line-through on hover as the signature interactive gesture.",
+      "Bilingual PT/EN parity with identical layout; content does the work, chrome stays quiet."
+    ],
+    "rules": [
+      { "name": "The One Ink Rule", "body": "Text and rules always share the same ink. Secondary information is expressed by opacity, not by a new gray: metadata at 0.7, image borders at 0.4 on narrow screens, CV row rules at 0.322, chart tracks at 0.3, dividers at 0.2, hairlines at 0.05. Never introduce a second neutral hue.", "section": "colors" },
+      { "name": "The Shelf Exception Rule", "body": "Hue belongs only to objects that are physical in this fiction — book spines and project photography. If it is chrome, it is black or white.", "section": "colors" },
+      { "name": "The Light Voice Rule", "body": "Weight tops out at 500. Emphasis is italics, 400, or opacity — never bold, never a second family.", "section": "typography" },
+      { "name": "The Inline Title Rule", "body": "Inside prose, headings do not break the paragraph: in the philosophy introduction, h1 and h2 render inline at body size and weight 300. A thought keeps its sentence.", "section": "typography" },
+      { "name": "The 80/10 Frame", "body": "Content is 80vw; chrome is 10vw. Nothing is flush to the browser edge except the nav's and drawer's own full-bleed transforms.", "section": "layout" },
+      { "name": "The Visible-Viewport Rule", "body": "Vertical rhythm uses `svh`, not `vh`; the page is measured against what the visitor can actually see.", "section": "layout" },
+      { "name": "The Flat Page Rule", "body": "If an element is part of the page, it is flat and bordered. Only objects cast anything, and only where the object needs to sit above another surface.", "section": "elevation" },
+      { "name": "The Square Page Rule", "body": "Corners stay at 0. When something needs to feel softer, give it a hairline or a photograph — not a radius.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep one ink (#000000) and one paper (#ffffff) for all interface chrome; express hierarchy through size, weight, and the opacity ladder.",
+      "Do use 1px solid ink borders to separate surfaces, and 3px only for the archive sheet's top edge.",
+      "Do keep corners at 0 for cards, images, buttons, and tabs.",
+      "Do set body copy in Jost 300 and headings in 500; use 400 for emphasis.",
+      "Do use small caps with 1px tracking for labels and utility controls.",
+      "Do strike text through on hover and scale linked images to 1.03.",
+      "Do let book spines and project photography carry the only color.",
+      "Do hold content to the 80vw field with 10vw chrome gutters and 15svh section rhythm.",
+      "Do reserve depth for physical objects: the drawer, the leaning book, the offset canvas shadow, the two glass surfaces."
+    ],
+    "donts": [
+      "Don't add brand accents, gradients, or a second neutral to buttons, links, or navigation.",
+      "Don't put box-shadows on cards, images, or buttons.",
+      "Don't round cards or add pill buttons outside the timer controls (20px) and status dots (50%).",
+      "Don't use weights above 500, or a display serif, to create emphasis.",
+      "Don't break a paragraph with a block-level heading inside prose; use the inline title treatment.",
+      "Don't fill buttons with color; the one filled control is the archive close button's white glass.",
+      "Don't exceed 70ch measure for running text.",
+      "Don't import an icon set; brackets, numbers, `+`, and the license SVGs are the vocabulary.",
+      "Don't set text to paper white on the paper ground; the footer link and menu overlay title currently disappear that way.",
+      "Don't let the Simple Scale or Asterismo dark tool styling bleed into the portfolio shell."
+    ]
+  }
+}

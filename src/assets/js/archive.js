@@ -1,6 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const tabs = document.querySelectorAll("button.archive-tag-container[data-target]");
   const closeBtn = document.getElementById("close-folder-btn");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionDelay = (ms) => (reduceMotion ? 0 : ms);
   let activeTargetId = null;
 
   // 1. O NOSSO CADEADO DE SEGURANÇA
@@ -36,17 +38,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
           window.scrollTo({
             top: finalScrollPosition,
-            behavior: "smooth",
+            behavior: reduceMotion ? "auto" : "smooth",
           });
 
           closeBtn.classList.add("is-visible");
+          closeBtn.inert = false;
 
           // 3. DESTRANCA O CADEADO DEPOIS QUE A ROLAGEM TERMINA (800ms)
           setTimeout(() => {
             isAutoScrolling = false;
           }, 800);
         }
-      }, 300);
+      }, motionDelay(300));
     });
   });
 
@@ -54,13 +57,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Tranca o cadeado aqui também para não dar conflito na subida
     isAutoScrolling = true;
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     closeBtn.classList.remove("is-visible");
 
     setTimeout(() => {
       closeCurrentFolder();
       isAutoScrolling = false; // Destranca após guardar
-    }, 600);
+    }, motionDelay(600));
   });
 
   // ==========================================================================
@@ -93,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     closeBtn.classList.remove("is-visible");
+    closeBtn.inert = true;
     activeTargetId = null;
   }
 });

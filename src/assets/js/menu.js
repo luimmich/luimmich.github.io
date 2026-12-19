@@ -4,25 +4,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const overlay = document.querySelector(".mobile-overlay");
   const body = document.body;
   const navLinks = document.querySelectorAll(".mobile-nav-list a");
+  const pageRegions = document.querySelectorAll(".nav, main, footer");
 
-  const closeMenu = () => {
+  const closeMenu = (returnFocus = true) => {
     if (!overlay) return;
     overlay.classList.remove("is-active");
+    overlay.inert = true;
+    pageRegions.forEach((region) => (region.inert = false));
     body.classList.remove("modal-open");
-    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (returnFocus) menuBtn.focus();
+    }
     body.style.paddingRight = "";
   };
 
   const toggleMenu = () => {
+    if (!overlay) return;
     if (overlay.classList.contains("is-active")) {
       closeMenu();
       return;
     }
     body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`;
+    overlay.inert = false;
+    pageRegions.forEach((region) => (region.inert = true));
     overlay.classList.add("is-active");
     body.classList.add("modal-open");
     menuBtn.setAttribute("aria-expanded", "true");
+    if (closeBtn) closeBtn.focus();
   };
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && overlay && overlay.classList.contains("is-active")) {
+      closeMenu();
+    }
+  });
 
   if (menuBtn && closeBtn && overlay) {
     menuBtn.addEventListener("click", toggleMenu);
@@ -41,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // BFCACHE: limpa o estado ao voltar pelo botão "Voltar"
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
-    closeMenu();
+    closeMenu(false);
     navLinks.forEach((link) => link.classList.remove("is-loading"));
   });
 });

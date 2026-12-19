@@ -87,6 +87,12 @@ a {
   text-decoration: none;
   color: #000000;
 }
+
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   a {
     transition: opacity 0.5s ease;
@@ -138,8 +144,12 @@ a img {
   }
   .mobile-overlay-title:hover {
     cursor: url("/icons/heart.svg"), pointer;
-    color: #000;
+    color: rgb(243, 0, 0);
   }
+}
+
+.made-with-love:focus-visible {
+  color: rgb(243, 0, 0);
 }
 
 ul {
@@ -160,7 +170,8 @@ ul li {
   font-variant: all-small-caps;
   letter-spacing: 1px;
 }
-.heart-cursor {
+.heart-cursor,
+.heart-cursor:hover {
   cursor: url("/icons/heart.svg"), pointer;
 }
 
@@ -1066,5 +1077,30 @@ footer a {
   }
   100% {
     opacity: 0.5;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-element,
+  .fade-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

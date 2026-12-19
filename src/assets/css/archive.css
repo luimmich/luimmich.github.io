@@ -98,6 +98,11 @@ button.archive-tag-container {
   z-index: 10;
 }
 
+.archive-tag-container:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 4px;
+}
+
 .archive-tag-container,
 .archive-tag-small,
 .archive-tag {

@@ -32,20 +32,32 @@
 // ==========================================================================
 // MOTOR GLOBAL (ANIMAÇÕES, PARALLAX, NAVEGAÇÃO E UTILIDADES)
 // ==========================================================================
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
+
 document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = prefersReducedMotion();
+
   // --- 1. REVEAL SLIDE-UP ---
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
-  );
-  document.querySelectorAll(".reveal-element").forEach((el) => observer.observe(el));
+  const revealElements = document.querySelectorAll(".reveal-element");
+
+  if (reduceMotion) {
+    revealElements.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+    );
+    revealElements.forEach((el) => observer.observe(el));
+  }
 
   // --- 2. ANCORAGEM SUAVE DO RODAPÉ ---
   const contactLinks = document.querySelectorAll('a[href*="#contact"]');
@@ -56,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (path.includes("/sobre") || path.includes("/about")) {
         e.preventDefault();
         const contactSection = document.getElementById("contact");
-        if (contactSection) contactSection.scrollIntoView({ behavior: "smooth" });
+        if (contactSection) contactSection.scrollIntoView({ behavior: scrollBehavior() });
       }
     });
   });
@@ -107,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
         this.setAttribute("aria-expanded", "true");
         if (window.innerWidth <= 1000) {
           setTimeout(() => {
-            item.scrollIntoView({ behavior: "smooth", block: "center" });
+            item.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
           }, 300);
         }
       }
@@ -178,25 +190,27 @@ document.addEventListener("DOMContentLoaded", () => {
           }
 
           // PARALLAX (Prevenção de Layout Thrashing: Ler -> Escrever)
-          const parallaxUpdates = [];
+          if (!reduceMotion) {
+            const parallaxUpdates = [];
 
-          // PASSO 1: Apenas leitura (Rápido)
-          parallaxItems.forEach(({ wrapper, img }) => {
-            const rect = wrapper.getBoundingClientRect();
-            if (rect.top < viewportHeight && rect.bottom > 0) {
-              const scrollProgress = rect.top / viewportHeight - 0.5;
-              const yOffset = scrollProgress * (rect.height * 0.15);
-              parallaxUpdates.push({ img, yOffset });
-            }
-          });
+            // PASSO 1: Apenas leitura (Rápido)
+            parallaxItems.forEach(({ wrapper, img }) => {
+              const rect = wrapper.getBoundingClientRect();
+              if (rect.top < viewportHeight && rect.bottom > 0) {
+                const scrollProgress = rect.top / viewportHeight - 0.5;
+                const yOffset = scrollProgress * (rect.height * 0.15);
+                parallaxUpdates.push({ img, yOffset });
+              }
+            });
 
-          // PASSO 2: Apenas escrita em lote (Sem recalcular layout)
-          parallaxUpdates.forEach(({ img, yOffset }) => {
-            if (img) img.style.setProperty("--parallax-y", `${yOffset}px`);
-          });
+            // PASSO 2: Apenas escrita em lote (Sem recalcular layout)
+            parallaxUpdates.forEach(({ img, yOffset }) => {
+              if (img) img.style.setProperty("--parallax-y", `${yOffset}px`);
+            });
+          }
 
           // FADE BLINDADO (Usa a largura no cache)
-          if (fadeElements.length > 0) {
+          if (fadeElements.length > 0 && !reduceMotion) {
             if (cachedViewportWidth <= 1000) {
               const scrollBottom = window.scrollY + viewportHeight;
               const docHeight = document.documentElement.scrollHeight;
@@ -240,7 +254,7 @@ window.addEventListener("load", () => {
         // 2. Mantém o fallback de scroll exclusivo para o #contact
         if (hash === "#contact") {
           setTimeout(() => {
-            targetSection.scrollIntoView({ behavior: "smooth" });
+            targetSection.scrollIntoView({ behavior: scrollBehavior() });
           }, 100);
         }
 
