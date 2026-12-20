@@ -3,7 +3,7 @@
   const closeBtn = document.querySelector(".mobile-close-btn");
   const overlay = document.querySelector(".mobile-overlay");
   const body = document.body;
-  const navLinks = document.querySelectorAll(".mobile-nav-list a");
+  const navLinks = document.querySelectorAll(".mobile-nav-list a, .menu-footer a[href$='#contact']");
   const pageRegions = () => document.querySelectorAll(".nav, main, footer");
 
   const closeMenu = (returnFocus = true) => {
@@ -37,6 +37,7 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && overlay && overlay.classList.contains("is-active")) {
+      event.preventDefault();
       closeMenu();
     }
   });
@@ -53,7 +54,7 @@
   navLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (link.getAttribute("href").startsWith("#")) closeMenu();
+      if (link.hash && link.pathname === location.pathname) closeMenu(false);
       else link.classList.add("is-loading");
     });
   });

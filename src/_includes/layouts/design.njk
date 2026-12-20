@@ -49,11 +49,13 @@ priority: 0.8
       <div class="archive-item-container">
         {% for item in sheet.items %}
         <div class="archive-item">
-          {% set linked = item.url and item.url != '#' %}
+          {% set linked = item.url and item.url != '#' and (loop.first or item.url != sheet.items[loop.index0 - 1].url) %}
           {% if linked %}<a href="{{ item.url }}">{% endif %}
             {% set imgClass = "archive-img border-img" if item.border else "archive-img" %}
             {% image item.image, item.alt, imgClass, "(max-width: 600px) 80vw, (max-width: 1024px) 40vw, 20vw" %}
-          {% if linked %}<span>{{ locales.designPage.viewProject[locale] }}</span></a>{% endif %}
+          {% if linked %}
+            <span>{{ locales.designPage.viewProject[locale] }}{% for project in home[locale] %}{% if project.url == item.url %}: {{ project.title }}{% endif %}{% endfor %}</span>
+          </a>{% endif %}
         </div>
         {% endfor %}
       </div>

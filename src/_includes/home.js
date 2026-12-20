@@ -42,8 +42,18 @@ function ajustarHeroDinamicamente() {
 // Sorteio ponderado sem reposição, mantendo a lista original sem JavaScript.
 const lista = document.getElementById("hero-list");
 const projetos = [...lista.children];
+// Repete o sorteio na mesma sessão, inclusive ao trocar de idioma.
+let sorteios = projetos.map(() => Math.random());
+try {
+  const saved = JSON.parse(sessionStorage.getItem("homeDraw"));
+  if (Array.isArray(saved) && saved.length === projetos.length && saved.every(n => Number.isFinite(n) && n >= 0 && n < 1)) {
+    sorteios = saved;
+  } else {
+    sessionStorage.setItem("homeDraw", JSON.stringify(sorteios));
+  }
+} catch {}
 while (projetos.length) {
-  let sorteio = Math.random() * projetos.reduce((total, item) => total + Number(item.dataset.weight), 0);
+  let sorteio = sorteios.pop() * projetos.reduce((total, item) => total + Number(item.dataset.weight), 0);
   const index = projetos.findIndex((item) => (sorteio -= Number(item.dataset.weight)) <= 0);
   lista.append(projetos.splice(index, 1)[0]);
 }

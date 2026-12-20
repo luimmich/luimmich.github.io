@@ -101,7 +101,20 @@ test("home reveals only the rows that fit", { timeout: 15000 }, t =>
 test("book is centered before reveal even when the portrait stalls", { timeout: 15000 }, t =>
   checkPage(t, "/filosofia/#anpof-coluna-01", "600,844", () => {
     const book = document.querySelector(".book-item.is-open:target")?.getBoundingClientRect();
-    return book && Math.abs(book.top + book.height / 2 - innerHeight / 2) <= 2 && performance.now() < 3900;
+    if (!book || Math.abs(book.top + book.height / 2 - innerHeight / 2) > 2 || performance.now() >= 3900) return false;
+    const next = document.querySelector(".book-item:not(.is-open)");
+    next.querySelector(".book-spine").click();
+    return location.hash === `#${next.id}` && document.querySelector(".language-switcher").hash === location.hash;
+  }));
+
+test("mobile project keeps the hero separate and shows the description after all photos", { timeout: 15000 }, t =>
+  checkPage(t, "/desan/", "390,844", () => {
+    const photos = [...document.querySelectorAll(".project-img-container img")];
+    const text = document.querySelector(".project-reading");
+    const intro = document.querySelector(".project-description");
+    return photos[0].getBoundingClientRect().top >= innerHeight - 1 && !intro.offsetHeight &&
+      text.offsetHeight > 0 && text.textContent.trim() === intro.textContent.trim() &&
+      photos.every(photo => photo.getBoundingClientRect().bottom < text.getBoundingClientRect().top);
   }));
 
 test("Philosophy waits for the visible portrait", { timeout: 15000 }, t =>
@@ -136,6 +149,7 @@ test("mobile contact hides navigation even if the browser already jumped to the 
   checkPage(t, "/sobre/#contact", "390,844", async () => {
     await twoFrames();
     if (!(earlyScroll > 80) || !document.querySelector(".nav--hidden")) return false;
+    if (document.querySelector(".cv-content").getBoundingClientRect().bottom > 0) return false;
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
     await twoFrames();
     document.querySelector(".cv-intro-text").style.minHeight = "80svh";
@@ -147,22 +161,27 @@ test("mobile contact hides navigation even if the browser already jumped to the 
     return !document.querySelector(".nav--hidden");
   }));
 
-test("mobile contact link hides navigation after a short jump on the same page", { timeout: 15000 }, t =>
+test("mobile contact hash hides navigation after a short jump on the same page", { timeout: 15000 }, t =>
   checkPage(t, "/sobre/", "390,844", async () => {
     document.getElementById("contact").scrollIntoView({ behavior: "instant" });
     await twoFrames();
     window.scrollBy({ top: -40, behavior: "instant" });
     await twoFrames();
     if (document.querySelector(".nav--hidden")) return false;
-    document.querySelector(".footer-contact").click();
+    document.querySelector(".mobile-menu-btn").click();
+    document.querySelector(".menu-footer a").click();
     await twoFrames();
-    return location.hash === "#contact" && !!document.querySelector(".nav--hidden");
+    return location.hash === "#contact" && document.querySelector(".mobile-overlay").inert &&
+      !!document.querySelector(".nav--hidden");
   }));
 
 for (const [route, size] of [["/sobre/", "390,844"], ["/en/about/", "375,667"]]) {
   test(`${route} orders contacts by width and hides the duplicate footer link`, { timeout: 15000 }, t =>
     checkPage(t, route, size, async () => {
       const links = [...document.querySelectorAll("#contact a")];
+      const email = links.at(-1);
+      const title = document.querySelector(".nav-title");
+      if (email.protocol !== "mailto:" || getComputedStyle(email).fontWeight !== getComputedStyle(title).fontWeight) return false;
       const footer = document.querySelector(".footer-contact");
       const visible = () => getComputedStyle(footer).visibility === "visible";
       if (!visible() || !links.every((a, i) => !i || a.offsetWidth >= links[i - 1].offsetWidth)) return false;

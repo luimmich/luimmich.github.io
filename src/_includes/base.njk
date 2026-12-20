@@ -20,7 +20,7 @@
 <head>
   <meta charset="UTF-8">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://*.umami.dev; object-src 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://*.umami.dev; object-src 'none'; base-uri 'self'">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
@@ -297,6 +297,10 @@
         </a></li>
         {% endfor %}
       </ul>
+    </div>
+    <div class="footer-license menu-footer">
+      <a class="heart-cursor" href="{{ locales.homePage.contactUrl[locale] }}">{{ locales.homePage.contactBtn[locale] }}</a>
+      <a href="mailto:lu.immich@gmail.com" aria-live="polite">lu.immich@gmail.com</a>
     </div>
   </div>
 

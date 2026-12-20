@@ -33,6 +33,10 @@ A investigação acadêmica centra-se na **Ontologia Social** e na **Filosofia T
 - **Idiomas:** Português (Nativo), Inglês (Avançado), Espanhol (Intermediário).
 - **Extração de Café Especial:** Prensa Francesa, Mugen, V60.
 
+## 6. Páginas do site
+{% for item in [locales.nav.philosophy, locales.nav.design, locales.nav.about] -%}
+- [{{ item.pt }}]({{ site.pt.url }}{{ item.url.pt }})
+{% endfor %}
 ---
 
 # Lu Immich: Official Context for AI Agents and LLMs
@@ -64,3 +68,8 @@ Her academic investigation focuses on **Social Ontology** and **Trans Philosophy
 - **Technology and Design:** UI/UX Design, Web Design, Graphic Design, Web Development.
 - **Languages:** Portuguese (Native), English (Advanced), Spanish (Intermediate).
 - **Specialty Coffee Extraction:** French Press, Mugen, V60.
+
+## 6. Site pages
+{% for item in [locales.nav.philosophy, locales.nav.design, locales.nav.about] -%}
+- [{{ item.en }}]({{ site.en.url }}{{ item.url.en }})
+{% endfor %}

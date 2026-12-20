@@ -176,7 +176,7 @@ a img {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .footer-contact:hover {
+  .footer-license .heart-cursor:hover {
     color: rgb(243, 0, 0);
     text-decoration: none;
   }
@@ -310,7 +310,8 @@ footer {
   width: 100%;
 }
 
-.footer-contact {
+.footer-contact,
+.menu-footer a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -621,7 +622,6 @@ footer {
     align-items: center;
     min-height: 44px;
     margin: 0;
-    border-top: 1px solid var(--ink);
   }
 
   .funnel-card {
@@ -660,7 +660,7 @@ footer {
 }
 
 .project-desc-container {
-  grid-column: 9 / span 4;
+  grid-column: 11 / -1;
   grid-row: 3;
   display: flex;
   flex-direction: column;
@@ -674,6 +674,10 @@ footer {
 }
 
 .project-team-line-break {
+  display: none;
+}
+
+.project-reading {
   display: none;
 }
 
@@ -882,11 +886,14 @@ footer {
   .project-description {
     grid-column: 1 / 10;
   }
+  .project-desc-container {
+    grid-column: 10 / -1;
+  }
 }
 @media (max-width: 1024px) {
   .project {
     justify-content: flex-end;
-    padding-bottom: 10svh;
+    padding: max(3rem, 5svh) 0 10svh;
   }
   .project-container {
     padding: 0;
@@ -895,10 +902,18 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
   .project-title {
+    grid-column: 1 / -1;
     font-size: 15vw;
   }
   .project-description {
     display: none;
+  }
+  .project-reading {
+    display: grid;
+    gap: 1em;
+    max-width: 70ch;
+    margin-inline: auto;
+    text-wrap: pretty;
   }
   .project-team {
     grid-column: 1 / span 2;
@@ -917,7 +932,6 @@ footer {
   /* No Mobile, o Grid de 2 colunas se transforma em 1 coluna empilhada */
   .project-split-img {
     grid-template-columns: 1fr;
-    gap: 10svh;
   }
   /* Overrides Sanfona Mobile */
   .philosophy-groups-content,
@@ -940,6 +954,25 @@ footer {
   }
   .philosophy-groups-title {
     text-align: start;
+  }
+}
+
+@media (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) {
+  .hero ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+  .hero ul li {
+    grid-column: auto;
+  }
+  .hero ul li a {
+    gap: 1rem;
+  }
+  .project-title {
+    font-size: min(9vw, 15svh);
+  }
+  .project-team-line-break {
+    display: none;
   }
 }
 
@@ -1066,15 +1099,14 @@ footer {
    ========================================================================== */
 .mobile-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100svh;
+  inset: 0;
+  overflow-y: auto;
   background-color: var(--paper);
   z-index: var(--z-overlay);
   display: flex;
   flex-direction: column;
   padding: 3svh 10vw;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
   /* Animação de entrada */
   opacity: 0;
   transform: translateY(-100%);
@@ -1093,6 +1125,24 @@ footer {
 
 .mobile-overlay-content {
   margin: auto 0;
+}
+
+.menu-footer a[href^="mailto:"] {
+  font-weight: 400;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 350px) {
+  .menu-footer {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mobile-overlay {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
 }
 
 .mobile-overlay-header {
@@ -1120,11 +1170,18 @@ footer {
   flex-direction: column;
   gap: 0;
 }
+@media (max-height: 300px) and (min-width: 480px) {
+  .mobile-nav-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
 .mobile-nav-list a {
   text-decoration: none;
   display: flex;
   align-items: center;
-  padding: clamp(0px, 11svh - 1.25rem, var(--fs-2)) 0;
+  min-height: 44px;
+  padding: clamp(0px, 11svh - 1.75rem, var(--fs-2)) 0;
   font-size: var(--fs-1);
   font-weight: 400;
   color: var(--ink);
@@ -1135,7 +1192,7 @@ footer {
   font-weight: inherit;
 }
 
-:is(.nav, .mobile-overlay, .hero, .home-container) :focus-visible {
+:is(.nav, .mobile-overlay-header, .mobile-nav-list, .hero, .home-container) :focus-visible {
   outline-color: transparent;
 }
 

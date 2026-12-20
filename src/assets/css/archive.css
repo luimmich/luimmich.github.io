@@ -247,7 +247,7 @@ main:not(.interactive) .archive-sheets-container {
 .archive-item a:hover {
   text-decoration: none;
 }
-.archive-item a:hover span {
+.archive-item a:is(:hover, :focus-visible) span {
   text-decoration: var(--strike);
 }
 .archive-item a picture,
@@ -262,10 +262,6 @@ main:not(.interactive) .archive-sheets-container {
   width: 100%;
   height: auto;
   display: block;
-}
-
-.archive-item a:hover {
-  text-decoration: none;
 }
 
 /* ==========================================================================

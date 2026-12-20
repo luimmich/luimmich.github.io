@@ -34,6 +34,7 @@
     book.querySelector(".book-spine").addEventListener("click", () => {
       if (book.classList.contains("is-open")) return;
       openBook(book);
+      history.replaceState(history.state, "", `#${book.id}`);
 
       // O JS espelha a regra exata do CSS para saber se o layout vertical está ativo
       const isVerticalLayout = window.matchMedia(

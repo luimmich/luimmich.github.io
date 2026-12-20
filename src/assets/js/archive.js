@@ -54,6 +54,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tab) openFolder(tab, true);
   } catch {}
 
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !closeBtn.inert && !event.defaultPrevented) closeBtn.click();
+  });
+
   closeBtn.addEventListener("click", () => {
     clearTimeout(pendingAction);
     // Tranca o cadeado aqui também para não dar conflito na subida

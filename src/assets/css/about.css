@@ -201,7 +201,8 @@ a.is-copied {
   .cv-content {
     order: 2;
     width: 100%;
-    margin-bottom: 15svh;
+    /* Reserva a última tela para os seis contatos, a foto 16:10 e o rodapé. */
+    margin-bottom: max(20svh, 6rem, 100lvh - 6 * 44px - 50vw - 15svh);
   }
 
   /* 3º - Os Contatos */
