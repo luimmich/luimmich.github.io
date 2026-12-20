@@ -241,6 +241,5 @@ a.is-copied {
   /* Congela o movimento de Y no celular para componentes largos como a sanfona */
   .cv-content.reveal-element {
     transform: none !important;
-    transition: opacity 0.8s ease-out;
   }
 }

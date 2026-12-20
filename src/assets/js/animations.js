@@ -44,19 +44,13 @@ async function revealPage(reduceMotion, syncContactNav) {
   if (document.documentElement.classList.contains("page-pending")) restoreLanguageScroll();
 
   if (!reduceMotion && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          observer.unobserve(el);
-          const show = () => el.classList.remove("reveal-pending");
-          if (portrait && el.contains(portrait)) portrait.decode().then(show, show);
-          else show();
-        });
-      },
-      { rootMargin: "0px 0px -50px 0px" },
-    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        target.classList.remove("reveal-pending");
+      }
+    });
     document.querySelectorAll(".reveal-element").forEach((el) => {
       if (el.getBoundingClientRect().top >= window.innerHeight) {
         el.classList.add("reveal-pending");

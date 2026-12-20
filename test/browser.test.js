@@ -98,6 +98,18 @@ test("home reveals only the rows that fit", { timeout: 15000 }, t =>
     return rows.length >= 2 && rows.length <= 5 && rows[rows.length - 1].getBoundingClientRect().bottom <= innerHeight;
   }));
 
+test("scroll starts the portrait entrance even when the image stalls", { timeout: 15000 }, t =>
+  checkPage(t, "/sobre/#stalled", "600,600", async () => {
+    const photo = document.querySelector(".cv-img-header");
+    if (!photo.classList.contains("reveal-pending")) return false;
+    window.scrollBy({ top: photo.getBoundingClientRect().top - innerHeight + 20, behavior: "instant" });
+    await twoFrames();
+    await twoFrames();
+    const properties = photo.getAnimations().map(animation => animation.transitionProperty);
+    return !photo.classList.contains("reveal-pending") &&
+      properties.includes("transform") && properties.includes("opacity");
+  }));
+
 test("book is centered before reveal even when the portrait stalls", { timeout: 15000 }, t =>
   checkPage(t, "/filosofia/#anpof-coluna-01", "600,844", () => {
     const book = document.querySelector(".book-item.is-open:target")?.getBoundingClientRect();
