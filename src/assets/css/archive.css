@@ -342,12 +342,17 @@ button.archive-tag-container .archive-tag-year {
   button.archive-tag-container {
     width: clamp(8.75rem, 18vw, 10rem);
     margin-left: var(--tab-offset-mobile);
-    max-height: none;
   }
 
-  /* Compensa a redução de altura pela perspectiva da gaveta. */
+  /* Mantém a área de toque além do contorno da aba. */
+  button.archive-tag-container::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem 0 0;
+  }
+
   button.archive-tag-container .archive-tag {
-    height: 3.5rem;
+    height: 2rem;
   }
 
   .archive-sheet .archive-tag-year {
@@ -357,11 +362,12 @@ button.archive-tag-container .archive-tag-year {
 
   button.archive-tag-container .archive-tag-year {
     left: 0.8rem;
-    top: 1rem;
+    top: 0.375rem;
     font-size: 0.9375rem;
   }
 
   .archive-hero {
+    min-height: 100svh;
     padding-bottom: 12svh;
   }
   .archive-item {
