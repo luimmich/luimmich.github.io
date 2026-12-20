@@ -1,16 +1,17 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const menuBtn = document.querySelector(".mobile-menu-btn");
   const closeBtn = document.querySelector(".mobile-close-btn");
   const overlay = document.querySelector(".mobile-overlay");
   const body = document.body;
   const navLinks = document.querySelectorAll(".mobile-nav-list a");
-  const pageRegions = document.querySelectorAll(".nav, main, footer");
+  const pageRegions = () => document.querySelectorAll(".nav, main, footer");
 
   const closeMenu = (returnFocus = true) => {
     if (!overlay) return;
     overlay.classList.remove("is-active");
+    navLinks.forEach((link) => link.classList.remove("is-loading"));
     overlay.inert = true;
-    pageRegions.forEach((region) => (region.inert = false));
+    pageRegions().forEach((region) => (region.inert = false));
     body.classList.remove("modal-open");
     if (menuBtn) {
       menuBtn.setAttribute("aria-expanded", "false");
@@ -27,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`;
     overlay.inert = false;
-    pageRegions.forEach((region) => (region.inert = true));
+    pageRegions().forEach((region) => (region.inert = true));
     overlay.classList.add("is-active");
     body.classList.add("modal-open");
     menuBtn.setAttribute("aria-expanded", "true");
@@ -50,7 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Âncora na mesma página fecha o menu; troca de página deixa a cortina
   // cobrindo a tela velha até a nova renderizar.
   navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.getAttribute("href").startsWith("#")) closeMenu();
       else link.classList.add("is-loading");
     });
@@ -60,6 +62,5 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
     closeMenu(false);
-    navLinks.forEach((link) => link.classList.remove("is-loading"));
   });
-});
+})();

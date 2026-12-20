@@ -1,7 +1,7 @@
 // ==========================================================================
-// RESTAURAÇÃO DE SCROLL DO IDIOMA (DEVE RODAR ANTES DE TUDO)
+// RESTAURAÇÃO DE SCROLL DO IDIOMA
 // ==========================================================================
-(function restoreLanguageScroll() {
+function restoreLanguageScroll() {
   let savedScroll;
   try {
     savedScroll = sessionStorage.getItem("langSwitchScroll");
@@ -11,27 +11,11 @@
   }
 
   if (savedScroll !== null && !location.hash) {
-    // 1. Avisa o sistema e salva a coordenada alvo globalmente
     window.isLanguageSwitchJump = true;
-    window.targetLangScroll = parseInt(savedScroll, 10);
-
-    setTimeout(() => {
-      window.scrollTo({ top: window.targetLangScroll, behavior: "auto" });
-
-      // 2. Garante que a barra apareça
-      const nav = document.querySelector(".nav");
-      if (nav) {
-        nav.classList.remove("nav--hidden");
-        if (window.targetLangScroll > 10) nav.classList.add("nav--scrolled");
-      }
-
-      // 3. Aumenta a trava para 800ms (Ignora eventos de scroll fantasmas do carregamento)
-      setTimeout(() => {
-        window.isLanguageSwitchJump = false;
-      }, 800);
-    }, 0);
+    window.scrollTo({ top: Number(savedScroll), behavior: "instant" });
+    requestAnimationFrame(() => { window.isLanguageSwitchJump = false; });
   }
-})();
+}
 
 // ==========================================================================
 // MOTOR GLOBAL (ANIMAÇÕES, PARALLAX, NAVEGAÇÃO E UTILIDADES)
@@ -40,31 +24,51 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
 
-document.addEventListener("DOMContentLoaded", () => {
-  const reduceMotion = prefersReducedMotion();
+async function revealPage(reduceMotion) {
+  const portrait = document.querySelector(".img-philosophy-hero img, .cv-img-header img");
+  const book = document.getElementById(location.hash.slice(1));
+  const bounds = portrait?.getBoundingClientRect();
+  let photoReady;
+  if (bounds && bounds.top < innerHeight && bounds.bottom > 0 && !book?.classList.contains("book-item")) {
+    portrait.loading = "eager";
+    portrait.fetchPriority = "high";
+    photoReady = portrait.decode().catch(() => {});
+  }
 
-  // --- 1. REVEAL SLIDE-UP ---
-  const revealElements = document.querySelectorAll(".reveal-element");
+  await document.fonts.load('300 1em "Jost Variable"').catch(() => {});
+  await document.fonts.ready;
+  window.preparePage?.();
+  delete window.preparePage;
+  if (document.documentElement.classList.contains("page-pending")) restoreLanguageScroll();
 
   if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove("reveal-pending");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          observer.unobserve(el);
+          const show = () => el.classList.remove("reveal-pending");
+          if (portrait && el.contains(portrait)) portrait.decode().then(show, show);
+          else show();
         });
       },
       { rootMargin: "0px 0px -50px 0px" },
     );
-    revealElements.forEach((el) => {
+    document.querySelectorAll(".reveal-element").forEach((el) => {
       if (el.getBoundingClientRect().top >= window.innerHeight) {
         el.classList.add("reveal-pending");
         observer.observe(el);
       }
     });
   }
+
+  await Promise.all([photoReady, window.introDelay]);
+  document.documentElement.classList.remove("page-pending");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = prefersReducedMotion();
 
   // --- 3. CÓPIA DE E-MAIL GLOBAL (DELEGAÇÃO DE EVENTOS) ---
   document.body.addEventListener("click", (e) => {
@@ -104,10 +108,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- 4. MENU SANFONA GLOBAL ---
   const accordionHeaders = document.querySelectorAll(".accordion-header");
+  let pendingScroll;
   document.querySelectorAll(".accordion-list").forEach((list) => list.classList.add("interactive"));
   accordionHeaders.forEach((header) => {
     header.nextElementSibling.inert = true;
     header.addEventListener("click", function () {
+      clearTimeout(pendingScroll);
       const item = this.parentElement;
       const isActive = item.classList.contains("is-active");
 
@@ -119,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (!isActive && window.innerWidth <= 1024) {
-        setTimeout(() => {
+        pendingScroll = setTimeout(() => {
           item.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
         }, 300);
       }
@@ -139,10 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
   const nav = document.querySelector(".nav");
+  revealPage(reduceMotion);
 
   let isScrolling = false;
-  let lastScrollY =
-    window.targetLangScroll !== undefined ? window.targetLangScroll : window.scrollY;
+  let navAnchor = window.scrollY;
   let cachedViewportHeight = window.innerHeight;
 
   window.addEventListener("resize", () => {
@@ -153,35 +159,26 @@ document.addEventListener("DOMContentLoaded", () => {
     "scroll",
     () => {
       if (!isScrolling) {
+        // O salto para uma publicação pode terminar antes do próximo frame.
+        const jumping = window.isLanguageSwitchJump;
         window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
           const viewportHeight = cachedViewportHeight;
 
           // SMART NAV
           if (nav) {
-            if (currentScrollY > 10) nav.classList.add("nav--scrolled");
-            else nav.classList.remove("nav--scrolled");
+            // Ignora o rebote elástico nas extremidades da página.
+            const maxY = document.documentElement.scrollHeight - viewportHeight;
+            const y = Math.max(0, Math.min(window.scrollY, maxY));
+            const hidden = nav.classList.contains("nav--hidden");
+            const hide = !jumping && y > 80 &&
+              (hidden ? navAnchor - y < 12 : y - navAnchor >= 60);
 
-            // SE FOI UM PULO DE IDIOMA: Mantém a barra e recalibra a referência
-            if (window.isLanguageSwitchJump) {
-              nav.classList.remove("nav--hidden");
-              lastScrollY = currentScrollY; // Zera a régua a partir daqui
-            } else {
-              // LÓGICA NORMAL DE SCROLL
-              const scrollDifference = Math.abs(currentScrollY - lastScrollY);
-              const scrollThreshold = 80;
+            // Mede a subida desde o ponto mais baixo e a descida desde o mais alto.
+            if (hide !== hidden || jumping) navAnchor = y;
+            else navAnchor = hide ? Math.max(navAnchor, y) : Math.min(navAnchor, y);
 
-              if (scrollDifference > scrollThreshold || currentScrollY <= 0) {
-                if (currentScrollY > lastScrollY && currentScrollY > 80) {
-                  // Rolando para baixo
-                  nav.classList.add("nav--hidden");
-                } else if (currentScrollY < lastScrollY || currentScrollY <= 0) {
-                  // Rolando para cima
-                  nav.classList.remove("nav--hidden");
-                }
-                lastScrollY = currentScrollY;
-              }
-            }
+            nav.classList.toggle("nav--scrolled", y > 10);
+            nav.classList.toggle("nav--hidden", hide);
           }
 
           // PARALLAX (Prevenção de Layout Thrashing: Ler -> Escrever)

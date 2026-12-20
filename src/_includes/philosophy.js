@@ -1,11 +1,25 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const books = document.querySelectorAll(".book-item");
+(() => {
+  const books = [...document.querySelectorAll(".book-item")];
   const shelf = document.querySelector(".bookshelf-wrapper");
   const language = document.querySelector(".language-switcher");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollBehavior = () => (reduceMotion ? "auto" : "smooth");
+  let pendingScroll;
+
+  function clampExcerpt() {
+    const excerpt = shelf.querySelector(".is-open .book-excerpt");
+    excerpt.style.webkitLineClamp = "unset";
+    excerpt.style.flexGrow = "1";
+    const lineHeight = parseFloat(getComputedStyle(excerpt).lineHeight);
+    const lines = Math.floor(excerpt.clientHeight / lineHeight);
+    excerpt.style.flexGrow = "0";
+    excerpt.style.webkitLineClamp = lineHeight > 0 ? Math.max(1, lines) : "unset";
+  }
+  const clampObserver = new ResizeObserver(clampExcerpt);
 
   function openBook(target, selected = true) {
+    clearTimeout(pendingScroll);
+    clampObserver.disconnect();
     if (selected) language.hash = target.id;
     books.forEach((book) => {
       const open = book === target;
@@ -13,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
       book.querySelector(".book-spine").setAttribute("aria-expanded", open);
       book.querySelector(".book-content").inert = !open;
     });
+    clampObserver.observe(target.querySelector(".book-content"));
   }
 
   books.forEach((book) => {
@@ -26,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ).matches;
 
       if (isVerticalLayout) {
-        setTimeout(() => {
+        pendingScroll = setTimeout(() => {
           book.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
         }, reduceMotion ? 0 : 400);
       }
@@ -36,18 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================================================
   // 1.5 SISTEMA DE DEEP LINK (ABRE O LIVRO VINDO DA HOME)
   // ==========================================================================
-  const openBookFromHash = async () => {
-    const targetBook = document.getElementById(location.hash.slice(1));
-    if (!targetBook?.classList.contains("book-item")) return;
-
+  function centerBook(targetBook) {
     shelf.classList.remove("reveal-element", "reveal-pending");
-    shelf.classList.add("positioning");
     window.isLanguageSwitchJump = true;
-    openBook(targetBook);
-    // A quebra de linhas da introdução define a posição final da estante.
-    await document.fonts.ready;
     targetBook.scrollIntoView({ behavior: "instant", block: "center" });
-    shelf.classList.remove("positioning");
 
     const nav = document.querySelector(".nav");
     if (nav) {
@@ -58,37 +65,27 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(() => {
       window.isLanguageSwitchJump = false;
     });
-  };
+  }
 
   // Sem seleção explícita, a troca de idioma preserva a leitura da introdução.
-  openBook(books[0], false);
-  shelf.classList.add("interactive");
-  openBookFromHash();
-  window.addEventListener("hashchange", openBookFromHash);
-
-  // ==========================================================================
-  // 2. MOTOR MATEMÁTICO DE CORTE DE TEXTO (MANTÉM A CLASSE PAI COMO ALVO)
-  // ==========================================================================
-
-  const clampObserver = new ResizeObserver((entries) => {
-    const excerpts = entries.map(({ target }) => target.querySelector(".book-excerpt")).filter(Boolean);
-    for (const excerpt of excerpts) {
-      excerpt.style.webkitLineClamp = "unset";
-      excerpt.style.flexGrow = "1";
-    }
-    // Mede todos os livros antes de alterar o layout novamente.
-    const lines = excerpts.map((excerpt) => {
-      const lineHeight = parseFloat(getComputedStyle(excerpt).lineHeight);
-      return lineHeight > 0 ? Math.max(1, Math.floor(excerpt.clientHeight / lineHeight)) : "unset";
-    });
-    excerpts.forEach((excerpt, index) => {
-      excerpt.style.flexGrow = "0";
-      excerpt.style.webkitLineClamp = lines[index];
-    });
+  if (!books.length) return;
+  shelf.classList.add("interactive", "positioning");
+  const linkedBook = () => books.find(book => book.id === location.hash.slice(1));
+  const initial = linkedBook();
+  openBook(initial || books[0], Boolean(initial));
+  window.preparePage = () => {
+    clampExcerpt();
+    if (initial?.classList.contains("is-open")) centerBook(initial);
+    shelf.classList.remove("positioning");
+  };
+  window.addEventListener("hashchange", () => {
+    const target = linkedBook();
+    if (!target) return;
+    shelf.classList.add("positioning");
+    openBook(target);
+    centerBook(target);
+    shelf.classList.remove("positioning");
   });
-
-  // Alvo é o contêiner PAI (.book-content) para não entrar em loop com o clamp.
-  document.querySelectorAll(".book-content").forEach((content) => clampObserver.observe(content));
 
   // ==========================================================================
   // 3. O EASTER EGG (Leitura limpa via JSON isolado)
@@ -120,4 +117,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     lastRow.appendChild(tiltedLi);
   }
-});
+})();

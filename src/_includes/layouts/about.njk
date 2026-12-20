@@ -5,21 +5,7 @@ custom_css: "about.css"
 
 <main class="about-cv">
   <h1 class="sr-only">{{ title }}</h1>
-  <div class="cv-grid cv-header">
-    <div class="cv-img-header cv-img-wrapper reveal-element">
-      {% image "/imgs/about/lu-immich.jpg", "Lu Immich", "funnel-img", "(max-width: 1024px) 80vw, 40vw" %}
-    </div>
-    <div id="contact" class="cv-contact reveal-element">
-      <a href="mailto:lu.immich@gmail.com">lu.immich@gmail.com</a>
-      <a href="{{ site[locale].academicProfile.url }}" target="_blank" rel="noopener">{{ site[locale].academicProfile.label }}</a>
-      <a href="https://philpeople.org/profiles/lu-immich" target="_blank" rel="noopener">PhilPeople</a>
-      <a href="https://scholar.google.com/citations?user=c6EDyWMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-      <a href="https://github.com/luimmich" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.instagram.com/luimmich" target="_blank" rel="noopener">Instagram</a>
-    </div>
-    <span class="sr-only" role="status" id="copy-status"></span>
-    <div class="cv-intro-text reveal-element">{{ about[locale].intro | safe }}</div>
-  </div>
+  <div class="cv-intro-text">{{ about[locale].intro | safe }}</div>
 
   <div class="cv-content reveal-element">
     <div class="philosophy-groups-content">
@@ -61,5 +47,20 @@ custom_css: "about.css"
     </ul>
   </div>
   
+  <div class="cv-grid">
+    <div id="contact" class="cv-contact reveal-element">
+      <a href="mailto:lu.immich@gmail.com">lu.immich@gmail.com</a>
+      <a href="{{ site[locale].academicProfile.url }}" target="_blank" rel="noopener">{{ site[locale].academicProfile.label }}</a>
+      <a href="https://philpeople.org/profiles/lu-immich" target="_blank" rel="noopener">PhilPeople</a>
+      <a href="https://scholar.google.com/citations?user=c6EDyWMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://github.com/luimmich" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/luimmich" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <span class="sr-only" role="status" id="copy-status"></span>
+    <div class="cv-img-header cv-img-wrapper reveal-element">
+      {% image "/imgs/about/lu-immich.jpg", "Lu Immich", "funnel-img", "(max-width: 1024px) 80vw, 40vw" %}
+    </div>
+  </div>
+
   {{ content | safe }}
 </main>

@@ -29,6 +29,8 @@ test("local links resolve and page content stays in the selected language", () =
 test("intro runs once per session, after language routing, unless motion is reduced", () => {
   const html = readFileSync("_site/index.html", "utf8");
   const script = html.match(/<script>([^<]*introSeen[^<]*)<\/script>/)[1];
+  assert.ok(html.indexOf(script) < html.indexOf('rel="preload"'));
+  assert.match(html, /<script async src="https:\/\/cloud\.umami\.is\/script\.js"/);
   const sessionStorage = new Map();
   const classes = new Set();
   const context = {
@@ -38,19 +40,20 @@ test("intro runs once per session, after language routing, unless motion is redu
     localStorage: { getItem: () => null },
     sessionStorage: { getItem: key => sessionStorage.get(key), setItem: (key, value) => sessionStorage.set(key, value) },
     matchMedia: () => ({ matches: true }),
+    setTimeout() {},
     addEventListener() {},
   };
   vm.runInNewContext(script, context);
   assert.equal(context.window.location.pathname, "/en/");
   assert.equal(classes.size, 0);
   vm.runInNewContext(script, context);
-  assert.deepEqual([...classes], ["page-entry", "site-intro"]);
+  assert.deepEqual([...classes], ["page-pending", "page-entry", "site-intro"]);
   classes.clear();
   vm.runInNewContext(script, context);
-  assert.deepEqual([...classes], ["page-entry"]);
+  assert.deepEqual([...classes], ["page-pending", "page-entry"]);
   classes.clear();
   vm.runInNewContext(script, { ...context, matchMedia: () => ({ matches: false }) });
-  assert.equal(classes.size, 0);
+  assert.deepEqual([...classes], ["page-pending"]);
 });
 
 test("home articles have matching deep links in both languages", () => {
@@ -73,7 +76,7 @@ function loadAsterism(overrides) {
       classList: { add() {}, toggle(_, spent) { this.spent = spent; } },
       showModal() {}, appendChild: dot => dots.push(dot), querySelectorAll: () => dots,
       getContext: () => ({
-        clearRect() { preview.length = 0; }, beginPath() {}, fill() {},
+        clearRect() { preview.length = 0; }, beginPath() {}, fill() {}, scale() {},
         arc(x, y) { preview.push([x * (297 / 3508), y * (420 / 4960)]); },
       }),
     };
@@ -82,10 +85,16 @@ function loadAsterism(overrides) {
     ...element(), body: element(), documentElement: { lang: "en-US" }, createElement: element,
     getElementById: id => nodes[id] ??= element(),
   };
+  let resize;
   vm.runInNewContext(readFileSync("src/assets/js/asterism.js", "utf8"), {
-    document, ResizeObserver: class { observe() {} }, Audio: class {}, ...overrides,
+    document, ResizeObserver: class { constructor(fn) { resize = fn; } observe() {} },
+    devicePixelRatio: 2, Audio: class {}, ...overrides,
   });
   document.DOMContentLoaded();
+  assert.equal(preview.length, 0);
+  resize([{ contentRect: { width: 320 } }]);
+  assert.equal(nodes.skyCanvas.width, 640);
+  assert.equal(preview.length, 350);
   return { nodes, dots, document, preview };
 }
 

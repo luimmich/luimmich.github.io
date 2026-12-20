@@ -32,12 +32,16 @@ function ajustarHeroDinamicamente() {
     return index >= 2 && (altura > alturaMaximaHero || (isMobile && index >= config.maxMobileItens));
   });
   if (limite !== -1) items.slice(limite).forEach((item) => item.classList.add("vh-hidden"));
+  if (!isMobile) {
+    ul.querySelectorAll("li:not(.vh-hidden) template").forEach((preview) => {
+      preview.replaceWith(preview.content);
+    });
+  }
 }
 
 if ("IntersectionObserver" in window) {
-  const footerContact = document.querySelector(".footer-contact");
   new IntersectionObserver(([entry]) => {
-    footerContact.classList.toggle("is-duplicate", entry.isIntersecting);
+    document.querySelector(".footer-contact")?.classList.toggle("is-duplicate", entry.isIntersecting);
   }).observe(document.querySelector(".funnel-link"));
 }
 
@@ -51,8 +55,7 @@ while (projetos.length) {
 }
 const artigo = lista.querySelector('a[href*="/#"]');
 if (artigo) lista.prepend(artigo.closest("li"));
-ajustarHeroDinamicamente();
-window.addEventListener("load", ajustarHeroDinamicamente);
+window.preparePage = ajustarHeroDinamicamente;
 
 let resizeFrame = 0;
 

@@ -19,13 +19,14 @@ module.exports = function (eleventyConfig) {
     "src/assets/fonts": "fonts",
     "src/assets/icons": "icons",
     "src/assets/og": "og",
-    "src/assets/project-files": "project-files",
+    "src/assets/project-files/asterismo/alarm.mp3": "project-files/asterismo/alarm.mp3",
+    "src/assets/project-files/asterismo/asterismo-instrucoes.pdf": "project-files/asterismo/asterismo-instrucoes.pdf",
   });
 
   // --- SHORTCODE DE IMAGEM OTIMIZADA ---
   eleventyConfig.addAsyncShortcode(
     "image",
-    async function (src, alt, className = "", sizes = "80vw", priority = false) {
+    async function (src, alt, className = "", sizes = "auto, 80vw", priority = false) {
       if (!alt) {
         throw new Error(`Acessibilidade comprometida: faltando atributo 'alt' na imagem ${src}`);
       }

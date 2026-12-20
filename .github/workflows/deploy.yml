@@ -30,6 +30,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache optimized images
+        uses: actions/cache@v4
+        with:
+          path: _site/img/opt
+          key: images-${{ runner.os }}-${{ hashFiles('.eleventy.js', 'package-lock.json', 'src/assets/imgs/**', 'src/assets/project-files/**') }}
+
       - name: Build site
         run: npm run build
 

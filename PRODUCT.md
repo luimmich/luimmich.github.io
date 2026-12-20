@@ -28,9 +28,9 @@ Academic setting: PhD candidate in Philosophy at UFSM, where she also completed 
 - Portuguese is the base language; English mirrors every page, with language switching.
 - Philosophy section lists publications with titles, venues, abstracts, and external links (Revista de Filosofia Paranaense, ANPOF, Controvérsia, UFPel chapter).
 - Design archive and project pages for the K01 and K02 keyboards, DESAN identity, Leituras Queer, and Asterismo.
-- About/CV page with bio, areas of expertise, languages, peer-review availability, and contact links (email, Lattes, GitHub, Instagram, PhilPeople, Google Scholar).
+- About/CV page with bio, areas of expertise, languages, peer-review availability, email, and links to GitHub, Instagram, PhilPeople, Google Scholar and a locale-specific academic profile (Lattes in Portuguese, ORCID in English).
 - Contact happens by email and external profiles; there is no on-site messaging.
-- The root `/` auto-routes English-browser visitors to `/en/`; explicit `/en/` URLs always stay English.
+- Only `/` checks the language saved by the visitor. Without a saved choice, browsers reporting a language starting with `pt` stay on `/`; all others go to `/en/`. Direct links to other pages keep their language.
 
 ## Brand Commitments
 
@@ -38,7 +38,11 @@ Name: Lu Immich. Voice is first-person, personal, and bilingual (PT/EN). Existin
 
 ## Evidence on Hand
 
-Real publication entries with abstracts and publisher links in `src/_data/philosophy.json`; project data and images in `src/_data/archive.json` and `src/assets/project-files/`; bio and CV content in `src/_data/about.json`; contact and profile links in `src/_includes/layouts/about.njk`. No testimonials, client logos, pricing, or benchmarks exist; do not fabricate them.
+- Publications, abstracts and publisher links: `src/_data/philosophy.json`.
+- Design categories and previews: `src/_data/archive.json`. Project descriptions and credits live in `src/pt/project-pages/` and `src/en/project-pages/`, with assets in `src/assets/project-files/`.
+- Bio and CV: `src/_data/about.json`. Contact links: `src/_includes/layouts/about.njk` and `src/_data/site.json`.
+
+Do not fabricate testimonials, client logos, pricing or benchmarks.
 
 ## Product Principles
 
@@ -50,4 +54,4 @@ Real publication entries with abstracts and publisher links in `src/_data/philos
 
 ## Accessibility & Inclusion
 
-The build fails when an image lacks alt text, and interactive controls carry ARIA labels. Motion respects `prefers-reduced-motion`: reveals render in place, scrolling is instant, and parallax stops. No formal conformance standard has been recorded.
+The `image` shortcode fails the build if its alt text is missing or empty. Provide descriptions and accessible control names in each page’s language. With reduced motion enabled, the site skips the intro, reveals content in place, scrolls instantly and disables parallax. No formal conformance standard has been recorded.

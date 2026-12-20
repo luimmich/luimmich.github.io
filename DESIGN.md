@@ -186,7 +186,7 @@ Stacking order is nav 100, hypothetical modal 500, menu overlay 999, close butto
 
 ## Motion
 
-Motion is quiet and editorial: reveal slide-ups, image parallax, the folding drawer, the sliding menu. Each view gets one authored moment, not scattered effects. Entrances use ease-out, images settle, and scroll-linked motion stays subordinate to reading.
+**Page entry.** The first visit in a session shows the name for 1.45s and opens the cover over 900ms. Later visits use a 420ms fade or a native page transition. The reveal waits for typography, the visible portrait and initial positioning, with a 4s safety limit. Direct book links skip the portrait wait. Reduced motion skips the animations.
 
 ### Named Rules
 
@@ -208,19 +208,19 @@ Object forms carry the rest of the identity: book spines are vertical bars about
 
 **Global link.** The site's interactive voice. Body type in ink, no underline; on hover-capable devices the word is struck through. Links wrapping images instead scale the image to 1.03 over 0.8s and suppress the strike.
 
-**Top navigation.** Fixed and transparent over the hero, 3svh/10vw padding, name at weight 400, language switch and MENU in small caps. After scroll it becomes 70% paper with a 12px blur and a hairline bottom; scrolling down translates it fully out of view (0.8s ease-out) and scrolling up returns it. Below 1024px the scrolled background is solid paper instead of glass.
+**Top navigation.** Fixed and transparent over the hero, 3svh/10vw padding, name at weight 400, language switch and MENU in small caps. After scroll it becomes 70% paper with a 12px blur and a hairline bottom. It stays visible in the first 80px and while focused. A 60px downward scroll hides it (250ms ease-in); a 12px upward scroll brings it back (350ms ease-out). At 1024px and below the scrolled background is solid paper instead of glass.
 
 **Index rows (home).** A 1fr/3fr grid with row-gap at the display size: bracket marker in the first column, title at weight 400 and metadata at 0.7 in the second. The row is a link; hovering reveals a photo absolutely positioned at the right, up to 40vw × 70svh, scaling from 0.8 to 1 with a 0.1s delay. JavaScript trims rows to the visible viewport, five at most on mobile.
 
 **Funnel cards (home).** Two project plates on a 9:5 image frame, one spanning columns 5–8 and one 9–12; images sit at 1.15 zoom and drift with scroll, rising to 1.18 on hover. The caption is small-caps, right-aligned. On mobile the grid becomes a single column and the large about-photo is removed.
 
-**Accordion.** The workhorse of the philosophy and CV pages: 1px top and bottom rules, a button row at 1.5rem vertical padding, title at weight 400, and a `+` at display size. Opening rotates the `+` to 45deg and expands `grid-template-rows` from `0fr` to `1fr` over 0.4s; the inner paragraph fades up 10px after the box opens. Hover strikes through the title only, never the whole row.
+**Accordion.** Philosophy and CV sections use 1px rules, 1.5rem vertical padding, a title at weight 400 and a `+` at headline size (`--fs-2`, weight 300). Opening rotates the `+` by 45° and expands `grid-template-rows` from `0fr` to `1fr` over 0.4s. The paragraph fades in as it rises 10px. Hover strikes through the title only. Without the `.interactive` class, content stays expanded and the icon is hidden.
 
 **Book button.** A hairline rectangle: 1px ink border, 0.5rem × 1.5rem padding, square corners. Hover fills it with 15% ink and keeps the text black. It is the only bordered button inside reading content.
 
 **Bookshelf.** Rows 65svh tall, books 5vw wide with data-driven color and height, each with a 1px ink border. The open book takes 35vw over 0.7s; closed spines set the title vertically bottom-to-top, with a 1px notch at 15%. The last item tilts and is non-interactive. Below 1024px each shelf becomes a stack of 12svh rows that open to 65svh.
 
-**Archive drawer.** Four dark tabs (Folder Black) with a white inset face and a 1.1rem year, each offset by a data-provided amount; hover lifts tab, face, year, and rule together by 2rem over 0.5s. Opening a tab reveals a bordered sheet of project images in four columns, each set at full column width. The close button floats bottom-right as a 70% paper pane, uppercase at label size, with a 1px hairline and a soft 0.05 shadow.
+**Archive drawer.** Each category in `src/_data/archive.json` supplies a tab label and separate desktop and mobile offsets. The dark tab (Folder Black) has a white inset face. On hover, the tab, face, category label and rule rise together by 2rem over 0.5s. Opening a tab reveals a bordered sheet of project images in four columns at standard desktop widths. The close button floats at bottom right with 70% paper, uppercase label text, a 1px hairline and a soft shadow.
 
 **Project header.** An 80vw frame with a 1px ink border and 2.5vw padding. The title occupies the first two columns at 8vw; year, links, client, and state sit in the last four, right-aligned; the description runs across the left ten columns split in two by a 1px rule. On mobile the frame loses its border and padding, and only title, team, year, links, client, and state remain.
 

@@ -1,6 +1,28 @@
 /* ==========================================================================
    1. VARIÁVEIS E TIPOGRAFIA FLUIDA
    ========================================================================== */
+@font-face {
+  font-family: "Jost Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/jost/jost-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Jost Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/jost/jost-latin-wght-italic.woff2") format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --ink: #000;
   --strike: line-through 1px rgb(0 0 0 / 80%);
@@ -229,9 +251,9 @@ section:last-of-type {
   /* O fundo inicia transparente e a animação usa curva de aceleração */
   background-color: transparent;
   transition:
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 0.8s ease,
-    backdrop-filter 0.8s ease;
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.35s ease,
+    backdrop-filter 0.35s ease;
   transform: translateY(0);
 }
 
@@ -239,7 +261,7 @@ section:last-of-type {
   transform: translateY(-100%);
 
   transition:
-    transform 0.3s ease-in,
+    transform 0.25s ease-in,
     background-color 0.4s ease,
     backdrop-filter 0.4s ease;
 }
@@ -1102,7 +1124,7 @@ footer {
   text-decoration: none;
   display: flex;
   align-items: center;
-  padding: var(--fs-2) 0;
+  padding: clamp(0px, 11svh - 1.25rem, var(--fs-2)) 0;
   font-size: var(--fs-1);
   font-weight: 400;
   color: var(--ink);
@@ -1166,6 +1188,10 @@ footer {
   display: none;
 }
 
+.page-pending body > :not(.page-cover) {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -1204,12 +1230,16 @@ footer {
     pointer-events: none;
     overflow: hidden;
     background: var(--page-mark);
-    animation: page-fade 420ms ease-in-out forwards;
+    animation: page-fade 420ms ease-in-out forwards var(--entry-state, running);
+  }
+
+  .page-pending {
+    --entry-state: paused;
   }
 
   .site-intro .page-cover {
     background: none;
-    animation: dismiss-cover 2650ms step-end forwards;
+    animation: dismiss-cover 900ms step-end forwards var(--entry-state, running);
   }
 
   .site-intro .page-cover::before,
@@ -1219,7 +1249,7 @@ footer {
     inset: 0 50% 0 0;
     background: var(--paper);
     z-index: -1;
-    animation: lift-sheet 900ms var(--page-ease) 1750ms both;
+    animation: lift-sheet 900ms var(--page-ease) both var(--entry-state, running);
   }
 
   .site-intro .page-cover::after {
@@ -1236,18 +1266,18 @@ footer {
     align-items: center;
     height: 100%;
     font-weight: 400;
-    animation: lower-sheet 900ms var(--page-ease) 1750ms both;
+    animation: lower-sheet 900ms var(--page-ease) both var(--entry-state, running);
   }
 
   .site-intro .page-cover > span:first-child {
-    animation: separate-name 550ms cubic-bezier(0.85, 0, 0.15, 1) 1050ms both,
-      lift-sheet 900ms var(--page-ease) 1750ms both;
+    animation: separate-name 550ms cubic-bezier(0.85, 0, 0.15, 1) 750ms both,
+      lift-sheet 900ms var(--page-ease) both var(--entry-state, running);
   }
 
   .page-cover span span {
     overflow: hidden;
     font-weight: inherit;
-    animation: expand-name 550ms var(--page-ease) 350ms both;
+    animation: expand-name 550ms var(--page-ease) 50ms both;
   }
 }
 

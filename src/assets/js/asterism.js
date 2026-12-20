@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!starPlaced) break;
     }
 
-    drawPreview();
+    if (canvas.width && canvas.height) drawPreview();
   }
 
   function drawPreview() {
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function downloadPDF(board) {
     if (!window.jspdf) await import("/js/jspdf.umd.min.js");
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a3" });
+    const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a3", compress: true });
     const hasDoto = await loadDotoFont(doc);
 
     const pdfWidth = 297;

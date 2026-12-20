@@ -1,35 +1,31 @@
 /* ==========================================================================
    ESTRUTURA PRINCIPAL
    ========================================================================== */
-.about-cv {
-  margin: 15svh 0;
-  display: flex;
-  flex-direction: column;
+body {
+  padding-top: 0;
+}
+
+.cv-intro-text {
+  min-height: 100svh;
+  padding-block: max(10svh, 5rem);
+  align-content: center;
+  max-width: min(39vw, 70ch);
+  text-wrap: balance;
 }
 
 .cv-grid {
+  margin: 15svh 0;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 2vw;
-  align-items: start;
-}
-
-/* ==========================================================================
-   CABEÇALHO (Foto, Meta e Intro)
-   ========================================================================== */
-.cv-header {
-  grid-template-rows: auto auto;
-  height: 70svh;
-  margin-bottom: 25svh;
+  align-items: end;
 }
 
 .cv-img-header {
-  grid-column: 1 / 7;
-  grid-row: 2;
+  grid-area: 1 / 1;
   width: 100%;
   overflow: hidden;
-  height: 100%;
-  max-height: 60svh;
+  height: 60svh;
 }
 
 .cv-img-header picture,
@@ -48,12 +44,9 @@
 
 .cv-contact {
   scroll-margin-top: max(15svh, 5rem);
-  grid-column: 7 / 10;
-  grid-row: 2;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  align-self: end;
   margin-bottom: -0.5rem;
 }
 
@@ -70,15 +63,6 @@
 a.is-copied {
   text-decoration: none;
   cursor: default;
-}
-
-.cv-intro-text {
-  grid-column: 1 / 7;
-  grid-row: 1;
-  font-size: var(--fs-1);
-  text-align: start;
-  text-wrap: balance;
-  align-self: end;
 }
 
 @media (max-width: 1280px) and (min-width: 1025px) {
@@ -159,15 +143,11 @@ a.is-copied {
    RESPONSIVIDADE (MOBILE BLINDADO COM FLEXBOX)
    ========================================================================== */
 @media (max-width: 1024px) {
-  .about-cv {
+  .cv-grid {
     display: flex;
     flex-direction: column;
-    margin: 5svh 0;
-    gap: 10svh;
-  }
-
-  .cv-header {
-    display: contents;
+    margin: 15svh 0 5svh;
+    gap: 5svh;
   }
 
   /* Controle de Visibilidade Mobile */
@@ -175,27 +155,14 @@ a.is-copied {
     display: none !important;
   }
 
-  /* 1º - Texto de Introdução */
   .cv-intro-text {
-    order: 1;
-    text-align: start;
     text-wrap: pretty;
-    max-width: 100%;
-    align-content: center;
+    max-width: 70ch;
   }
 
-  /* 2º - A Sanfona (Largura total no meio da página) */
-  .cv-content {
-    order: 2;
-    width: 100%;
-    margin-bottom: 12svh;
-  }
-
-  /* 3º - Os Contatos */
   .cv-contact {
-    order: 3;
     gap: 0;
-    margin-bottom: -5svh;
+    margin-bottom: 0;
     align-self: flex-start;
   }
   .cv-contact a {
@@ -204,15 +171,9 @@ a.is-copied {
     min-height: 44px;
   }
 
-  /* 4º - A Foto no Final (Corte 16:10 para celular) */
   .cv-img-header {
-    order: 4;
-    width: 100%;
     aspect-ratio: 16 / 10;
     height: auto;
-    max-height: none;
-    margin-top: 0;
-    margin-bottom: 0;
   }
 
   .cv-img-header picture img,

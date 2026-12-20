@@ -12,46 +12,47 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. O NOSSO CADEADO DE SEGURANÇA
   let isAutoScrolling = false;
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetId = tab.getAttribute("data-target");
+  function openFolder(tab, restoring = false) {
+    if (activeTargetId === tab.dataset.target) return;
+    closeCurrentFolder();
+    activeTargetId = tab.dataset.target;
+    const sheet = document.getElementById(tab.getAttribute("aria-controls"));
+    tab.classList.add("is-pulled");
+    tab.setAttribute("aria-expanded", "true");
 
-      if (activeTargetId === targetId) return;
-
-      if (activeTargetId) {
-        closeCurrentFolder();
-      }
-
-      activeTargetId = targetId;
-      isAutoScrolling = true;
-      tab.classList.add("is-pulled");
-      tab.setAttribute("aria-expanded", "true");
-
+    function show() {
+      sheet.classList.add("is-open");
+      closeBtn.classList.add("is-visible");
+      closeBtn.inert = false;
+      if (restoring) return;
+      sheet.focus({ preventScroll: true });
+      sheet.scrollIntoView({ block: "start", behavior: reduceMotion ? "instant" : "smooth" });
       pendingAction = setTimeout(() => {
-        if (activeTargetId !== targetId) return;
-        const targetSheet = document.getElementById(`archive-sheet-${targetId}`);
+        isAutoScrolling = false;
+        if (window.scrollY < 100) closeCurrentFolder();
+      }, motionDelay(800));
+    }
 
-        if (targetSheet) {
-          targetSheet.classList.add("is-open");
-          targetSheet.focus({ preventScroll: true });
+    if (restoring) return show();
+    isAutoScrolling = true;
+    pendingAction = setTimeout(show, motionDelay(300));
+  }
 
-          targetSheet.scrollIntoView({
-            block: "start",
-            behavior: reduceMotion ? "instant" : "smooth",
-          });
-
-          closeBtn.classList.add("is-visible");
-          closeBtn.inert = false;
-
-          // 3. DESTRANCA O CADEADO DEPOIS QUE A ROLAGEM TERMINA (800ms)
-          pendingAction = setTimeout(() => {
-            isAutoScrolling = false;
-          }, 800);
-        }
-      }, motionDelay(300));
-    });
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => openFolder(tab));
   });
+
+  const language = document.querySelector(".language-switcher");
+  language.addEventListener("click", (event) => {
+    if (!activeTargetId || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try { sessionStorage.setItem("langSwitchFolder", activeTargetId); } catch {}
+  });
+  try {
+    const folder = sessionStorage.getItem("langSwitchFolder");
+    sessionStorage.removeItem("langSwitchFolder");
+    const tab = [...tabs].find((item) => item.dataset.target === folder);
+    if (tab) openFolder(tab, true);
+  } catch {}
 
   closeBtn.addEventListener("click", () => {
     clearTimeout(pendingAction);

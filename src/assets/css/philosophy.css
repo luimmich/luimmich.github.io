@@ -100,8 +100,17 @@
   transition: flex 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+.bookshelf-wrapper {
+  --open-size: 35vw;
+}
+
 .book-item.is-open {
-  flex: 0 0 35vw;
+  flex: 0 0 var(--open-size);
+}
+
+/* Só a capa muda de tamanho; o texto já tem a largura final, sem as bordas. */
+.interactive .book-content {
+  width: calc(var(--open-size) - 2px);
 }
 
 /* A âncora nativa e o JS devem chegar ao mesmo centro. */
@@ -397,6 +406,7 @@ html:has(.book-item:target) {
 
   /* A ESTANTE ACORDEÃO (O design que já funcionava no celular, agora no iPad) */
   .bookshelf-wrapper {
+    --open-size: 65svh;
     gap: 2svh;
   }
   .book-excerpt {
@@ -419,7 +429,7 @@ html:has(.book-item:target) {
   .book-item.is-open {
     flex: none;
     width: 100%;
-    height: 65svh;
+    height: var(--open-size);
   }
   .book-item:target {
     scroll-margin-block: calc((100dvh - 65svh) / 2);
@@ -461,9 +471,11 @@ html:has(.book-item:target) {
   }
 
   /* CONTEÚDO EXPANDIDO */
-  .book-content {
+  .interactive .book-content {
     width: 100%;
-    height: 100%;
+    height: calc(var(--open-size) - 2px);
+  }
+  .book-content {
     padding: 10vw 6vw;
     overflow-y: auto;
   }

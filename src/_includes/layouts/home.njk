@@ -16,7 +16,7 @@ layout: base.njk
           </div>
         </a>
         <div class="hero-picture-wrapper" aria-hidden="true">
-          {% image proj.img, proj.title, "hero-img", "40vw" %}
+          <template>{% image proj.img, proj.title, "hero-img", "40vw" %}</template>
         </div>
       </li>
       {% endfor %}
@@ -58,4 +58,4 @@ layout: base.njk
 </section>
 </main>
 
-<script src="/js/home.js" defer></script>
+<script>{% include "home.js" %}</script>

@@ -23,6 +23,43 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://*.umami.dev; object-src 'none'; base-uri 'self'">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    (function() {
+      try {
+        if (window.location.pathname === '/') {
+          const preferred = localStorage.getItem('userPreferredLang');
+          if ((preferred || (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en')) === 'en') {
+            window.location.replace('/en/');
+            return;
+          }
+        }
+      } catch(e) { console.error('Erro no roteamento de idioma', e); }
+
+      const root = document.documentElement;
+      root.classList.add('page-pending');
+      // Libera o conteúdo mesmo se o script de inicialização não chegar.
+      setTimeout(() => {
+        if (!root.classList.contains('page-pending')) return;
+        root.classList.remove('page-pending');
+        window.preparePage?.();
+        delete window.preparePage;
+      }, 4000);
+      addEventListener('pagehide', () => root.classList.remove('page-entry', 'page-pending'));
+      if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      root.classList.add('page-entry');
+      try {
+        if (!sessionStorage.getItem('introSeen')) {
+          sessionStorage.setItem('introSeen', '1');
+          root.classList.add('site-intro');
+        }
+      } catch {}
+      addEventListener('pagereveal', event => {
+        if (event.viewTransition && !root.classList.contains('page-pending')) {
+          root.classList.remove('page-entry');
+        }
+      });
+    })();
+  </script>
   <meta name="google-site-verification" content="o2YMMty1BEuB8c6x55yYYqjvDjgNujVhYwkxwE9V5Gg" />
 
 <!-- SEO BÁSICO -->
@@ -85,8 +122,6 @@
   <link rel="stylesheet" href="/css/{{ custom_css }}" type="text/css" charset="utf-8" />
   {% endif %}
   
-  <link rel="stylesheet" href="/fonts/jost/Jost.css" type="text/css" charset="utf-8" />
-  
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon/favicon-16x16.png">
@@ -94,7 +129,7 @@
   <link rel="manifest" href="/icons/favicon/site.webmanifest">
 
   <!-- Analytics -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="91642bab-227b-4ca6-ad87-ab49f95f044e"></script>
+  <script async src="https://cloud.umami.is/script.js" data-website-id="91642bab-227b-4ca6-ad87-ab49f95f044e"></script>
 
   <!-- GEO: Schema Markup da página Sobre -->
   {% if page.url == '/sobre/' or page.url == '/en/about/' %}
@@ -211,42 +246,6 @@
   </script>
   {% endif %}
 
-  <!-- INÍCIO: Interceptador de Idioma (só na raiz; /en/ explícito é respeitado) -->
-  <script>
-    (function() {
-      try {
-        var path = window.location.pathname;
-        if (path === '/') {
-          var savedLang = localStorage.getItem('userPreferredLang');
-          var browserLang = navigator.language || navigator.userLanguage;
-          var isPtBrowser = browserLang.toLowerCase().startsWith('pt');
-          
-          var targetLang = savedLang ? savedLang : (isPtBrowser ? 'pt' : 'en');
-          
-          if (targetLang === 'en') {
-            window.location.replace('/en/');
-            return;
-          }
-        }
-      } catch(e) { console.error('Erro no roteamento de idioma', e); }
-
-      if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-      const root = document.documentElement;
-      root.classList.add('page-entry');
-      try {
-        if (!sessionStorage.getItem('introSeen')) {
-          sessionStorage.setItem('introSeen', '1');
-          root.classList.add('site-intro');
-        }
-      } catch {}
-      // A transição nativa já revela a página de destino.
-      addEventListener('pagereveal', event => {
-        if (event.viewTransition) root.classList.remove('page-entry');
-      });
-      addEventListener('pagehide', () => root.classList.remove('page-entry'));
-    })();
-  </script>
-  <!-- FIM: Interceptador de Idioma -->
 </head>
 
 <body>
@@ -254,13 +253,18 @@
     <span>L<span>u</span></span>
     <span>I<span>mmich</span></span>
   </div>
+  <script>
+    if (document.documentElement.classList.contains('site-intro')) {
+      window.introDelay = new Promise(resolve => setTimeout(resolve, 1450));
+    }
+  </script>
   <nav class="nav">
     <a class="nav-title" href="{{ locales.nav.home.url[locale] }}">Lu Immich</a>
     
     <div class="language-switcher-wrapper">
       
       <a href="{{ switchUrl }}" 
-         onclick="try { localStorage.setItem('userPreferredLang', '{{ 'pt' if locale == 'en' else 'en' }}'); sessionStorage.setItem('langSwitchScroll', window.scrollY); } catch {}"
+         onclick="if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) try { localStorage.setItem('userPreferredLang', '{{ 'pt' if locale == 'en' else 'en' }}'); sessionStorage.setItem('langSwitchScroll', window.scrollY); } catch {}"
          class="small-caps language-switcher" 
          aria-label="{{ 'PT — Change language' if locale == 'en' else 'EN — Mudar idioma' }}">
         {{ 'PT' if locale == 'en' else 'EN' }}
@@ -296,6 +300,7 @@
     </div>
   </div>
 
+  <script>{% include "menu.js" %}</script>
   {{ content | safe }}
 
   <footer class="flex--column">
@@ -311,7 +316,6 @@
     </div>
   </footer>
 
-  <script src="/js/menu.js" defer></script>
   <script src="/js/animations.js" defer></script>
 </body>
 </html>
