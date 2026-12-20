@@ -18,10 +18,15 @@ async function checkPage(t, path, size, check) {
   const html = readFileSync(`_site${route}index.html`, "utf8")
     .replace("https://cloud.umami.is/script.js", "/analytics.js")
     .replace("</body>", `<script>
-      document.addEventListener("DOMContentLoaded", () => {
-        document.querySelector(".cv-contact:target")?.scrollIntoView({ behavior: "instant" });
-      }, true);
+      let earlyScroll;
+      if (location.hash === "#contact") {
+        document.addEventListener("DOMContentLoaded", () => {
+          document.getElementById("contact").scrollIntoView({ behavior: "instant" });
+          earlyScroll = scrollY;
+        }, true);
+      }
       document.addEventListener("DOMContentLoaded", async () => {
+        const twoFrames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const root = document.documentElement;
         const pending = root.classList.contains("page-pending");
         const held = getComputedStyle(document.querySelector(".page-cover")).animationPlayState === "paused";
@@ -35,7 +40,7 @@ async function checkPage(t, path, size, check) {
   const server = createServer((req, res) => {
     if (req.url === route) {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      if (path.includes("#")) {
+      if (path.includes("#") && route === "/filosofia/") {
         const split = html.indexOf('<section class="bookshelf-wrapper');
         res.write(html.slice(0, split));
         return setTimeout(() => res.end(html.slice(split)), 500);
@@ -116,13 +121,10 @@ test("desktop About shows the portrait and contacts before the FAQ", { timeout: 
 
 test("desktop About footer returns to the full introduction", { timeout: 15000 }, t =>
   checkPage(t, "/sobre/", "1440,900", async () => {
-    const frame = () => new Promise(requestAnimationFrame);
     window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
-    await frame();
-    await frame();
+    await twoFrames();
     document.querySelector(".footer-contact").click();
-    await frame();
-    await frame();
+    await twoFrames();
     return location.hash === "#contact" && scrollY === 0 &&
       [".cv-intro-text", ".cv-img-header", "#contact"].every(selector => {
         const rect = document.querySelector(selector).getBoundingClientRect();
@@ -132,18 +134,29 @@ test("desktop About footer returns to the full introduction", { timeout: 15000 }
 
 test("mobile contact hides navigation even if the browser already jumped to the anchor", { timeout: 15000 }, t =>
   checkPage(t, "/sobre/#contact", "390,844", async () => {
-    const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    await frames();
-    if (!document.querySelector(".nav--hidden")) return false;
+    await twoFrames();
+    if (!(earlyScroll > 80) || !document.querySelector(".nav--hidden")) return false;
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
-    await frames();
+    await twoFrames();
     document.querySelector(".cv-intro-text").style.minHeight = "80svh";
-    await frames();
-    await frames();
+    await twoFrames();
+    await twoFrames();
     if (!document.querySelector(".nav--hidden")) return false;
     window.scrollBy({ top: -40, behavior: "instant" });
-    await frames();
+    await twoFrames();
     return !document.querySelector(".nav--hidden");
+  }));
+
+test("mobile contact link hides navigation after a short jump on the same page", { timeout: 15000 }, t =>
+  checkPage(t, "/sobre/", "390,844", async () => {
+    document.getElementById("contact").scrollIntoView({ behavior: "instant" });
+    await twoFrames();
+    window.scrollBy({ top: -40, behavior: "instant" });
+    await twoFrames();
+    if (document.querySelector(".nav--hidden")) return false;
+    document.querySelector(".footer-contact").click();
+    await twoFrames();
+    return location.hash === "#contact" && !!document.querySelector(".nav--hidden");
   }));
 
 for (const [route, size] of [["/sobre/", "390,844"], ["/en/about/", "375,667"]]) {
@@ -154,7 +167,7 @@ for (const [route, size] of [["/sobre/", "390,844"], ["/en/about/", "375,667"]])
       const visible = () => getComputedStyle(footer).visibility === "visible";
       if (!visible() || !links.every((a, i) => !i || a.offsetWidth >= links[i - 1].offsetWidth)) return false;
       links[0].scrollIntoView({ behavior: "instant" });
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await twoFrames();
       return !visible();
     }));
 

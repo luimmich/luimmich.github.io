@@ -24,7 +24,7 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
 
-async function revealPage(reduceMotion) {
+async function revealPage(reduceMotion, syncContactNav) {
   const portrait = document.querySelector(".img-philosophy-hero img, .cv-img-header img");
   const book = document.getElementById(location.hash.slice(1));
   const bounds = portrait?.getBoundingClientRect();
@@ -40,6 +40,7 @@ async function revealPage(reduceMotion) {
   window.preparePage?.();
   delete window.preparePage;
   document.querySelector(".cv-contact:target")?.scrollIntoView({ behavior: "instant" });
+  syncContactNav();
   if (document.documentElement.classList.contains("page-pending")) restoreLanguageScroll();
 
   if (!reduceMotion && "IntersectionObserver" in window) {
@@ -175,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
     nav?.classList.toggle("nav--hidden", navAnchor > 80);
   }
   window.addEventListener("hashchange", syncContactNav);
-  revealPage(reduceMotion).then(syncContactNav);
+  revealPage(reduceMotion, syncContactNav);
 
   window.addEventListener("resize", () => {
     cachedViewportHeight = window.innerHeight;
