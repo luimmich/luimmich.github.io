@@ -23,7 +23,7 @@ async function checkPage(t, path, size, check) {
         const pending = root.classList.contains("page-pending");
         const held = getComputedStyle(document.querySelector(".page-cover")).animationPlayState === "paused";
         while (root.classList.contains("page-pending")) await new Promise(requestAnimationFrame);
-        const ok = pending && held && document.fonts.status === "loaded" && (${check})();
+        const ok = pending && held && document.fonts.status === "loaded" && await (${check})();
         fetch("/result/" + ok);
       });
     </script></body>`);
@@ -102,14 +102,50 @@ test("Philosophy waits for the visible portrait", { timeout: 15000 }, t =>
     return image.complete && image.naturalWidth > 0;
   }));
 
-for (const [route, size] of [["/sobre/", "1440,900"], ["/en/about/", "390,844"]]) {
+test("desktop About shows the portrait and contacts before the FAQ", { timeout: 15000 }, t =>
+  checkPage(t, "/sobre/", "1440,900", () => {
+    const image = document.querySelector(".cv-img-header img");
+    return image.complete && image.naturalWidth > 0 &&
+      image.getBoundingClientRect().top < innerHeight &&
+      document.querySelector("#contact").getBoundingClientRect().top < innerHeight &&
+      document.querySelector(".cv-content").getBoundingClientRect().top >= innerHeight;
+  }));
+
+test("desktop About footer returns to the full introduction", { timeout: 15000 }, t =>
+  checkPage(t, "/sobre/", "1440,900", async () => {
+    const frame = () => new Promise(requestAnimationFrame);
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+    await frame();
+    await frame();
+    document.querySelector(".footer-contact").click();
+    await frame();
+    await frame();
+    return location.hash === "#contact" && scrollY === 0 &&
+      [".cv-intro-text", ".cv-img-header", "#contact"].every(selector => {
+        const rect = document.querySelector(selector).getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= innerHeight;
+      });
+  }));
+
+for (const [route, size] of [["/sobre/", "390,844"], ["/en/about/", "375,667"]]) {
+  test(`${route} orders contacts by width and hides the duplicate footer link`, { timeout: 15000 }, t =>
+    checkPage(t, route, size, async () => {
+      const links = [...document.querySelectorAll("#contact a")];
+      const footer = document.querySelector(".footer-contact");
+      const visible = () => getComputedStyle(footer).visibility === "visible";
+      if (!visible() || !links.every((a, i) => !i || a.offsetWidth >= links[i - 1].offsetWidth)) return false;
+      links[0].scrollIntoView({ behavior: "instant" });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return !visible();
+    }));
+
   test(`${route} centers the introduction before the FAQ and contacts`, { timeout: 15000 }, t =>
     checkPage(t, route, size, () => {
       const range = document.createRange();
       range.selectNodeContents(document.querySelector(".cv-intro-text"));
       const text = range.getBoundingClientRect();
       const faq = document.querySelector(".cv-content").getBoundingClientRect();
-      const contacts = document.querySelector(".cv-grid").getBoundingClientRect();
+      const contacts = document.querySelector("#contact").getBoundingClientRect();
       return Math.abs(text.top + text.bottom - innerHeight) <= 6 &&
         faq.top >= innerHeight && contacts.top >= faq.bottom;
     }));

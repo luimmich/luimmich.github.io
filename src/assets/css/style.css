@@ -557,7 +557,7 @@ footer {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .funnel-card:hover .funnel-img-wrapper img {
+  .funnel-card:is(:hover, :focus-visible) .funnel-img-wrapper img {
     --zoom: 1.18;
   }
   .funnel-card:hover {
@@ -1135,10 +1135,11 @@ footer {
   font-weight: inherit;
 }
 
-:is(.nav, .mobile-overlay) :focus-visible {
+:is(.nav, .mobile-overlay, .hero, .home-container) :focus-visible {
   outline-color: transparent;
 }
 
+:is(.hero, .home-container) a:focus-visible,
 :is(.nav, .mobile-overlay-header) :is(a, button):is(:hover, :active, :focus-visible),
 .mobile-nav-list a:is(:hover, :active, :focus-visible) > span {
   text-decoration: var(--strike);

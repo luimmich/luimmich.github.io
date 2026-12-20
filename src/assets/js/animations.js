@@ -39,6 +39,7 @@ async function revealPage(reduceMotion) {
   await document.fonts.ready;
   window.preparePage?.();
   delete window.preparePage;
+  document.querySelector(".cv-contact:target")?.scrollIntoView({ behavior: "instant" });
   if (document.documentElement.classList.contains("page-pending")) restoreLanguageScroll();
 
   if (!reduceMotion && "IntersectionObserver" in window) {
@@ -69,6 +70,24 @@ async function revealPage(reduceMotion) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = prefersReducedMotion();
+
+  const contact = document.querySelector(".funnel-link, .cv-contact");
+  if (contact && "IntersectionObserver" in window) {
+    const mobile = matchMedia("(max-width: 1024px)");
+    const footerLink = document.querySelector(".footer-contact");
+    const observer = new IntersectionObserver(([entry]) => {
+      footerLink.classList.toggle("is-duplicate", entry.isIntersecting);
+    });
+    const update = () => {
+      if (mobile.matches || contact.matches(".funnel-link")) observer.observe(contact);
+      else {
+        observer.disconnect();
+        footerLink.classList.remove("is-duplicate");
+      }
+    };
+    mobile.addEventListener("change", update);
+    update();
+  }
 
   // --- 3. CÓPIA DE E-MAIL GLOBAL (DELEGAÇÃO DE EVENTOS) ---
   document.body.addEventListener("click", (e) => {

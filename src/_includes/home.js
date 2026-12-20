@@ -39,12 +39,6 @@ function ajustarHeroDinamicamente() {
   }
 }
 
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    document.querySelector(".footer-contact")?.classList.toggle("is-duplicate", entry.isIntersecting);
-  }).observe(document.querySelector(".funnel-link"));
-}
-
 // Sorteio ponderado sem reposição, mantendo a lista original sem JavaScript.
 const lista = document.getElementById("hero-list");
 const projetos = [...lista.children];
