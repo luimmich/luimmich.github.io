@@ -62,7 +62,7 @@
 .philosophy-intro {
   grid-column: 1 / 13;
   grid-row: 2;
-  line-height: 1.2;
+  line-height: 1.4;
   text-wrap: balance;
   display: flex;
   gap: 1rem;
@@ -102,6 +102,17 @@
 
 .book-item.is-open {
   flex: 0 0 35vw;
+}
+
+/* A âncora nativa e o JS devem chegar ao mesmo centro. */
+html:has(.book-item:target) {
+  scroll-behavior: auto;
+}
+.book-item:target {
+  scroll-margin-block: calc((100dvh - var(--book-height)) / 2);
+}
+.bookshelf-wrapper.positioning * {
+  transition: none;
 }
 
 /* ==========================================================================
@@ -409,6 +420,9 @@
     flex: none;
     width: 100%;
     height: 65svh;
+  }
+  .book-item:target {
+    scroll-margin-block: calc((100dvh - 65svh) / 2);
   }
 
   /* LOMBADA LARGA E FÁCIL DE TOCAR */

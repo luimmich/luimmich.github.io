@@ -26,34 +26,31 @@ layout: base.njk
 <section class="home-container">
   
   <div class="grid-home home-funnel-cards">
-    <!-- CARD 1: DESIGN -->
-    <a href="{{ locales.homePage.designUrl[locale] }}" class="design-card funnel-card reveal-element">
-      <div class="funnel-img-wrapper">
-        {% image "/project-files/desan/desan1.webp", locales.homePage.designTitle[locale], "funnel-img", "(max-width: 1024px) 80vw, 26vw" %}
-      </div>
-      <div class="funnel-meta">
-        <p class="small-caps">{{ locales.homePage.designTitle[locale] }}</p>
-      </div>
-    </a>
-
-    <!-- CARD 2: FILOSOFIA -->
-    <a href="{{ locales.homePage.philosophyUrl[locale] }}" class="philosophy-card funnel-card reveal-element"> 
-      <div class="funnel-img-wrapper">
+    <a href="{{ locales.homePage.philosophyUrl[locale] }}" class="philosophy-card funnel-card reveal-element">
+      <div class="funnel-img-wrapper" aria-hidden="true">
         {% image "/imgs/home/home-philosophy.jpg", locales.homePage.philosophyTitle[locale], "funnel-img", "(max-width: 1024px) 80vw, 26vw" %}
       </div>
       <div class="funnel-meta">
         <p class="small-caps">{{ locales.homePage.philosophyTitle[locale] }}</p>
       </div>
     </a>
+    <a href="{{ locales.homePage.designUrl[locale] }}" class="design-card funnel-card reveal-element">
+      <div class="funnel-img-wrapper" aria-hidden="true">
+        {% image "/project-files/desan/desan1.webp", locales.homePage.designTitle[locale], "funnel-img", "(max-width: 1024px) 80vw, 26vw" %}
+      </div>
+      <div class="funnel-meta">
+        <p class="small-caps">{{ locales.homePage.designTitle[locale] }}</p>
+      </div>
+    </a>
   </div>
   
   <!-- CABEÇALHO SOBRE MIM -->
-  <div class="grid-home home-funnel-header reveal-element">
-    <div class="funnel-img-home funnel-img-wrapper">
-      {% image "/imgs/about/lu-immich.jpg", "Lu Immich", "funnel-img", "(max-width: 1024px) 80vw, 26vw" %}
-    </div>
+  <div class="grid-home home-funnel-header mobile-bio reveal-element">
     <div class="funnel-sub-title">
       <h1 class="indirect-title">{{ locales.homePage.subtitle[locale] | safe }}</h1>
+    </div>
+    <div class="funnel-img-home funnel-img-wrapper">
+      {% image "/imgs/about/lu-immich.jpg", "Lu Immich", "funnel-img", "(max-width: 1024px) 80vw, 26vw" %}
     </div>
     <p class="funnel-desc">{{ locales.homePage.description[locale] }}</p>
     <a class="funnel-link" href="{{ locales.homePage.contactUrl[locale] }}">{{ locales.homePage.contactBtn[locale] }}</a>

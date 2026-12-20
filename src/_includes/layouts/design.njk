@@ -14,6 +14,7 @@ priority: 0.8
       <div class="archive-link">
         <button class="archive-tag-container" 
                 data-target="{{ sheet.id }}" 
+                aria-controls="archive-sheet-{{ sheet.id }}"
                 aria-expanded="false"
                 style="--tab-offset: {{ sheet.offsetDesktop | default('2vw') }}; --tab-offset-mobile: {{ sheet.offsetMobile | default('2vw') }};">
           <div class="archive-tag"></div>
@@ -37,7 +38,7 @@ priority: 0.8
     
     <!-- Lendo do idioma correto -->
     {% for sheet in archive[locale] %}
-    <div class="archive-sheet" id="archive-sheet-{{ sheet.id }}">
+    <div class="archive-sheet" id="archive-sheet-{{ sheet.id }}" tabindex="-1" role="region" aria-label="{{ sheet.category }}">
       
       <div class="archive-tag-container">
         <div class="archive-tag"></div>
@@ -52,7 +53,7 @@ priority: 0.8
           {% if linked %}<a href="{{ item.url }}">{% endif %}
             {% set imgClass = "archive-img border-img" if item.border else "archive-img" %}
             {% image item.image, item.alt, imgClass, "(max-width: 600px) 80vw, (max-width: 1024px) 40vw, 20vw" %}
-          {% if linked %}</a>{% endif %}
+          {% if linked %}<span>{{ locales.designPage.viewProject[locale] }}</span></a>{% endif %}
         </div>
         {% endfor %}
       </div>

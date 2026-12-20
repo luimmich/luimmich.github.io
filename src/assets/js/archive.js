@@ -34,14 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (targetSheet) {
           targetSheet.classList.add("is-open");
+          targetSheet.focus({ preventScroll: true });
 
-          const offsetViewport = window.innerHeight * 0.2;
-          const elementPosition = targetSheet.getBoundingClientRect().top;
-          const finalScrollPosition = elementPosition + window.pageYOffset - offsetViewport;
-
-          window.scrollTo({
-            top: finalScrollPosition,
-            behavior: reduceMotion ? "auto" : "smooth",
+          targetSheet.scrollIntoView({
+            block: "start",
+            behavior: reduceMotion ? "instant" : "smooth",
           });
 
           closeBtn.classList.add("is-visible");
@@ -61,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Tranca o cadeado aqui também para não dar conflito na subida
     isAutoScrolling = true;
 
+    document.querySelector("button.is-pulled").focus({ preventScroll: true });
     document.getElementById(`archive-sheet-${activeTargetId}`).inert = true;
     closeBtn.inert = true;
     closeBtn.classList.remove("is-visible");
@@ -92,6 +90,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeSheet = document.getElementById(`archive-sheet-${activeTargetId}`);
 
     if (activeTab) {
+      if (activeSheet.contains(document.activeElement) || document.activeElement === closeBtn) {
+        activeTab.focus({ preventScroll: true });
+      }
       activeTab.classList.remove("is-pulled");
       activeTab.setAttribute("aria-expanded", "false");
     }

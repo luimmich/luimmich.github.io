@@ -3,6 +3,7 @@
    ========================================================================== */
 :root {
   --ink: #000;
+  --strike: line-through 1px rgb(0 0 0 / 80%);
   --paper: #fff;
   /* clamp(mínimo, ideal, máximo) */
   --fs-0: clamp(0.8rem, 1.5vw, 1rem);
@@ -119,7 +120,7 @@ a {
   a:active,
   button:hover,
   button:active {
-    text-decoration: line-through;
+    text-decoration: var(--strike);
     cursor: pointer;
   }
 }
@@ -153,7 +154,7 @@ a img {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .made-with-love:hover {
+  .footer-contact:hover {
     color: rgb(243, 0, 0);
     text-decoration: none;
   }
@@ -161,11 +162,6 @@ a img {
     cursor: url("/icons/heart.svg"), pointer;
     color: rgb(243, 0, 0);
   }
-}
-
-.made-with-love:focus-visible,
-.mobile-overlay:has(:focus-visible) .mobile-overlay-title {
-  color: var(--ink);
 }
 
 ul {
@@ -292,8 +288,14 @@ footer {
   width: 100%;
 }
 
-footer a {
-  color: var(--paper);
+.footer-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.footer-contact.is-duplicate:not(:focus) {
+  visibility: hidden;
 }
 
 .footer-license {
@@ -317,9 +319,6 @@ footer a {
 @media (max-width: 1024px) {
   footer {
     padding: 5svh 10vw 1rem 10vw;
-  }
-  footer a {
-    font-size: var(--fs-0);
   }
   .license-icons img {
     width: var(--fs-0);
@@ -481,11 +480,11 @@ footer a {
   margin-bottom: 5svh;
 }
 
-.design-card {
+.philosophy-card {
   grid-column: 5 / span 4;
 }
 
-.philosophy-card {
+.design-card {
   grid-column: 9 / span 4;
 }
 
@@ -536,8 +535,7 @@ footer a {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .funnel-card:hover .funnel-img-wrapper img,
-  .funnel-link:hover {
+  .funnel-card:hover .funnel-img-wrapper img {
     --zoom: 1.18;
   }
   .funnel-card:hover {
@@ -567,21 +565,41 @@ footer a {
     margin: 5svh 0;
   }
 
-  /* A sua imagem preserva rigorosamente as dimensões que você exigiu */
-  .funnel-img-home {
+  .home-funnel-header:not(.mobile-bio) :is(.funnel-img-home, .funnel-desc) {
     display: none;
-    width: 80vw;
-    aspect-ratio: 16 / 8;
-    height: 100%;
-    margin-bottom: 2svh;
   }
-  .funnel-desc,
-  .funnel-sub-title {
-    display: none;
+  .home-funnel-header:not(.mobile-bio) .funnel-sub-title {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
+  .mobile-bio {
+    gap: 1.25rem;
+    margin: 0;
+  }
+  .mobile-bio .funnel-img-home {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+  .mobile-bio .funnel-img-home img {
+    object-position: 50% 35%;
+    transform: none;
+  }
+  .mobile-bio .funnel-desc {
+    margin: 0;
+    text-wrap: pretty;
+  }
   .funnel-link {
-    margin: 6svh auto;
+    align-self: stretch;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    border-top: 1px solid var(--ink);
   }
 
   .funnel-card {
@@ -823,14 +841,14 @@ footer a {
   outline: none;
 }
 .accordion-header:focus-visible .accordion-title {
-  text-decoration: line-through;
+  text-decoration: var(--strike);
 }
 @media (hover: hover) and (pointer: fine) {
   button.accordion-header:hover {
     text-decoration: none;
   }
   button.accordion-header:hover .accordion-title {
-    text-decoration: line-through;
+    text-decoration: var(--strike);
   }
 }
 
@@ -1081,6 +1099,7 @@ footer a {
   gap: 0;
 }
 .mobile-nav-list a {
+  text-decoration: none;
   display: flex;
   align-items: center;
   padding: var(--fs-2) 0;
@@ -1090,9 +1109,23 @@ footer a {
   transition: opacity 0.3s ease;
 }
 
+.mobile-nav-list a > :last-child {
+  font-weight: inherit;
+}
+
+:is(.nav, .mobile-overlay) :focus-visible {
+  outline-color: transparent;
+}
+
+:is(.nav, .mobile-overlay-header) :is(a, button):is(:hover, :active, :focus-visible),
+.mobile-nav-list a:is(:hover, :active, :focus-visible) > span {
+  text-decoration: var(--strike);
+}
+
 .nav-number {
+  min-width: 1.25em;
   margin-right: var(--fs-3);
-  opacity: 0.7;
+  color: rgb(0 0 0 / 70%);
 }
 
 /* ==========================================================================
@@ -1127,6 +1160,121 @@ footer a {
   100% {
     opacity: 0.5;
   }
+}
+
+.page-cover {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  :root {
+    --page-ease: cubic-bezier(0.65, 0, 0.25, 1);
+    --page-mark: linear-gradient(currentColor, currentColor) center / 1rem 2px no-repeat var(--paper);
+  }
+
+  ::view-transition {
+    background: var(--page-mark);
+    animation: mark-pulse 850ms ease-in-out both;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: page-fade 280ms ease-in-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-fade 360ms ease-in-out 490ms reverse both;
+  }
+
+  .page-entry .page-cover {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) + 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    padding-inline: 5%;
+    font-size: var(--fs-1);
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--page-mark);
+    animation: page-fade 420ms ease-in-out forwards;
+  }
+
+  .site-intro .page-cover {
+    background: none;
+    animation: dismiss-cover 2650ms step-end forwards;
+  }
+
+  .site-intro .page-cover::before,
+  .site-intro .page-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: var(--paper);
+    z-index: -1;
+    animation: lift-sheet 900ms var(--page-ease) 1750ms both;
+  }
+
+  .site-intro .page-cover::after {
+    inset: 0 0 0 50%;
+    animation-name: lower-sheet;
+  }
+
+  .page-cover > span {
+    display: none;
+  }
+
+  .site-intro .page-cover > span {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-weight: 400;
+    animation: lower-sheet 900ms var(--page-ease) 1750ms both;
+  }
+
+  .site-intro .page-cover > span:first-child {
+    animation: separate-name 550ms cubic-bezier(0.85, 0, 0.15, 1) 1050ms both,
+      lift-sheet 900ms var(--page-ease) 1750ms both;
+  }
+
+  .page-cover span span {
+    overflow: hidden;
+    font-weight: inherit;
+    animation: expand-name 550ms var(--page-ease) 350ms both;
+  }
+}
+
+@keyframes expand-name {
+  from { max-width: 0; }
+  to { max-width: 3em; }
+}
+@keyframes separate-name {
+  to { flex-grow: 1; }
+}
+@keyframes lift-sheet {
+  to { transform: translateY(-100%); }
+}
+@keyframes lower-sheet {
+  to { transform: translateY(100%); }
+}
+@keyframes dismiss-cover {
+  to { visibility: hidden; }
+}
+
+@keyframes page-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes mark-pulse {
+  0%, 32%, 58%, 100% { color: var(--ink); }
+  45% { color: rgb(0 0 0 / 20%); }
 }
 
 /* ==========================================================================

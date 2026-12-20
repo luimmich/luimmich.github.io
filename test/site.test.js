@@ -26,6 +26,42 @@ test("local links resolve and page content stays in the selected language", () =
   }
 });
 
+test("intro runs once per session, after language routing, unless motion is reduced", () => {
+  const html = readFileSync("_site/index.html", "utf8");
+  const script = html.match(/<script>([^<]*introSeen[^<]*)<\/script>/)[1];
+  const sessionStorage = new Map();
+  const classes = new Set();
+  const context = {
+    document: { documentElement: { classList: classes } },
+    window: { location: { pathname: "/", replace: url => context.window.location.pathname = url } },
+    navigator: { language: "en" },
+    localStorage: { getItem: () => null },
+    sessionStorage: { getItem: key => sessionStorage.get(key), setItem: (key, value) => sessionStorage.set(key, value) },
+    matchMedia: () => ({ matches: true }),
+    addEventListener() {},
+  };
+  vm.runInNewContext(script, context);
+  assert.equal(context.window.location.pathname, "/en/");
+  assert.equal(classes.size, 0);
+  vm.runInNewContext(script, context);
+  assert.deepEqual([...classes], ["page-entry", "site-intro"]);
+  classes.clear();
+  vm.runInNewContext(script, context);
+  assert.deepEqual([...classes], ["page-entry"]);
+  classes.clear();
+  vm.runInNewContext(script, { ...context, matchMedia: () => ({ matches: false }) });
+  assert.equal(classes.size, 0);
+});
+
+test("home articles have matching deep links in both languages", () => {
+  const home = require("../src/_data/home.json");
+  const books = require("../src/_data/philosophy.json");
+  const ids = locale => home[locale].filter(item => item.url.includes("#")).map(item => item.url.split("#")[1]);
+  assert.ok(ids("pt").length);
+  assert.deepEqual(ids("pt").sort(), ids("en").sort());
+  assert.deepEqual(books.pt.map(book => book.id).sort(), books.en.map(book => book.id).sort());
+});
+
 function loadAsterism(overrides) {
   const dots = [];
   const nodes = {};

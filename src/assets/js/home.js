@@ -23,20 +23,22 @@ function ajustarHeroDinamicamente() {
   const navHeight = nav.offsetHeight;
   const alturaMaximaHero = viewportHeight - navHeight - config.margemMinima * 2;
 
-  // 2. MATEMÁTICA DA GRID (Usamos apenas o item 0, que sempre está visível, evitando o Layout Thrashing)
-  const itemHeight = items[0].offsetHeight;
+  // Os títulos e as funções podem ocupar números diferentes de linhas.
+  items.forEach((item) => item.classList.remove("vh-hidden"));
   const gap = parseFloat(window.getComputedStyle(ul).rowGap) || 0;
+  let altura = -gap;
+  const limite = items.findIndex((item, index) => {
+    altura += gap + item.offsetHeight;
+    return index >= 2 && (altura > alturaMaximaHero || (isMobile && index >= config.maxMobileItens));
+  });
+  if (limite !== -1) items.slice(limite).forEach((item) => item.classList.add("vh-hidden"));
+}
 
-  // 3. O VEREDITO
-  let quantidadePermitida = Math.floor((alturaMaximaHero + gap) / (itemHeight + gap));
-
-  // Regras de Segurança
-  if (quantidadePermitida < 1) quantidadePermitida = 2;
-  if (isMobile && quantidadePermitida > config.maxMobileItens) {
-    quantidadePermitida = config.maxMobileItens;
-  }
-
-  items.forEach((item, index) => item.classList.toggle("vh-hidden", index >= quantidadePermitida));
+if ("IntersectionObserver" in window) {
+  const footerContact = document.querySelector(".footer-contact");
+  new IntersectionObserver(([entry]) => {
+    footerContact.classList.toggle("is-duplicate", entry.isIntersecting);
+  }).observe(document.querySelector(".funnel-link"));
 }
 
 // Sorteio ponderado sem reposição, mantendo a lista original sem JavaScript.
@@ -47,6 +49,8 @@ while (projetos.length) {
   const index = projetos.findIndex((item) => (sorteio -= Number(item.dataset.weight)) <= 0);
   lista.append(projetos.splice(index, 1)[0]);
 }
+const artigo = lista.querySelector('a[href*="/#"]');
+if (artigo) lista.prepend(artigo.closest("li"));
 ajustarHeroDinamicamente();
 window.addEventListener("load", ajustarHeroDinamicamente);
 

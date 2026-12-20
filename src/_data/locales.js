@@ -11,12 +11,6 @@ module.exports = {
     design: { pt: "Design", en: "Design", url: { pt: "/design/", en: "/en/design/" } },
     about: { pt: "Sobre", en: "About", url: { pt: "/sobre/", en: "/en/about/" } },
   },
-  footer: {
-    madeWithLove: {
-      pt: "Feito com amor por Lu Immich",
-      en: "Made with love by Lu Immich",
-    },
-  },
   seo: {
     keywords: {
       pt: "Lu Immich, design, filosofia, ontologia social, desenho industrial, ui/ux",
@@ -80,6 +74,7 @@ module.exports = {
     },
   },
   philosophyPage: {
+    portrait: { pt: "Lu Immich com um livro de filosofia", en: "Lu Immich with a philosophy book" },
     areas: {
       pt: "Ontologia Social<br>Filosofia Social",
       en: "Social Ontology<br>Social Philosophy",
@@ -89,8 +84,8 @@ module.exports = {
       en: "With",
     },
     readButton: {
-      pt: "Ler publicação &rarr;",
-      en: "Read publication &rarr;",
+      pt: "Ler publicação",
+      en: "Read publication",
     },
     beyondWriting: {
       pt: "Para além da escrita",
@@ -98,6 +93,7 @@ module.exports = {
     },
   },
   designPage: {
+    viewProject: { pt: "Ver projeto", en: "View project" },
     closeFolder: {
       pt: "Guardar Pasta",
       en: "Close Folder",

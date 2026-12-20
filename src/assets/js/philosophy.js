@@ -1,9 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
   const books = document.querySelectorAll(".book-item");
+  const shelf = document.querySelector(".bookshelf-wrapper");
+  const language = document.querySelector(".language-switcher");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollBehavior = () => (reduceMotion ? "auto" : "smooth");
 
-  function openBook(target) {
+  function openBook(target, selected = true) {
+    if (selected) language.hash = target.id;
     books.forEach((book) => {
       const open = book === target;
       book.classList.toggle("is-open", open);
@@ -33,21 +36,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================================================
   // 1.5 SISTEMA DE DEEP LINK (ABRE O LIVRO VINDO DA HOME)
   // ==========================================================================
-  const openBookFromHash = () => {
+  const openBookFromHash = async () => {
     const targetBook = document.getElementById(location.hash.slice(1));
     if (!targetBook?.classList.contains("book-item")) return;
 
-    // Congela transições/animações só durante o salto para o livro não
-    // "escorregar" enquanto o layout assenta. Removido no próximo frame.
-    const freezeStyle = document.createElement("style");
-    freezeStyle.textContent =
-      "*, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }";
-    document.head.appendChild(freezeStyle);
-
-    openBook(targetBook);
-    void targetBook.offsetHeight;
+    shelf.classList.remove("reveal-element", "reveal-pending");
+    shelf.classList.add("positioning");
     window.isLanguageSwitchJump = true;
-    targetBook.scrollIntoView({ behavior: "auto", block: "center" });
+    openBook(targetBook);
+    // A quebra de linhas da introdução define a posição final da estante.
+    await document.fonts.ready;
+    targetBook.scrollIntoView({ behavior: "instant", block: "center" });
+    shelf.classList.remove("positioning");
 
     const nav = document.querySelector(".nav");
     if (nav) {
@@ -56,30 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     requestAnimationFrame(() => {
-      freezeStyle.remove();
-      if (!reduceMotion) {
-        targetBook.animate(
-          [
-            { opacity: 0.3, transform: "translateY(0px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          { duration: 700, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" },
-        );
-      }
-      setTimeout(
-        () => {
-          targetBook.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
-          setTimeout(() => {
-            window.isLanguageSwitchJump = false;
-          }, 600);
-        },
-        reduceMotion ? 0 : 400,
-      );
+      window.isLanguageSwitchJump = false;
     });
   };
 
-  openBook(books[0]);
-  document.querySelector(".bookshelf-wrapper").classList.add("interactive");
+  // Sem seleção explícita, a troca de idioma preserva a leitura da introdução.
+  openBook(books[0], false);
+  shelf.classList.add("interactive");
   openBookFromHash();
   window.addEventListener("hashchange", openBookFromHash);
 

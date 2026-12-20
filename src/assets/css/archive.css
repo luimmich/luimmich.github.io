@@ -181,6 +181,11 @@ button.archive-tag-container {
   transition: opacity 0.5s ease;
 }
 
+.archive-sheet.is-open {
+  scroll-margin-top: 6svh;
+  min-height: 94svh;
+}
+
 main.interactive .archive-sheet:not(.is-open) {
   display: none;
 }
@@ -228,7 +233,22 @@ main:not(.interactive) .archive-sheets-container {
 .archive-item a {
   display: block;
   width: 100%;
+}
+.archive-item a picture {
   overflow: hidden;
+}
+.archive-item a span {
+  display: block;
+  margin-top: 0.5rem;
+  text-align: start;
+  font-size: 0.875rem;
+  color: rgb(0 0 0 / 60%);
+}
+.archive-item a:hover {
+  text-decoration: none;
+}
+.archive-item a:hover span {
+  text-decoration: var(--strike);
 }
 .archive-item a picture,
 .archive-item a img {
@@ -288,7 +308,7 @@ main:not(.interactive) .archive-sheets-container {
 @media (hover: hover) and (pointer: fine) {
   .close-folder-btn:hover {
     background-color: rgba(255, 255, 255, 0.95);
-    text-decoration: line-through;
+    text-decoration: var(--strike);
   }
 }
 
@@ -320,13 +340,14 @@ button.archive-tag-container .archive-tag-year {
   }
 
   button.archive-tag-container {
-    width: clamp(8rem, 18vw, 10rem);
+    width: clamp(8.75rem, 18vw, 10rem);
     margin-left: var(--tab-offset-mobile);
+    max-height: none;
   }
 
-  /* Devolve a altura normal no celular */
+  /* Compensa a redução de altura pela perspectiva da gaveta. */
   button.archive-tag-container .archive-tag {
-    height: 2rem;
+    height: 3.5rem;
   }
 
   .archive-sheet .archive-tag-year {
@@ -336,8 +357,8 @@ button.archive-tag-container .archive-tag-year {
 
   button.archive-tag-container .archive-tag-year {
     left: 0.8rem;
-    top: 0.5rem;
-    font-size: var(--fs-0);
+    top: 1rem;
+    font-size: 0.9375rem;
   }
 
   .archive-hero {

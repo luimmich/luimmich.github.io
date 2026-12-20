@@ -57,6 +57,21 @@
   margin-bottom: -0.5rem;
 }
 
+.cv-contact a {
+  width: fit-content;
+}
+.cv-contact a:first-child {
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+.cv-contact a[href*="github.com"] {
+  margin-top: 0.75rem;
+}
+a.is-copied {
+  text-decoration: none;
+  cursor: default;
+}
+
 .cv-intro-text {
   grid-column: 1 / 7;
   grid-row: 1;
@@ -179,8 +194,14 @@
   /* 3º - Os Contatos */
   .cv-contact {
     order: 3;
+    gap: 0;
     margin-bottom: -5svh;
     align-self: flex-start;
+  }
+  .cv-contact a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   /* 4º - A Foto no Final (Corte 16:10 para celular) */

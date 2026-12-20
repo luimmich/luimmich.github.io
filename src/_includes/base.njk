@@ -225,15 +225,35 @@
           
           if (targetLang === 'en') {
             window.location.replace('/en/');
+            return;
           }
         }
       } catch(e) { console.error('Erro no roteamento de idioma', e); }
+
+      if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      const root = document.documentElement;
+      root.classList.add('page-entry');
+      try {
+        if (!sessionStorage.getItem('introSeen')) {
+          sessionStorage.setItem('introSeen', '1');
+          root.classList.add('site-intro');
+        }
+      } catch {}
+      // A transição nativa já revela a página de destino.
+      addEventListener('pagereveal', event => {
+        if (event.viewTransition) root.classList.remove('page-entry');
+      });
+      addEventListener('pagehide', () => root.classList.remove('page-entry'));
     })();
   </script>
   <!-- FIM: Interceptador de Idioma -->
 </head>
 
 <body>
+  <div class="page-cover" aria-hidden="true">
+    <span>L<span>u</span></span>
+    <span>I<span>mmich</span></span>
+  </div>
   <nav class="nav">
     <a class="nav-title" href="{{ locales.nav.home.url[locale] }}">Lu Immich</a>
     
@@ -266,10 +286,12 @@
 
     <div class="mobile-overlay-content">
       <ul class="mobile-nav-list">
-        <li><a href="{{ locales.nav.home.url[locale] }}"><span class="nav-number">[&nbsp&nbsp]</span> {{ locales.nav.home[locale] }}</a></li>
-        <li><a href="{{ locales.nav.philosophy.url[locale] }}"><span class="nav-number">[&nbsp&nbsp]</span> {{ locales.nav.philosophy[locale] }}</a></li>
-        <li><a href="{{ locales.nav.design.url[locale] }}"><span class="nav-number">[&nbsp&nbsp]</span> {{ locales.nav.design[locale] }}</a></li>
-        <li><a href="{{ locales.nav.about.url[locale] }}"><span class="nav-number">[&nbsp&nbsp]</span> {{ locales.nav.about[locale] }}</a></li>
+        {% for item in [locales.nav.home, locales.nav.philosophy, locales.nav.design, locales.nav.about] %}
+        {% set current = page.url == item.url[locale] %}
+        <li><a href="{{ item.url[locale] }}"{% if current %} aria-current="page"{% endif %}>
+          <span class="nav-number" aria-hidden="true">[&nbsp;&nbsp;]</span> <span>{{ item[locale] }}</span>
+        </a></li>
+        {% endfor %}
       </ul>
     </div>
   </div>
@@ -278,7 +300,7 @@
 
   <footer class="flex--column">
     <div class="footer-license">
-      <a class="made-with-love heart-cursor" href="{{ locales.nav.about.url[locale] }}#contact">{{ locales.footer.madeWithLove[locale] }}</a>
+      <a class="footer-contact heart-cursor" href="{{ locales.homePage.contactUrl[locale] }}">{{ locales.homePage.contactBtn[locale] }}</a>
       
       <a class="license-icons" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">
         <img src="/icons/license/cc.svg" alt="CC">

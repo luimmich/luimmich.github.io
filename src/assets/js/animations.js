@@ -10,7 +10,7 @@
     return;
   }
 
-  if (savedScroll !== null) {
+  if (savedScroll !== null && !location.hash) {
     // 1. Avisa o sistema e salva a coordenada alvo globalmente
     window.isLanguageSwitchJump = true;
     window.targetLangScroll = parseInt(savedScroll, 10);
@@ -73,20 +73,25 @@ document.addEventListener("DOMContentLoaded", () => {
       const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       if (isDesktop && navigator.clipboard?.writeText) {
         e.preventDefault();
+        if (emailLink.classList.contains("is-copied")) return;
+        const originalText = emailLink.textContent;
         const email = emailLink
           .getAttribute("href")
           .replace(/^mailto:/i, "")
           .split("?")[0];
-        const originalText = emailLink.textContent;
-
         navigator.clipboard
           .writeText(email)
           .then(() => {
+            const status = document.getElementById("copy-status");
+            emailLink.classList.add("is-copied");
             emailLink.textContent = document.documentElement.lang.startsWith("pt")
               ? "E-mail copiado :)"
               : "Email copied :)";
+            if (status) status.textContent = emailLink.textContent;
             setTimeout(() => {
+              emailLink.classList.remove("is-copied");
               emailLink.textContent = originalText;
+              if (status) status.textContent = "";
             }, 2000);
           })
           .catch((err) => {
