@@ -18,6 +18,9 @@ async function checkPage(t, path, size, check) {
   const html = readFileSync(`_site${route}index.html`, "utf8")
     .replace("https://cloud.umami.is/script.js", "/analytics.js")
     .replace("</body>", `<script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelector(".cv-contact:target")?.scrollIntoView({ behavior: "instant" });
+      }, true);
       document.addEventListener("DOMContentLoaded", async () => {
         const root = document.documentElement;
         const pending = root.classList.contains("page-pending");
@@ -125,6 +128,22 @@ test("desktop About footer returns to the full introduction", { timeout: 15000 }
         const rect = document.querySelector(selector).getBoundingClientRect();
         return rect.top >= 0 && rect.bottom <= innerHeight;
       });
+  }));
+
+test("mobile contact hides navigation even if the browser already jumped to the anchor", { timeout: 15000 }, t =>
+  checkPage(t, "/sobre/#contact", "390,844", async () => {
+    const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await frames();
+    if (!document.querySelector(".nav--hidden")) return false;
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    await frames();
+    document.querySelector(".cv-intro-text").style.minHeight = "80svh";
+    await frames();
+    await frames();
+    if (!document.querySelector(".nav--hidden")) return false;
+    window.scrollBy({ top: -40, behavior: "instant" });
+    await frames();
+    return !document.querySelector(".nav--hidden");
   }));
 
 for (const [route, size] of [["/sobre/", "390,844"], ["/en/about/", "375,667"]]) {

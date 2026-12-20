@@ -8,50 +8,37 @@ web
 
 ## Users
 
-Two audiences weighted equally: philosophy peers, selection committees, journals, and event organizers evaluating Lu Immich's academic work; and design clients, collaborators, and employers evaluating her design practice. Both read in Portuguese or English.
+Serve both audiences equally: philosophy peers, committees, journals and event organizers; design clients, collaborators and employers.
 
 ## Product Purpose
 
-Personal portfolio of Lu Immich, a philosopher and designer. It presents published philosophy writing and design projects in one place. Success is a visitor making contact: talk invitations, peer-review requests, collaborations, or design inquiries.
+Help visitors evaluate Lu Immich’s work and get in touch about talks, peer review, collaborations or design projects.
 
 ## Positioning
 
-Philosophy leads. The through-line is investigating the relation between the social and the personal — analyzing oppressive social structures and designing interactions. Design practice supports and extends the academic identity rather than standing as a separate studio offer.
+Philosophy leads. Lu investigates how social structures shape personal experience through research on oppression and the design of interactions.
 
 ## Operating Context
 
-Academic setting: PhD candidate in Philosophy at UFSM, where she also completed her master's and bachelor's degrees. Visitors arrive from CVs, PhilPeople, Google Scholar, Lattes, conference bios, or design referrals. They read publications, scan the design archive, and check the about/CV page before contacting.
+Lu is a Philosophy PhD candidate at UFSM. Visitors arrive from academic profiles, CVs, conference bios and design referrals, often through direct links.
 
 ## Capabilities and Constraints
 
-- Static Eleventy site deployed to GitHub Pages; no backend, forms, or accounts.
-- Portuguese is the base language; English mirrors every page, with language switching.
-- Philosophy section lists publications with titles, venues, abstracts, and external links (Revista de Filosofia Paranaense, ANPOF, Controvérsia, UFPel chapter).
-- Design archive and project pages for the K01 and K02 keyboards, DESAN identity, Leituras Queer, and Asterismo.
-- About/CV page with bio, areas of expertise, languages, peer-review availability, email, and links to GitHub, Instagram, PhilPeople, Google Scholar and a locale-specific academic profile (Lattes in Portuguese, ORCID in English).
-- Contact happens by email and external profiles; there is no on-site messaging.
-- Only `/` checks the language saved by the visitor. Without a saved choice, browsers reporting a language starting with `pt` stay on `/`; all others go to `/en/`. Direct links to other pages keep their language.
+- Static Eleventy site on GitHub Pages. Contact via email and external profiles. Use Lattes in Portuguese and ORCID in English.
+- Only `/` redirects by language: saved choice first, then browser language (`pt*` stays, others go to `/en/`).
 
 ## Brand Commitments
 
-Name: Lu Immich. Voice is first-person, personal, and bilingual (PT/EN). Existing site assets and project imagery are part of the record.
+Write in Lu Immich’s first-person voice in Portuguese and English. Preserve original project imagery and credits.
 
 ## Evidence on Hand
 
-- Publications, abstracts and publisher links: `src/_data/philosophy.json`.
-- Design categories and previews: `src/_data/archive.json`. Project descriptions and credits live in `src/pt/project-pages/` and `src/en/project-pages/`, with assets in `src/assets/project-files/`.
-- Bio and CV: `src/_data/about.json`. Contact links: `src/_includes/layouts/about.njk` and `src/_data/site.json`.
-
-Do not fabricate testimonials, client logos, pricing or benchmarks.
+Use the [source map](readme.md#onde-editar) for publications, projects and CV. Verify claims against those sources. Never invent testimonials, clients, prices or results.
 
 ## Product Principles
 
-1. Philosophy leads; design supports it without diluting the academic identity.
-2. Both audiences are served equally; neither track is buried.
-3. Every visit should make contact easy.
-4. Publish only real work, real publications, and real project evidence.
-5. Portuguese and English stay in parity.
+Keep both paths easy to find, contact reachable and translations equivalent. Preserve direct links to individual works.
 
 ## Accessibility & Inclusion
 
-The `image` shortcode fails the build if its alt text is missing or empty. Provide descriptions and accessible control names in each page’s language. With reduced motion enabled, the site skips the intro, reveals content in place, scrolls instantly and disables parallax. No formal conformance standard has been recorded.
+Localize control names and image descriptions. The `image` shortcode requires nonempty alt text. Keep content accessible by keyboard and with reduced motion.

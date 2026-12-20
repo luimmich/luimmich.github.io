@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T12:00:00Z",
+  "generatedAt": "2026-12-20T12:45:35Z",
   "title": "Design System: Lu Immich",
   "extensions": {
     "colorMeta": {
@@ -8,19 +8,46 @@
         "role": "primary",
         "displayName": "Ink Black",
         "canonical": "#000000",
-        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#626262", "#838383", "#a6a6a6", "#cacaca", "#eeeeee"]
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#626262",
+          "#838383",
+          "#a6a6a6",
+          "#cacaca",
+          "#eeeeee"
+        ]
       },
       "paper": {
         "role": "neutral",
         "displayName": "Paper White",
         "canonical": "#ffffff",
-        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#626262", "#838383", "#a6a6a6", "#cacaca", "#eeeeee"]
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#626262",
+          "#838383",
+          "#a6a6a6",
+          "#cacaca",
+          "#eeeeee"
+        ]
       },
       "folder-black": {
         "role": "secondary",
         "displayName": "Folder Black",
         "canonical": "#181818",
-        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#626262", "#838383", "#a6a6a6", "#cacaca", "#eeeeee"]
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#626262",
+          "#838383",
+          "#a6a6a6",
+          "#cacaca",
+          "#eeeeee"
+        ]
       },
       "hairline": {
         "role": "neutral",
@@ -31,56 +58,169 @@
         "role": "tertiary",
         "displayName": "Spine Powder Blue",
         "canonical": "#C4D0FF",
-        "tonalRamp": ["#070a19", "#1f2439", "#3a405d", "#575f85", "#7781a8", "#9ca5c6", "#c2c9e5", "#e7eeff"]
+        "tonalRamp": [
+          "#070a19",
+          "#1f2439",
+          "#3a405d",
+          "#575f85",
+          "#7781a8",
+          "#9ca5c6",
+          "#c2c9e5",
+          "#e7eeff"
+        ]
       },
       "spine-peach": {
         "role": "tertiary",
         "displayName": "Spine Peach",
         "canonical": "#FFCE99",
-        "tonalRamp": ["#160700", "#352004", "#593b16", "#80592a", "#a37a4c", "#c29f79", "#e1c5a7", "#ffead0"]
+        "tonalRamp": [
+          "#160700",
+          "#352004",
+          "#593b16",
+          "#80592a",
+          "#a37a4c",
+          "#c29f79",
+          "#e1c5a7",
+          "#ffead0"
+        ]
       },
       "spine-sage": {
         "role": "tertiary",
         "displayName": "Spine Sage",
         "canonical": "#AED09B",
-        "tonalRamp": ["#050f01", "#1b2a11", "#344a27", "#506b3f", "#708d60", "#96af89", "#bed2b3", "#e4f5da"]
+        "tonalRamp": [
+          "#050f01",
+          "#1b2a11",
+          "#344a27",
+          "#506b3f",
+          "#708d60",
+          "#96af89",
+          "#bed2b3",
+          "#e4f5da"
+        ]
       },
       "spine-lilac": {
         "role": "tertiary",
         "displayName": "Spine Lilac",
         "canonical": "#d7b8ff",
-        "tonalRamp": ["#10051c", "#2c1d3d", "#4c3764", "#6e538d", "#9075b1", "#b19ace", "#d3c1eb", "#f6e7ff"]
+        "tonalRamp": [
+          "#10051c",
+          "#2c1d3d",
+          "#4c3764",
+          "#6e538d",
+          "#9075b1",
+          "#b19ace",
+          "#d3c1eb",
+          "#f6e7ff"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The single page h1." },
-      "headline": { "displayName": "Headline", "purpose": "Section h2/h3 and the accordion icon." },
-      "title": { "displayName": "Title", "purpose": "Project-page title, 8vw across two columns." },
-      "body": { "displayName": "Body", "purpose": "Running text and all default copy." },
-      "label": { "displayName": "Label", "purpose": "Small-caps labels, metadata, and utility controls." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single page h1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2/h3 and the accordion icon."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project-page title, 8vw across two columns."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and all default copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small-caps labels, metadata, and utility controls."
+      }
     },
     "shadows": [
-      { "name": "canvas-offset", "value": "5px 5px 0 rgba(0, 0, 0, 1)", "purpose": "Asterismo constellation canvas only; hard printed shadow." },
-      { "name": "floating-control", "value": "0 10px 30px 0 rgba(0, 0, 0, 0.05)", "purpose": "The archive close button while a folder is open." },
-      { "name": "glass-edge", "value": "1px solid rgba(0, 0, 0, 0.05)", "purpose": "Borders the 70% paper glass of the scrolled nav and close button." }
+      {
+        "name": "canvas-offset",
+        "value": "5px 5px 0 rgba(0, 0, 0, 1)",
+        "purpose": "Asterismo constellation canvas only; hard printed shadow."
+      },
+      {
+        "name": "floating-control",
+        "value": "0 10px 30px 0 rgba(0, 0, 0, 0.05)",
+        "purpose": "The archive close button while a folder is open."
+      },
+      {
+        "name": "glass-edge",
+        "value": "1px solid rgba(0, 0, 0, 0.05)",
+        "purpose": "Borders the 70% paper glass of the scrolled nav and close button."
+      }
     ],
     "motion": [
-      { "name": "ease-editorial", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Content reveals, nav hide/show, accordion grid rows, parallax image." },
-      { "name": "ease-print", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Image scale, archive tabs, accordion icon rotation." },
-      { "name": "ease-drawer", "value": "cubic-bezier(0.85, 0, 0.15, 1)", "purpose": "Menu overlay entry and CV chart fill." },
-      { "name": "ease-shelf", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Book opening and shelf reflow." },
-      { "name": "duration-micro", "value": "0.3s", "purpose": "Hover and focus text states." },
-      { "name": "duration-base", "value": "0.4s", "purpose": "Accordion, overlay fade, reveal fade." },
-      { "name": "duration-shelf", "value": "0.7s", "purpose": "Book opening." },
-      { "name": "duration-slow", "value": "0.8s", "purpose": "Image scale, nav background, reveal rise." }
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Content reveals, nav hide/show, accordion grid rows, parallax image."
+      },
+      {
+        "name": "ease-print",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Image scale, archive tabs, accordion icon rotation."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.85, 0, 0.15, 1)",
+        "purpose": "Menu overlay entry and CV chart fill."
+      },
+      {
+        "name": "ease-shelf",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Book opening and shelf reflow."
+      },
+      {
+        "name": "duration-micro",
+        "value": "0.3s",
+        "purpose": "Hover and focus text states."
+      },
+      {
+        "name": "duration-base",
+        "value": "0.4s",
+        "purpose": "Accordion, overlay fade, reveal fade."
+      },
+      {
+        "name": "duration-shelf",
+        "value": "0.7s",
+        "purpose": "Book opening."
+      },
+      {
+        "name": "duration-slow",
+        "value": "0.8s",
+        "purpose": "Image scale, nav background, reveal rise."
+      }
     ],
     "breakpoints": [
-      { "name": "short", "value": "800px" },
-      { "name": "mobile", "value": "600px" },
-      { "name": "tablet", "value": "1024px" },
-      { "name": "desktop", "value": "1368px" },
-      { "name": "wide", "value": "2000px" },
-      { "name": "ultra", "value": "2500px" }
+      {
+        "name": "short",
+        "value": "800px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "tablet",
+        "value": "1024px"
+      },
+      {
+        "name": "desktop",
+        "value": "1368px"
+      },
+      {
+        "name": "wide",
+        "value": "2000px"
+      },
+      {
+        "name": "ultra",
+        "value": "2500px"
+      }
     ]
   },
   "components": [
@@ -164,47 +304,62 @@
   ],
   "narrative": {
     "northStar": "The Annotated Reading Room",
-    "overview": "The site is a quiet room where a philosophical body of work and a design practice are laid out on the same desk. The ground is paper white; everything written or drawn sits in one ink black. There is no interface color, no card shadow, no decorative serif: hierarchy comes from the size and weight of a single typeface, from an opacity ladder of that ink, and from hairlines that behave like printed rules.\n\nWhat makes the room feel lived-in is the small set of objects allowed to be physical. The design archive is a folder drawer seen in perspective, with dark tabs and a white front you could pull. Publications stand as a shelf of pastel book spines whose widths, heights, and colors come from the works themselves; the last book leans. Photographs sit inside the page like plates, a little larger than their frame and settling only on hover. Color and depth live there, never in the chrome around them.\n\nThe system is also annotative. Home entries carry a bracket, labels are set in small caps, and hover strikes a line through the word — a proofreader's mark rather than a button state. Motion is quiet and editorial: content rises into place, images settle, accordions unfold like paper. The page never announces itself with a new palette or a rounded widget. The Asterismo timer overlay keeps its black modal, monospace numerals and white controls isolated from the portfolio.",
+    "overview": "Treat publications as books and the design archive as a folder drawer. Keep the surrounding page quiet so visitors can read and compare work in either language.\n\nUse the YAML above for tokens. CSS paths below are relative to `src/assets/css/`; shared styles live in `style.css`.",
     "keyCharacteristics": [
-      "One ink (#000000) on one paper (#ffffff); hierarchy through opacity, not hue.",
-      "Jost Variable throughout: body at 300, headings at 500, never heavier.",
-      "Hairline geometry: 1px rules, square corners, 12-column grids on an 80vw field.",
-      "Tactile exceptions: a 3D folder drawer, pastel book spines, one hard offset shadow.",
-      "Line-through on hover as the signature interactive gesture.",
-      "Bilingual PT/EN parity with identical layout; content does the work, chrome stays quiet."
+      "Black ink on white paper, light Jost type and fine rules.",
+      "Brackets, small caps and strike-through mark interactions.",
+      "Color and depth distinguish books, folders and photographs."
     ],
     "rules": [
-      { "name": "The One Ink Rule", "body": "Text and rules always share the same ink. Secondary information is expressed by opacity, not by a new gray: metadata at 0.7, image borders at 0.4 on narrow screens, CV row rules at 0.322, chart tracks at 0.3, dividers at 0.2, hairlines at 0.05. Never introduce a second neutral hue.", "section": "colors" },
-      { "name": "The Shelf Exception Rule", "body": "Hue belongs only to objects that are physical in this fiction — book spines and project photography. If it is chrome, it is black or white.", "section": "colors" },
-      { "name": "The Light Voice Rule", "body": "Weight tops out at 500. Emphasis is italics, 400, or opacity — never bold, never a second family.", "section": "typography" },
-      { "name": "The Inline Title Rule", "body": "Inside prose, headings do not break the paragraph: in the philosophy introduction, h1 and h2 render inline at body size and weight 300. A thought keeps its sentence.", "section": "typography" },
-      { "name": "The 80/10 Frame", "body": "Content is 80vw; chrome is 10vw. Nothing is flush to the browser edge except the nav's and drawer's own full-bleed transforms.", "section": "layout" },
-      { "name": "The Visible-Viewport Rule", "body": "Vertical rhythm uses `svh`, not `vh`; the page is measured against what the visitor can actually see.", "section": "layout" },
-      { "name": "The Flat Page Rule", "body": "If an element is part of the page, it is flat and bordered. Only objects cast anything, and only where the object needs to sit above another surface.", "section": "elevation" },
-      { "name": "The Square Page Rule", "body": "Corners stay at 0. When something needs to feel softer, give it a hairline or a photograph — not a radius.", "section": "shapes" }
+      {
+        "name": "The One Ink Rule",
+        "body": "Use ink for text and lines on paper. Adjust opacity for metadata (0.7), chart tracks (0.3), dividers (0.2) and hairlines (0.05).",
+        "section": "colors"
+      },
+      {
+        "name": "The Shelf Exception Rule",
+        "body": "Reserve spine colors for publications, folder-black for archive tabs and heart-red for footer contact and menu title hover. Keep project photography in color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Voice Rule",
+        "body": "Set Jost Variable with `ss01`: 300 for prose, 400 for emphasis, 500 maximum for headings. Use italics for contrast.",
+        "section": "typography"
+      },
+      {
+        "name": "The Inline Title Rule",
+        "body": "Keep philosophy intro headings inline at body size and weight 300.",
+        "section": "typography"
+      },
+      {
+        "name": "The Visible-Viewport Rule",
+        "body": "Use `svh` for vertical spacing.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Separate surfaces with whitespace and 1px ink borders. Reserve perspective for the drawer and tilt the last book −8°.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Reduced-Motion Rule",
+        "body": "Skip the intro, show content in place, scroll instantly and disable parallax and scroll fades under `prefers-reduced-motion: reduce`.",
+        "section": "motion"
+      },
+      {
+        "name": "The Square Page Rule",
+        "body": "Use square corners except for timer controls (20px) and status dots (50%). Keep archive tabs clipped and the sheet’s top border 3px.",
+        "section": "shapes"
+      }
     ],
     "dos": [
-      "Do keep one ink (#000000) and one paper (#ffffff) for all interface chrome; express hierarchy through size, weight, and the opacity ladder.",
-      "Do use 1px solid ink borders to separate surfaces, and 3px only for the archive sheet's top edge.",
-      "Do keep corners at 0 for cards, images, buttons, and tabs.",
-      "Do set body copy in Jost 300 and headings in 500; use 400 for emphasis.",
-      "Do use small caps with 1px tracking for labels and utility controls.",
-      "Do strike text through on hover and scale linked images to 1.03.",
-      "Do let book spines and project photography carry the only color.",
-      "Do hold content to the 80vw field with 10vw chrome gutters and 15svh section rhythm.",
-      "Do reserve depth for physical objects: the drawer, the leaning book, the offset canvas shadow, the two glass surfaces."
+      "Do keep `:focus-visible` outlines 2px wide with 3px offset (4px for archive tabs).",
+      "Do check PT and EN with keyboard, touch and reduced motion."
     ],
     "donts": [
-      "Don't add brand accents, gradients, or a second neutral to buttons, links, or navigation.",
-      "Don't put box-shadows on cards, images, or buttons.",
-      "Don't round cards or add pill buttons outside the timer controls (20px) and status dots (50%).",
-      "Don't use weights above 500, or a display serif, to create emphasis.",
-      "Don't break a paragraph with a block-level heading inside prose; use the inline title treatment.",
-      "Don't fill buttons with color; the one filled control is the archive close button's white glass.",
-      "Don't exceed 70ch measure for running text.",
-      "Don't import an icon set; brackets, numbers, `+`, and the license SVGs are the vocabulary.",
-      "Don't set text to paper white on the paper ground; the footer link and menu overlay title currently disappear that way.",
-      "Don't let the Asterismo dark tool styling bleed into the portfolio shell."
+      "Don't add gradients, accent buttons, decorative fonts or icon libraries.",
+      "Don't reuse hidden menu title styling for essential text.",
+      "Don't apply Asterismo’s dark modal styles to the portfolio."
     ]
   }
 }

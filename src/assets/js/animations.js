@@ -164,11 +164,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
 
   const nav = document.querySelector(".nav");
-  revealPage(reduceMotion);
-
   let isScrolling = false;
   let navAnchor = window.scrollY;
   let cachedViewportHeight = window.innerHeight;
+
+  // O navegador pode alcançar a âncora antes do primeiro evento de scroll.
+  function syncContactNav() {
+    if (location.hash !== "#contact" || !matchMedia("(max-width: 1024px)").matches) return;
+    navAnchor = window.scrollY;
+    nav?.classList.toggle("nav--hidden", navAnchor > 80);
+  }
+  window.addEventListener("hashchange", syncContactNav);
+  revealPage(reduceMotion).then(syncContactNav);
 
   window.addEventListener("resize", () => {
     cachedViewportHeight = window.innerHeight;
@@ -188,6 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
             // Ignora o rebote elástico nas extremidades da página.
             const maxY = document.documentElement.scrollHeight - viewportHeight;
             const y = Math.max(0, Math.min(window.scrollY, maxY));
+            // Quando a página encolhe, o limite de rolagem sobe junto com a âncora.
+            navAnchor = Math.min(navAnchor, maxY);
             const hidden = nav.classList.contains("nav--hidden");
             const hide = !jumping && y > 80 &&
               (hidden ? navAnchor - y < 12 : y - navAnchor >= 60);
