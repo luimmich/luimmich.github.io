@@ -209,20 +209,6 @@ ul li {
   cursor: url("/icons/heart.svg"), pointer;
 }
 
-a:has(.border-img) {
-  border: 1px solid var(--ink);
-  display: block;
-}
-
-a:has(.border-img) .border-img {
-  border: none !important;
-}
-
-@media (max-width: 1024px) {
-  a:has(.border-img) {
-    border: 1px solid rgba(0, 0, 0, 0.4);
-  }
-}
 
 section,
 main {
@@ -892,8 +878,7 @@ footer {
 }
 @media (max-width: 1024px) {
   .project {
-    /* O body já reserva 10svh para a navegação. */
-    min-height: calc(100dvh - 10svh);
+
     justify-content: flex-end;
     padding: max(3rem, 5svh) 0 10svh;
   }

@@ -264,6 +264,16 @@ main:not(.interactive) .archive-sheets-container {
   display: block;
 }
 
+.archive-img.border-img {
+  border: 1px solid var(--ink);
+}
+
+@media (max-width: 1024px) {
+  .archive-img.border-img {
+    border-color: rgb(0 0 0 / 40%);
+  }
+}
+
 /* ==========================================================================
    6. BOTÃO DE RETORNO (GLASSMORPHISM)
    ========================================================================== */
