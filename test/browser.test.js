@@ -124,9 +124,26 @@ test("mobile project keeps the hero separate and shows the description after all
     const photos = [...document.querySelectorAll(".project-img-container img")];
     const text = document.querySelector(".project-reading");
     const intro = document.querySelector(".project-description");
-    return photos[0].getBoundingClientRect().top >= innerHeight - 1 && !intro.offsetHeight &&
+    return Math.abs(photos[0].getBoundingClientRect().top - innerHeight) <= 1 && !intro.offsetHeight &&
       text.offsetHeight > 0 && text.textContent.trim() === intro.textContent.trim() &&
       photos.every(photo => photo.getBoundingClientRect().bottom < text.getBoundingClientRect().top);
+  }));
+
+test("mobile project cover recedes as the gallery scrolls over it", { timeout: 15000 }, t =>
+  checkPage(t, "/desan/", "390,844", async () => {
+    const cover = document.querySelector(".project-container");
+    const initial = cover.getBoundingClientRect().top;
+    window.scrollTo({ top: innerHeight * 0.3, behavior: "instant" });
+    await twoFrames();
+    const shift = initial - cover.getBoundingClientRect().top;
+    const opacity = Number(getComputedStyle(cover).opacity);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !CSS.supports("animation-range: exit-crossing 0% exit-crossing 55svh")) {
+      return opacity === 1 && Math.abs(shift - scrollY) < 1;
+    }
+    if (!(shift > 0 && shift < scrollY && opacity > 0 && opacity < 1)) return false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await twoFrames();
+    return getComputedStyle(cover).opacity === "1" && Math.abs(cover.getBoundingClientRect().top - initial) < 1;
   }));
 
 test("Philosophy waits for the visible portrait", { timeout: 15000 }, t =>

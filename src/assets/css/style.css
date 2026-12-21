@@ -892,8 +892,30 @@ footer {
 }
 @media (max-width: 1024px) {
   .project {
+    /* O body já reserva 10svh para a navegação. */
+    min-height: calc(100dvh - 10svh);
     justify-content: flex-end;
     padding: max(3rem, 5svh) 0 10svh;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 55svh) {
+      .project {
+        view-timeline-name: --project-cover;
+        clip-path: inset(-100% -100% 0);
+      }
+      .project-container:not(:has(:focus-visible)) {
+        animation: project-cover-exit linear both;
+        animation-timeline: --project-cover;
+        animation-range: exit-crossing 0% exit-crossing 55svh;
+      }
+      @keyframes project-cover-exit {
+        0%, 18% { opacity: 1; }
+        100% {
+          transform: translateY(38.5svh);
+          opacity: 0;
+        }
+      }
+    }
   }
   .project-container {
     padding: 0;
